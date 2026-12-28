@@ -1,0 +1,299 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  --bg-deck: #f2f5fa;
+  --bg-card: #ffffff;
+  --bg-inset: #e7eef7;
+  --bg-ribbon: #dde6f2;
+  --bg-overlay: rgba(9, 15, 29, 0.72);
+  --text-primary: #0b1324;
+  --text-secondary: #334155;
+  --text-muted: #526277;
+  --border-subtle: #cbd5e1;
+  --border-strong: #94a3b8;
+  --border-control: #64748b;
+
+  --accent-teal: #0f766e;
+  --accent-teal-strong: #115e59;
+  --accent-teal-soft: #ccfbf1;
+
+  --accent-attack: #be123c;
+  --accent-attack-strong: #9f1239;
+  --accent-attack-soft: #ffe4e6;
+
+  --accent-defense: #0369a1;
+  --accent-defense-strong: #075985;
+  --accent-defense-soft: #e0f2fe;
+
+  --accent-amber: #b45309;
+  --accent-amber-strong: #92400e;
+  --accent-amber-soft: #fef3c7;
+
+  --accent-violet: #6d28d9;
+  --accent-violet-strong: #5b21b6;
+  --accent-violet-soft: #ede9fe;
+
+  --focus-ring: #0284c7;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-deck: #070c18;
+  --bg-card: #0d1527;
+  --bg-inset: #131f38;
+  --bg-ribbon: #0a1120;
+  --bg-overlay: rgba(3, 6, 14, 0.84);
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --border-subtle: #1e2f4d;
+  --border-strong: #314b75;
+  --border-control: #5878ab;
+
+  --accent-teal: #14b8a6;
+  --accent-teal-strong: #2dd4bf;
+  --accent-teal-soft: rgba(20, 184, 166, 0.16);
+
+  --accent-attack: #f43f5e;
+  --accent-attack-strong: #fda4af;
+  --accent-attack-soft: rgba(244, 63, 94, 0.16);
+
+  --accent-defense: #38bdf8;
+  --accent-defense-strong: #7dd3fc;
+  --accent-defense-soft: rgba(56, 189, 248, 0.16);
+
+  --accent-amber: #f59e0b;
+  --accent-amber-strong: #fcd34d;
+  --accent-amber-soft: rgba(245, 158, 11, 0.16);
+
+  --accent-violet: #a78bfa;
+  --accent-violet-strong: #c4b5fd;
+  --accent-violet-soft: rgba(167, 139, 250, 0.16);
+
+  --focus-ring: #38bdf8;
+}
+
+html {
+  scroll-padding-top: 12.25rem;
+  background-color: var(--bg-deck);
+  color: var(--text-primary);
+}
+
+@media (min-width: 640px) {
+  html {
+    scroll-padding-top: 11.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  html {
+    scroll-padding-top: 8.5rem;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg-deck);
+  color: var(--text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input[type='search']::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.deck-overlay-backdrop {
+  background-color: var(--bg-overlay);
+}
+
+.deck-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(2, 6, 23, 0.08);
+}
+
+html.dark .deck-card {
+  box-shadow: 0 4px 18px rgba(2, 6, 23, 0.42);
+}
+
+.deck-stance-rule {
+  border-top: 3px solid var(--accent-teal);
+}
+
+.deck-inset {
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+}
+
+.deck-touch {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+.deck-control {
+  background-color: var(--bg-inset);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+  min-height: 44px;
+}
+
+.deck-btn-primary {
+  background-color: var(--accent-teal);
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+html.dark .deck-btn-primary {
+  background-color: var(--accent-teal);
+  color: #041f1e;
+}
+
+.deck-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.deck-btn-active {
+  background-color: var(--accent-defense-soft);
+  color: var(--accent-defense-strong);
+  border: 1px solid var(--accent-defense);
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+.deck-btn-ghost {
+  background-color: var(--bg-inset);
+  color: var(--text-primary);
+  border: 1px solid var(--border-control);
+  border-radius: 8px;
+}
+
+.deck-btn-ghost:hover {
+  border-color: var(--accent-defense);
+}
+
+.deck-btn-danger {
+  background-color: #be123c;
+  color: #ffffff;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+html.dark .deck-btn-danger {
+  border-color: var(--accent-attack-strong);
+}
+
+.deck-btn-danger:hover {
+  background-color: #9f1239;
+}
+
+.deck-badge-teal {
+  background-color: var(--accent-teal-soft);
+  color: var(--accent-teal-strong);
+  border: 1px solid var(--accent-teal);
+}
+
+.deck-badge-attack {
+  background-color: var(--accent-attack-soft);
+  color: var(--accent-attack-strong);
+  border: 1px solid var(--accent-attack);
+}
+
+.deck-badge-defense {
+  background-color: var(--accent-defense-soft);
+  color: var(--accent-defense-strong);
+  border: 1px solid var(--accent-defense);
+}
+
+.deck-badge-amber {
+  background-color: var(--accent-amber-soft);
+  color: var(--accent-amber-strong);
+  border: 1px solid var(--accent-amber);
+}
+
+.deck-badge-violet {
+  background-color: var(--accent-violet-soft);
+  color: var(--accent-violet-strong);
+  border: 1px solid var(--accent-violet);
+}
+
+.deck-callout-attack {
+  background-color: var(--accent-attack-soft);
+  border: 1px solid var(--accent-attack);
+  border-left-width: 4px;
+  border-radius: 10px;
+  color: var(--text-primary);
+}
+
+.deck-callout-defense {
+  background-color: var(--accent-defense-soft);
+  border: 1px solid var(--accent-defense);
+  border-left-width: 4px;
+  border-radius: 10px;
+  color: var(--text-primary);
+}
+
+.deck-callout-amber {
+  background-color: var(--accent-amber-soft);
+  border: 1px solid var(--accent-amber);
+  border-left-width: 4px;
+  border-radius: 10px;
+  color: var(--text-primary);
+}
+
+.deck-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  overflow: hidden;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.deck-progress-bar {
+  display: block;
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  overflow: hidden;
+  appearance: none;
+  background-color: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+}
+
+.deck-progress-bar::-webkit-progress-bar {
+  background-color: var(--bg-inset);
+  border-radius: 9999px;
+}
+
+.deck-progress-bar::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--accent-defense), var(--accent-teal));
+  border-radius: 9999px;
+}
+
+.deck-progress-bar::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--accent-defense), var(--accent-teal));
+  border-radius: 9999px;
+}

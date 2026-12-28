@@ -1,0 +1,1285 @@
+import type {
+  CharacterQuestEntry,
+  PitfallWatchpoint,
+  PlayableCharacterEntry,
+  StoryChapterEntry,
+} from '../types/guide';
+
+export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
+  {
+    id: 'wp-eos-archive',
+    title: 'Ver. 4.0.10 End of Service & Archival Status',
+    severity: 'Critical',
+    whenItHappens: 'Permanent service shutdown on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST)',
+    whatToDo:
+      'Service ended across iOS, Android, and PC (Steam) with no offline mode or story-viewer app, and Steam downloads were delisted after Red Crystal sales halted on July 7–8, 2026. All 82 Steam Achievements are now permanently unobtainable. Unused paid Red Crystal refund claims remained open only in Japan through March 15, 2027 (23:59 JST; Taiwan closed October 6, 2026). Use this archive to track and review the complete permanent Ver. 4.0.10 content catalog.',
+    targetView: 'achievements',
+    targetAnchorId: 'ach-01',
+  },
+  {
+    id: 'wp-bridge-link',
+    title: 'Square Enix Bridge Cross-Save & Steam Overlay Trap',
+    severity: 'Critical',
+    whenItHappens: 'Linking PC (Steam) and mobile (iOS / Android) save data',
+    whatToDo:
+      'Save data never synced via Steam Cloud. Cross-save required linking through a Square Enix Account (Square Enix Bridge) from the source device Menu -> Link Data, then importing on Steam from the Title Screen Menu -> Link Data with Steam Overlay enabled (without Steam Overlay, Link Data silently failed). Linking in the wrong direction risked overwriting progress, simultaneous logins were blocked, and VPN connections outside supported regions were banned.',
+    targetView: 'achievements',
+    targetAnchorId: 'ach-01',
+  },
+  {
+    id: 'wp-red-crystals',
+    title: 'Paid Red Crystal OS Lock & Mobile Daily Ad Gap',
+    severity: 'Critical',
+    whenItHappens: 'Switching storefronts between iOS App Store, Google Play, and Steam',
+    whatToDo:
+      'Free Blue Crystals carried across platforms, but paid Red Crystals stayed permanently locked to the storefront where they were purchased. Only iOS and Android offered daily ad rewards (100 free Blue Crystals per day plus ad-supported draws — roughly 3,000+ monthly Crystals missed by Steam-only accounts). During regional refund windows, uninstalling or reinstalling the app before verification completed invalidated in-app balance checks.',
+    targetView: 'achievements',
+    targetAnchorId: 'ach-01',
+  },
+  {
+    id: 'wp-dungeon-keys',
+    title: 'Crisis Dungeon Keys vs. Active Summon Pact Missions',
+    severity: 'High',
+    whenItHappens: 'Before clearing Mako Reactor 1, La\'paina Coast, Padapili Sea Cave, or Mt. Nibel',
+    whatToDo:
+      'Dungeon Keys cap at 6 held with 3 replenished every Monday at 05:00 JST (Sunday 20:00 UTC) — spend down to 3 or fewer before reset so none overflow, and note failed runs still consume a key. Four Summon unlock chains require S+ clears in specific Crisis Dungeons while the Summon mission is actively challenged: Ifrit (Mako Reactor 1 Hard), Shiva (La\'paina Coast Normal & Hard), Ramuh (Padapili Sea Cave Normal & Hard), and Leviathan (Mt. Nibel Normal & Hard). Clearing them beforehand forces burning scarce keys on zero-bonus reruns.',
+    targetView: 'endgame',
+    targetAnchorId: 'sum-01',
+  },
+  {
+    id: 'wp-lb-tracking',
+    title: 'Single Limit Break Mission Tracking & Roster Restrictions',
+    severity: 'High',
+    whenItHappens: 'Unlocking LB2 / LB3 nodes and building endgame characters',
+    whatToDo:
+      'Only one Limit Break unlock mission set per character tracked progress at a time; inactive LB missions ignored battle progress. Character Roles (Attacker, Tank, Healer, Supporter, Unknown) were permanently fixed — never invest healing builds on an Attacker. Sephiroth (Original) cannot share exclusive weapons or gear with Young Sephiroth, cannot join the same Solo party formation (Co-op removes the formation lock), and requires Unknown Memories instead of standard Role Memories.',
+    targetView: 'expeditions',
+    targetAnchorId: 'char-01',
+  },
+  {
+    id: 'wp-weapon-parts',
+    title: 'Character Weapon Parts, OB1/OB6/OB10 Stops & Mythril Caps',
+    severity: 'High',
+    whenItHappens: 'Overboosting weapons and uncapping Lv. 90–140 Mythril tiers',
+    whatToDo:
+      'Enable Auto-Convert in Weapons -> Armory (3-star = 1 part, 4-star = 10, 5-star = 200; 200 parts per Overboost). Hoard character-specific Weapon Parts strictly for non-wishlistable Limit Break and Crossover weapons. Command Abilities only upgrade at OB1, OB6, and OB10; past OB10 (OB+1 to OB+20), convert surplus gacha parts 1:1 into Rare Weapon Medals. Spend scarce Mythril Ore, Alloy, Refined, and High-Purity Mythril only on core main and sub weapons.',
+    targetView: 'armory',
+    targetAnchorId: 'wpn-wl-01',
+  },
+  {
+    id: 'wp-stamp-budget',
+    title: '10-Pull Stamp Budgeting, Wishlist Traps & Stamina Caps',
+    severity: 'High',
+    whenItHappens: 'Pulling on Featured, Limit Break, or Crossover banners and farming stamina stages',
+    whatToDo:
+      'Never spend 300 Crystals on single pulls — only 3,000-Crystal 10-pulls award Stamps and Mako Gems. Budget 18,000 Crystals worst-case for a 6-stamp guaranteed weapon and 36,000 worst-case (avg ~27,000) for a 12-stamp Gear costume, as unfinished Stamps expire with the banner. Ultimate Weapon pity costs 300 Mako Gems (~90,000 Crystals) at a 0.31% draw rate. Always customize the 5-slot Wishlist (never wishlist the featured weapon), never spend Crystals on Stamina refills, and watch the 99 Stamina Tonic inventory cap so Gift Box overflow never expires.',
+    targetView: 'armory',
+    targetAnchorId: 'shop-11',
+  },
+  {
+    id: 'wp-chocobo-75',
+    title: 'Chocobo 75% Zone Progression & Expedition Slot Priority',
+    severity: 'Advisory',
+    whenItHappens: 'Early Chocobo Expedition expansion (unlocked at Player Lv. 5)',
+    whatToDo:
+      'Unlock Expedition Slot 2 (500 Crystals) and Slot 3 (1,500 Crystals) early for nonstop character EXP, large synthesis catalysts, and medals (assigned characters stay usable in battle). Advance each region to 75% exploration to unlock the next zone instead of stalling at 100%, and save Chocobo Medals for Mountain (Wutai / Corel / Gold Saucer) and River (Rhadore / Junon) Chocobos with high Intellect.',
+    targetView: 'expeditions',
+    targetAnchorId: 'cho-01',
+  },
+];
+
+export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
+  // =========================================================================
+  // FINAL FANTASY VII (13 Chapters — Complete)
+  // =========================================================================
+  {
+    id: 'story-ff7-01',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 1,
+    title: 'Flower Blooming in the Slums',
+    releaseDate: 'Sep 7, 2023',
+    summary:
+      'Avalanche infiltrates Mako Reactors 1 and 5 in Midgar. After falling from the reactor catwalk into the Sector 5 Slums church, Cloud meets Aerith and fends off Reno and the Turks.',
+    objectives: [
+      'Clear the Mako Reactor 1 bombing run and defeat Scorpion Sentinel using Lightning or Ice attacks.',
+      'Advance through Main Section 3 EP. 4 to unlock Character Statstreams for the entire roster.',
+      'Battle Airbuster on the Sector 5 Reactor bridge and fend off Reno at the Sector 5 church.',
+    ],
+    storyPartyTip:
+      'Story Quests cost 0 Stamina. Cloud and Barret handle Mako Reactor 1 cleanly; slot Thunder or Blizzard Materia on Cloud for 2x weakness damage against Scorpion Sentinel and Airbuster.',
+    warningBanner:
+      'Ver. 4.0.10 End of Service Archive: Live servers closed permanently on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST) with no offline mode. Clearing chapters with the Story Party awarded bonus First Clear Blue Crystals, while Free Party let players bypass character-level walls.',
+    unlocks: 'Character Statstreams, Crisis Core Story & Another Dungeons (Main 3-4); Solo Content (Sub 1-3)',
+    scopes: ['story-campaign', 'steam-achievement', 'archival-note'],
+    linkedBossIds: ['boss-scorpion-sentinel', 'boss-airbuster', 'boss-reno'],
+    linkedAchievementIds: ['ach-01'],
+  },
+  {
+    id: 'story-ff7-02',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 2,
+    title: 'Under the Rotting Pizza',
+    releaseDate: 'Sep 7, 2023',
+    summary:
+      'Cloud, Tifa, and Aerith infiltrate Don Corneo\'s mansion in Wall Market, fight through the Midgar Sewers and Train Graveyard, and race to the Sector 7 Pillar before the Sector 7 Plate collapse.',
+    objectives: [
+      'Complete Wall Market and defeat Abzu (Weak: Fire +100%; Resists Ice 100%) in the Midgar Sewers.',
+      'Clear the Train Graveyard encounter against Eligor (Weak: Ice +100%; Resists Lightning 100%).',
+      'Clear Main Section 4-2 at the Sector 7 Pillar against Reno and Rude to unlock Materia Synthesis, then clear the Chapter 2 Extra Section.',
+    ],
+    storyPartyTip:
+      'Keep Aerith equipped with AoE Cure / Healing Wind for the multi-boss stretch from Abzu through the Sector 7 Pillar; bring Fire for Abzu, Ice for Eligor and Reno, and Wind for Rude.',
+    warningBanner:
+      'Story Party Bonus Gate: First-clearing both Main and Extra stages with the locked Story Party awards extra Blue Crystals. If a canon trio stalls, clear in Free Party first to unlock Materia Synthesis, then return once leveled.',
+    unlocks: 'Materia Synthesis + Circle/Triangle/Cross Ruin, Barrier, Manaward & Cure recipes (Main 4-2)',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-abzu', 'boss-eligor', 'boss-reno', 'boss-rude'],
+    linkedAchievementIds: ['ach-02', 'ach-03'],
+  },
+  {
+    id: 'story-ff7-03',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 3,
+    title: 'Goodbye, Midgar',
+    releaseDate: 'Sep 7, 2023',
+    summary:
+      'The party storms Shinra Headquarters to rescue Aerith, recruits Red XIII in Hojo\'s lab, witnesses President Shinra\'s murder on the top floor, duels Rufus Shinra, and escapes down the Midgar Highway.',
+    objectives: [
+      'Rescue Aerith and Red XIII from Hojo\'s lab by defeating Sample: H0512 and its OPT adds.',
+      'Face Rufus Shinra and Dark Nation on the Shinra Building rooftop after the top-floor crisis.',
+      'Defeat Motor Ball on the Midgar Highway and clear the Chapter 3 Extra Section.',
+    ],
+    storyPartyTip:
+      'Motor Ball resists Fire and is completely immune to all four ATK and DEF debuffs — stack Lightning damage and party defensive buffs instead of wasting ATB on Breach or Debrave.',
+    unlocks: 'Midgar Escape & Early Enhancement Progression (Materia Synthesis already unlocked at Ch. 2 Main 4-2)',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-sample-h0512', 'boss-rufus', 'boss-motor-ball'],
+    linkedAchievementIds: ['ach-04', 'ach-05'],
+  },
+  {
+    id: 'story-ff7-04',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 4,
+    title: 'Cloud\'s Memories',
+    releaseDate: 'Nov 19, 2023',
+    summary:
+      'At the Kalm inn, Cloud recounts his version of the Nibelheim mission alongside Sephiroth, scaling Mt. Nibel and confronting the beasts guarding the Nibel Reactor.',
+    objectives: [
+      'Follow the Kalm flashback sequence through Nibelheim and Mt. Nibel.',
+      'Defeat the Mt. Nibel Dragon and Materia Keeper using Fire-focused builds.',
+      'Complete the Chapter 4 Extra Section for the paired Steam Achievement.',
+    ],
+    storyPartyTip:
+      'Materia Keeper is weak to Fire (+100%) and resists Lightning (80%). Pack Fire Blow or Fire Magic and bring Poison Esuna or party PDEF Up for the Mt. Nibel Dragon.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-dragon-nibel', 'boss-materia-keeper'],
+    linkedAchievementIds: ['ach-06', 'ach-07'],
+  },
+  {
+    id: 'story-ff7-05',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 5,
+    title: 'The Wide, Wide World',
+    releaseDate: 'Jan 11, 2024',
+    summary:
+      'Leaving Kalm behind, the party crosses the Mythril Mine, clashes with Rude and Elena, encounters the Mystery Ninja Yuffie, and slips into Junon before defeating Bottomswell.',
+    objectives: [
+      'Defeat the Mysterious Ninja (Yuffie — Weak: Fire +200%) in the wilds to unlock Yuffie as a permanent playable character.',
+      'Clear the Mythril Mine clash against Rude (Weak: Wind +150%) and Elena (Weak: Fire +100%), then complete the Junon sequence.',
+      'Defeat Bottomswell off Under Junon and finish the Chapter 5 Extra Section (Yuffie and Rude & Elena).',
+    ],
+    storyPartyTip:
+      'Pair Wind damage for Rude (+150% weak, Fire 80% resist) with Fire damage for Elena (+100% weak, Ice 80% resist) and Mysterious Ninja (+200% weak). Against Bottomswell off Under Junon (master-data stat table unarchived), bring sustained AoE healing, MATK/PATK Down, and neutral or Wind/Lightning burst.',
+    unlocks: 'Yuffie Playable Debut',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-mysterious-ninja', 'boss-rude', 'boss-elena'],
+    linkedAchievementIds: ['ach-08', 'ach-09'],
+  },
+  {
+    id: 'story-ff7-06',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 6,
+    title: 'On the Road',
+    releaseDate: 'Apr 3, 2024',
+    summary:
+      'Crossing the ocean on the Shinra Cargo Ship triggers a battle against Jenova-BIRTH. After passing Costa del Sol and Corel, Cait Sith joins at the Gold Saucer before Barret confronts Dyne in Corel Prison.',
+    objectives: [
+      'Defeat Jenova-BIRTH aboard the Cargo Ship using sustained neutral DPS and MDEF mitigation.',
+      'Reach Costa del Sol, Mt. Corel, and the Gold Saucer to recruit Cait Sith.',
+      'Resolve Barret\'s duel against Dyne in Corel Prison and clear the Chapter 6 Extra Section.',
+    ],
+    storyPartyTip:
+      'Both Jenova-BIRTH and Dyne have neutral elemental profiles. Build Barret\'s defensive weapons before entering the Corel Prison Story Party duel so he can self-sustain.',
+    unlocks: 'Cait Sith Playable Debut',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-jenova-birth', 'boss-dyne'],
+    linkedAchievementIds: ['ach-10', 'ach-11'],
+  },
+  {
+    id: 'story-ff7-07',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 7,
+    title: 'Our Hometowns',
+    releaseDate: 'Jul 18, 2024',
+    summary:
+      'Red XIII learns the truth about his father Seto inside Cosmo Canyon\'s Cave of the Gi, and the party explores Nibelheim\'s Shinra Mansion where Vincent awakens.',
+    objectives: [
+      'Navigate the Cave of the Gi and defeat Gi Nattak to uncover Seto\'s sacrifice.',
+      'Investigate the Shinra Mansion basement in Nibelheim, defeat Lost Number, and recruit Vincent.',
+      'Clear the Chapter 7 Extra Section.',
+    ],
+    storyPartyTip:
+      'Lost Number is weak to Water (+100%) and immune to Lightning (100% resist) with balanced 100 PDEF / 100 MDEF, letting either Water physical or Water magic carries shine.',
+    unlocks: 'Vincent Playable Debut',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-gi-nattak', 'boss-lost-number'],
+    linkedAchievementIds: ['ach-12', 'ach-13'],
+  },
+  {
+    id: 'story-ff7-08',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 8,
+    title: 'An Encounter with the Past',
+    releaseDate: 'Jan 16, 2025',
+    summary:
+      'The party reaches Rocket Town and recruits Cid after clashing with Palmer, detours through Wutai against Rapps, and returns to the Gold Saucer where Cait Sith\'s betrayal comes to light.',
+    objectives: [
+      'Defeat Palmer in Rocket Town to recruit Cid as a Supporter with Cross Sigil Overspeed.',
+      'Clear the Wutai arc against Rapps and survive the Gold Saucer Battle Square gauntlet.',
+      'Complete the Keystone climax and the Chapter 8 Extra Section.',
+    ],
+    storyPartyTip:
+      'Rapps is weak to Wind (+100%) and resists Water (80%). For Palmer in Rocket Town (master-data stat table unarchived), bring steady neutral DPS and basic DEF Down; because this chapter spreads across multiple Story Party lineups including Cid and Yuffie, carry universal Boost HP and Boost PATK/MATK sub-weapons.',
+    unlocks: 'Cid Playable Debut',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-rapps'],
+    linkedAchievementIds: ['ach-14', 'ach-15'],
+  },
+  {
+    id: 'story-ff7-09',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 9,
+    title: 'The Truth Revealed',
+    spoilerSafeTitle: 'FFVII Chapter 9 — Ancient Ruins & Capital',
+    releaseDate: 'Jul 16, 2025',
+    summary:
+      'Exploring the Temple of the Ancients pits the party against Red Dragon and Demon\'s Gate before the journey culminates in Aerith\'s death and the clash against Jenova-LIFE.',
+    objectives: [
+      'Overcome Red Dragon (Ice +200% weak, Fog Breath) inside the Temple of the Ancients.',
+      'Bring non-elemental DPS against Demon\'s Gate, which resists all six elements by 80%.',
+      'Defeat Jenova-LIFE at the Forgotten Capital and clear the Chapter 9 Extra Section.',
+    ],
+    storyPartyTip:
+      'Demon\'s Gate resists every element by 80%, and Jenova-LIFE carries much higher MDEF (200) than PDEF (75) — swap to physical non-elemental attackers and pack Healing Esuna (Fog) for Red Dragon.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-red-dragon', 'boss-demon-gate', 'boss-jenova-life'],
+    linkedAchievementIds: ['ach-16', 'ach-17'],
+  },
+  {
+    id: 'story-ff7-10',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 10,
+    title: 'A Looming Threat',
+    spoilerSafeTitle: 'FFVII Chapter 10 — Northern Crater Reckoning',
+    releaseDate: 'Apr 15, 2026',
+    summary:
+      'Listed on wikis as Looming Threat and on Steam as A Looming Threat: trekking past Icicle Inn into Gaea\'s Cliff and the Whirlwind Maze, the party battles Schizo and Jenova-DEATH before the true Nibelheim memory shatters Cloud\'s mind, the Weapons awaken, and Meteor is summoned.',
+    objectives: [
+      'Scale Gaea\'s Cliff and defeat the twin-headed dragon Schizo.',
+      'Overcome Jenova-DEATH in Main Section 2 EP2 (Whirlwind Maze, 157,100 recommended Power) using physical-leaning neutral DPS.',
+      'Survive the Junon aftermath and finish the Chapter 10 Extra Section.',
+    ],
+    storyPartyTip:
+      'Against Schizo on Gaea\'s Cliff (unarchived in enemy-stat), bring neutral non-elemental DPS and AoE MDEF Up so dual-element breaths never wipe Story Party. Jenova-DEATH carries zero elemental weakness and splits defenses heavily toward MDEF (200 MDEF vs. 75 PDEF), making physical attackers with PDEF Down far faster than casters.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-jenova-death'],
+    linkedAchievementIds: ['ach-18', 'ach-19'],
+  },
+  {
+    id: 'story-ff7-11',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 11,
+    title: 'Cloud Disappears',
+    spoilerSafeTitle: 'FFVII Chapter 11 — Mideel & Huge Materia',
+    releaseDate: 'Jul 1, 2026',
+    summary:
+      'While Cid leads the Huge Materia defense across Corel and Fort Condor, Ultimate Weapon strikes Mideel — plunging Cloud and Tifa into the Lifestream where Tifa reconstructs Cloud\'s real past.',
+    objectives: [
+      'Complete the Huge Materia missions across Corel and Fort Condor.',
+      'Repel Ultimate Weapon during the Mideel assault.',
+      'Restore Cloud\'s identity in the Lifestream sequence and clear the Chapter 11 Extra Section.',
+    ],
+    storyPartyTip:
+      'Ultima Weapon variants carry extreme defensive walls (up to 5,000 PDEF/MDEF in endgame variants), so stack PDEF/MDEF Down debuffs, Lightning on Vigor phases, and sustained party healing.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-ultima-weapon'],
+    linkedAchievementIds: ['ach-20', 'ach-21'],
+  },
+  {
+    id: 'story-ff7-12',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 12,
+    title: 'Demise of the Jenova Project',
+    spoilerSafeTitle: 'FFVII Chapter 12 — Return to Midgar',
+    releaseDate: 'Aug 12, 2026',
+    summary:
+      'Tracked under Steam Achievement Demise of the Jenova Project (wiki release table: Battle for the Planet, distinct from the Half-Anniversary event of the same name): Diamond Weapon marches toward Midgar before the party parachutes back in, topples Proud Clod, and confronts Heretic Hojo atop the Sister Ray amid Hojo\'s confession.',
+    objectives: [
+      'Intercept Diamond Weapon outside Midgar before Sister Ray fires.',
+      'Defeat Heidegger and Scarlet\'s Proud Clod inside the Midgar raid.',
+      'Confront Heretic Hojo at the Sister Ray and clear the Chapter 12 Extra Section.',
+    ],
+    storyPartyTip:
+      'For Diamond Weapon and Proud Clod (master-data stat tables unarchived), run high-OB neutral DPS with PDEF/MDEF Down, AoE defensive buffs, and manual Defense Stance on big bursts. Heretic Hojo has neutral affinities with balanced 200 PDEF / 200 MDEF; bring a dedicated Healer (Aerith or Matt) with party DEF buffs and status cleanses.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-hojo'],
+    linkedAchievementIds: ['ach-22', 'ach-23'],
+  },
+  {
+    id: 'story-ff7-13',
+    saga: 'ff7',
+    sagaLabel: 'Final Fantasy VII',
+    chapterNumber: 13,
+    title: 'The Planet\'s Answer',
+    spoilerSafeTitle: 'FFVII Chapter 13 — Final Chapter',
+    releaseDate: 'Sep 6, 2026',
+    summary:
+      'Tracked under Steam Achievement The Planet\'s Answer (wiki release table: The Planet\'s End): descending into the Northern Cave, the party faces the culminating gauntlet against Jenova-SYNTHESIS, Bizarro-Sephiroth, and Safer-Sephiroth to decide the fate of the Planet.',
+    objectives: [
+      'Descend the Northern Cave and defeat Jenova-SYNTHESIS.',
+      'Overcome Bizarro-Sephiroth and Safer-Sephiroth in Main Section 3 - EP3.',
+      'Unlock Cloud\'s 4th Limit Break (Omnislash) and finish the Chapter 13 Extra Section.',
+    ],
+    storyPartyTip:
+      'For the opening Northern Cave gauntlet against Jenova-SYNTHESIS and Bizarro-Sephiroth (story master-data unarchived), layer PDEF/MDEF Down, ATK Down, and AoE heals with high-OB neutral DPS. Pack Diamond Sigil coverage and AoE MDEF/PDEF mitigation for Safer-Sephiroth\'s Heartless Angel -> Supernova sequence and manual Defense Stance timing.',
+    warningBanner:
+      'Finale Unlock & EoS Milestone: Clearing Main Section 3 - EP3 permanently unlocks Cloud\'s Lv. 1 Omnislash (Charge Speed 7000). Released September 6, 2026, this chapter completed the main FFVII campaign one month prior to End of Service.',
+    unlocks: 'Cloud\'s 4th Limit Break: Omnislash (Main Section 3 - EP3)',
+    scopes: ['story-campaign', 'steam-achievement', 'archival-note'],
+    linkedBossIds: ['boss-safer-sephiroth'],
+    linkedAchievementIds: ['ach-24', 'ach-25'],
+  },
+
+  // =========================================================================
+  // CRISIS CORE -FINAL FANTASY VII- (8 Chapters — Complete)
+  // =========================================================================
+  {
+    id: 'story-cc-01',
+    saga: 'cc',
+    sagaLabel: 'Crisis Core -FFVII-',
+    chapterNumber: 1,
+    title: 'The Missing SOLDIER',
+    releaseDate: 'Sep 7, 2023',
+    summary:
+      'SOLDIER 2nd Class Zack Fair deploys with Angeal to Wutai during Operation Tamblin, battling Behemoth, Vajradhara Wu & Tai, and Ifrit as the Mass Desertion of SOLDIERs begins.',
+    objectives: [
+      'Clear the opening training simulation against Behemoth.',
+      'Storm Fort Tamblin, defeat Vajradhara Wu & Tai, and survive Ifrit\'s ambush.',
+      'Finish the Chapter 1 Extra Section.',
+    ],
+    storyPartyTip:
+      'Bring Earth attacks against Vajradhara Wu & Tai (who resist ATK/DEF debuffs in dungeon variants) and Ice attacks against Ifrit.',
+    unlocks: 'Co-op Content (Sub 1-3) & First Soldier Story (Main 3-6)',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-behemoth', 'boss-vajradhara', 'boss-ifrit'],
+    linkedAchievementIds: ['ach-26', 'ach-27'],
+  },
+  {
+    id: 'story-cc-02',
+    saga: 'cc',
+    sagaLabel: 'Crisis Core -FFVII-',
+    chapterNumber: 2,
+    title: 'A SOLDIER\'s Honor',
+    releaseDate: 'Dec 14, 2023',
+    summary:
+      'Zack and Tseng investigate Banora Village under Sephiroth\'s assignment, uncovering Genesis\'s roots before confronting Bahamut ahead of Shinra\'s bombing cover-up.',
+    objectives: [
+      'Investigate Banora Village alongside Tseng and locate Genesis\'s trail.',
+      'Defeat Bahamut during the Banora confrontation to complete Chapter 2.',
+    ],
+    storyPartyTip:
+      'Note that Crisis Core Chapter 2 has no Extra Section Steam Achievement — clearing the main chapter unlocks A SOLDIER\'s Honor. Shift into Defense Stance before Megaflare.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-bahamut'],
+    linkedAchievementIds: ['ach-28'],
+  },
+  {
+    id: 'story-cc-03',
+    saga: 'cc',
+    sagaLabel: 'Crisis Core -FFVII-',
+    chapterNumber: 3,
+    title: 'An Angel\'s Dream',
+    releaseDate: 'Jun 5, 2024',
+    summary:
+      'Genesis launches an assault on the Shinra Building with waves of Genesis Copies, forcing Zack and Sephiroth to uncover the truth behind Project G.',
+    objectives: [
+      'Defend the Shinra Building from Genesis Copies and A-Rejector units.',
+      'Uncover Hollander\'s Project G records and clear the Chapter 3 Extra Section (A-Rejector).',
+    ],
+    storyPartyTip:
+      'A-Rejector is weak to Wind (+100%) and immune to Earth (100% resist). Zack\'s solo/duo Story Party stretches benefit from equipping a secondary weapon with Cure or Boost HP / PDEF sub-weapons.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-a-rejector'],
+    linkedAchievementIds: ['ach-29', 'ach-30'],
+  },
+  {
+    id: 'story-cc-04',
+    saga: 'cc',
+    sagaLabel: 'Crisis Core -FFVII-',
+    chapterNumber: 4,
+    title: 'Encounters',
+    releaseDate: 'Aug 7, 2024',
+    summary:
+      'After falling into the Sector 5 Slums church and meeting Aerith, Zack explores the slums before being summoned back into battle against Bahamut Fury.',
+    objectives: [
+      'Complete the Sector 5 church meeting with Aerith and the Slums market chase.',
+      'Defeat Bahamut Fury in the main arc and Bahamut in the Chapter 4 Extra Section.',
+    ],
+    storyPartyTip:
+      'For both Bahamut Fury in the main arc (story master-data unarchived) and Bahamut in the Extra Section, slot Manaward or an MDEF-All Guild sub-weapon on Zack and Aerith, layer MATK Down, and shift to Defense Stance before Megaflare-tier magic bursts.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-bahamut'],
+    linkedAchievementIds: ['ach-31', 'ach-32'],
+  },
+  {
+    id: 'story-cc-05',
+    saga: 'cc',
+    sagaLabel: 'Crisis Core -FFVII-',
+    chapterNumber: 5,
+    title: 'In the Snowy Mountains',
+    spoilerSafeTitle: 'Crisis Core Chapter 5 — Modeoheim Mission',
+    releaseDate: 'Nov 20, 2024',
+    summary:
+      'Deployed to Modeoheim alongside Tseng and infantryman Cloud, Zack duels Genesis and faces Angeal Penance in the tragic climax ending in Angeal\'s death and the inheritance of the Buster Sword.',
+    objectives: [
+      'Traverse Modeoheim and clash with Genesis inside the Mako excavation facility.',
+      'Defeat Angeal Penance using Fire or Ice builds (avoiding Lightning, Earth, Water, and Wind).',
+      'Complete the Chapter 5 Extra Section.',
+    ],
+    storyPartyTip:
+      'Angeal Penance takes 2x damage from Fire and Ice (+100%) while resisting Lightning, Earth, Water, and Wind by 80% — check your Materia slots before locking Story Party.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-genesis', 'boss-angeal-penance'],
+    linkedAchievementIds: ['ach-33', 'ach-34'],
+  },
+  {
+    id: 'story-cc-06',
+    saga: 'cc',
+    sagaLabel: 'Crisis Core -FFVII-',
+    chapterNumber: 6,
+    title: 'The Truth Behind the Project',
+    spoilerSafeTitle: 'Crisis Core Chapter 6 — Nibelheim Assignment',
+    releaseDate: 'Feb 12, 2025',
+    summary:
+      'After defending Junon and building Aerith\'s flower wagon, Zack deploys to Nibelheim with Sephiroth and Cloud — culminating in Sephiroth burning the village and the reactor duel.',
+    objectives: [
+      'Defend Junon and complete Zack\'s farewell scenes in Midgar.',
+      'Investigate the Nibelheim Reactor and confront Sephiroth inside the reactor core.',
+      'Clear the Chapter 6 Extra Section.',
+    ],
+    storyPartyTip:
+      'Sephiroth is a neutral physical/magical duel; bring Zack\'s Twinkling Star or Cutlass for PATK/MATK/PDEF control and shift to Defense Stance for his heavy multi-hit slashes.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-sephiroth-story'],
+    linkedAchievementIds: ['ach-35', 'ach-36'],
+  },
+  {
+    id: 'story-cc-07',
+    saga: 'cc',
+    sagaLabel: 'Crisis Core -FFVII-',
+    chapterNumber: 7,
+    title: 'Awakening',
+    releaseDate: 'May 14, 2025',
+    summary:
+      'Four years after Nibelheim, Zack breaks free from Hojo\'s tubes with a mako-poisoned Cloud, evades Shinra pursuit across Nibelheim and Gongaga, and battles Hollander\'s Angeal Copy form.',
+    objectives: [
+      'Escape Shinra Mansion with Cloud and fend off Genesis Copies.',
+      'Defeat Hollander in Gongaga before heading toward Banora.',
+      'Complete the Chapter 7 Extra Section.',
+    ],
+    storyPartyTip:
+      'Pack Poison/status cleanses and a self-heal Materia on Zack for solo Story Party fights against Hollander.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-hollander'],
+    linkedAchievementIds: ['ach-37', 'ach-38'],
+  },
+  {
+    id: 'story-cc-08',
+    saga: 'cc',
+    sagaLabel: 'Crisis Core -FFVII-',
+    chapterNumber: 8,
+    title: 'War of the Beasts',
+    spoilerSafeTitle: 'Crisis Core Chapter 8 — Final Chapter',
+    releaseDate: 'Jan 21, 2026',
+    summary:
+      'Zack descends into Banora Underground to confront Genesis Avatar and Genesis, then faces the Shinra Army outside Midgar in Zack\'s last stand.',
+    objectives: [
+      'Defeat Genesis Avatar (resists Earth, Water, and Wind by 100%) and Genesis in Banora Underground.',
+      'Endure the Shinra Army climax on the Midgar outskirts.',
+      'Finish the Chapter 8 Extra Section to complete all 15 Crisis Core Steam Achievements.',
+    ],
+    storyPartyTip:
+      'Genesis Avatar completely negates Earth, Water, and Wind (100% resist) — equip Zack with non-elemental (Surfer Blade) or Ice (Pressure Ridge) setups.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-genesis-avatar', 'boss-genesis'],
+    linkedAchievementIds: ['ach-39', 'ach-40'],
+  },
+
+  // =========================================================================
+  // THE FIRST SOLDIER — EPISODE I (8 Chapters — Complete)
+  // =========================================================================
+  {
+    id: 'story-fs1-01',
+    saga: 'fs1',
+    sagaLabel: 'The First Soldier Ep. I',
+    chapterNumber: 1,
+    title: 'Rhadore Archipelago Survey',
+    releaseDate: 'Sep 7, 2023',
+    summary:
+      'Opening with a Year 2000 clash between Sephiroth and Glenn before flashing back to 1992, Team Glenn (Glenn, Matt, Lucia) crash-lands on Sijad Island during a Shinra reactor survey.',
+    objectives: [
+      'Clear Main Section 1 EP. 3 (Ribbit) to unlock Guilds, and defeat Baloir King (weak to Earth).',
+      'Finish Main Section 4 EP. 1 (A Quiet Struggle) to unlock Role Statstreams (Overspeed) and the Sealed Tower of Cetra.',
+      'Complete the Chapter 1 Extra Section.',
+    ],
+    storyPartyTip:
+      'Matt\'s healing weapons carry Team Glenn comfortably through every First Soldier Episode I Story Party fight; slot Quake or Quake Blow for Baloir King.',
+    warningBanner:
+      'Critical Progression Gate: Clearing First Soldier Ch. 1 Main Section 1 EP. 3 (Ribbit) unlocks Guilds, and Main Section 4 EP. 1 (A Quiet Struggle) unlocks Role Statstreams (Overspeed) and the Sealed Tower of Cetra: Midgar Falls (which unlocks Crisis Dungeons at B10F and Weapon Colosseum at B30F). Prioritize this chapter right after FFVII Ch. 1.',
+    unlocks: 'Guilds (Main 1-3 "Ribbit"); Role Statstreams (Overspeed) & Sealed Tower of Cetra (Main 4-1 "A Quiet Struggle")',
+    scopes: ['story-campaign', 'progression-warning', 'steam-achievement'],
+    linkedBossIds: ['boss-baloir-king'],
+    linkedAchievementIds: ['ach-41', 'ach-42'],
+  },
+  {
+    id: 'story-fs1-02',
+    saga: 'fs1',
+    sagaLabel: 'The First Soldier Ep. I',
+    chapterNumber: 2,
+    title: 'Rosen\'s Duty',
+    releaseDate: 'Sep 7, 2023',
+    summary:
+      'Team Glenn meets young islander Rosen ("Eye of Rhadore") and his dog Refu before their boat capsizes and Gallonbaloir strikes.',
+    objectives: [
+      'Follow Team Glenn\'s survey across the archipelago alongside Rosen.',
+      'Defeat Gallonbaloir (weak to Fire, Triangle Sigil) and clear the Chapter 2 Extra Section.',
+    ],
+    storyPartyTip:
+      'Pack Fire attacks and Triangle Ruin Materia to break Gallonbaloir\'s Stream Phase smoothly.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-gallonbaloir'],
+    linkedAchievementIds: ['ach-43', 'ach-44'],
+  },
+  {
+    id: 'story-fs1-03',
+    saga: 'fs1',
+    sagaLabel: 'The First Soldier Ep. I',
+    chapterNumber: 3,
+    title: 'An Unfamiliar, Hostile Island',
+    releaseDate: 'Sep 7, 2023',
+    summary:
+      'Surveying the Logues Ruins on the main island, Glenn, Matt, and Lucia are ambushed by Rhadoran remnants and fend off Spooky Balloon.',
+    objectives: [
+      'Push through Logues Ruins while fending off Rhadoran ambush squads.',
+      'Defeat Spooky Balloon and finish the Chapter 3 Extra Section.',
+    ],
+    storyPartyTip:
+      'Bring Lucia\'s defensive debuffs (Mad Minute) and Matt\'s AoE heal to keep Team Glenn healthy through multi-wave ruin fights.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-spooky-balloon'],
+    linkedAchievementIds: ['ach-45', 'ach-46'],
+  },
+  {
+    id: 'story-fs1-04',
+    saga: 'fs1',
+    sagaLabel: 'The First Soldier Ep. I',
+    chapterNumber: 4,
+    title: 'Attack of the Rhadoran',
+    releaseDate: 'Sep 7, 2023',
+    summary:
+      'Overwhelmed by the Rhadoran Army and Gallonbaloir, Team Glenn receives unexpected air-dropped reinforcement as Young Sephiroth assumes field command.',
+    objectives: [
+      'Hold off the Rhadoran Army assault and rematch Gallonbaloir.',
+      'Complete the Chapter 4 Extra Section.',
+    ],
+    storyPartyTip:
+      'Bring Fire weapons (Lucia\'s Marine Shooter / Rose Musket or Glenn\'s Crewkicker) plus Triangle Sigil Ruin for Gallonbaloir.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-gallonbaloir'],
+    linkedAchievementIds: ['ach-47', 'ach-48'],
+  },
+  {
+    id: 'story-fs1-05',
+    saga: 'fs1',
+    sagaLabel: 'The First Soldier Ep. I',
+    chapterNumber: 5,
+    title: 'A Hero\'s World',
+    releaseDate: 'Sep 28, 2023',
+    summary:
+      'Young Sephiroth joins the active playable roster during the Cawpine Caverns raid against Mole Crawler, sharing Hojo\'s treasured photograph of "Jenova" (actually Lucrecia).',
+    objectives: [
+      'Unlock Young Sephiroth as a permanent playable Attacker.',
+      'Clear Cawpine Caverns and defeat Mole Crawler (weak to Lightning & Earth).',
+      'Finish the Chapter 5 Extra Section.',
+    ],
+    storyPartyTip:
+      'Mole Crawler is immune to all four ATK and DEF debuffs in dungeon scaling — prioritize Lightning or Earth damage and party DEF buffs.',
+    unlocks: 'Young Sephiroth Playable Debut',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-mole-crawler'],
+    linkedAchievementIds: ['ach-49', 'ach-50'],
+  },
+  {
+    id: 'story-fs1-06',
+    saga: 'fs1',
+    sagaLabel: 'The First Soldier Ep. I',
+    chapterNumber: 6,
+    title: 'Memories of the Planet',
+    releaseDate: 'Feb 8, 2024',
+    summary:
+      'After completing the survey and losing his locket, Sephiroth and Team Glenn defy Shinra evacuation orders to warn Rosen as a destabilized mana torrent threatens the archipelago.',
+    objectives: [
+      'Push back into the destabilizing island to warn Rosen.',
+      'Defeat Gallonbaloir Akena (weak to Fire, Circle Sigil) and clear the Chapter 6 Extra Section.',
+    ],
+    storyPartyTip:
+      'Equip Fire Magic (Sephiroth\'s Withering Blaze or Fire Materia) and Circle Ruin to clear Gallonbaloir Akena\'s Stream Phase.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-gallonbaloir-akena'],
+    linkedAchievementIds: ['ach-51', 'ach-52'],
+  },
+  {
+    id: 'story-fs1-07',
+    saga: 'fs1',
+    sagaLabel: 'The First Soldier Ep. I',
+    chapterNumber: 7,
+    title: 'The Boy and the Hero',
+    spoilerSafeTitle: 'First Soldier Ep. I Chapter 7 — Archipelago Collapse',
+    releaseDate: 'May 15, 2024',
+    summary:
+      'As the island fractures around them, Team Glenn battles Buno D\'rhad before a devastating misunderstanding breaks Glenn\'s trust in Young Sephiroth forever.',
+    objectives: [
+      'Navigate the collapsing archipelago and defeat Buno D\'rhad.',
+      'Complete the Chapter 7 Extra Section.',
+    ],
+    storyPartyTip:
+      'Bring Matt\'s Centipede (AoE heal + party PDEF Up) alongside Lucia and Glenn for steady Story Party survivability.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-buno-drhad'],
+    linkedAchievementIds: ['ach-53', 'ach-54'],
+  },
+  {
+    id: 'story-fs1-08',
+    saga: 'fs1',
+    sagaLabel: 'The First Soldier Ep. I',
+    chapterNumber: 8,
+    title: 'The Hero Sephiroth',
+    spoilerSafeTitle: 'First Soldier Ep. I Chapter 8 — Episode I Finale',
+    releaseDate: 'May 15, 2024',
+    summary:
+      'Flashing forward to Fort Tamblin in Year 2000, the truth behind Rosen\'s final request is unveiled before closing with a fateful glimpse at the Edge of Creation.',
+    objectives: [
+      'Clear the Year 2000 Fort Tamblin finale and defeat Behemoth.',
+      'Complete Episode I to unlock The Hero Sephiroth Steam Achievement (no Ch. 8 Extra achievement).',
+    ],
+    storyPartyTip:
+      'Behemoth counters magic during Counter Stance and uses Cross Sigils; slot Cross Ruin Blow for clean breaks.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-behemoth'],
+    linkedAchievementIds: ['ach-55'],
+  },
+
+  // =========================================================================
+  // THE FIRST SOLDIER — EPISODE II (6 Chapters — Complete)
+  // =========================================================================
+  {
+    id: 'story-fs2-01',
+    saga: 'fs2',
+    sagaLabel: 'The First Soldier Ep. II',
+    chapterNumber: 1,
+    title: 'Wutai\'s Secret',
+    releaseDate: 'Oct 16, 2024',
+    summary:
+      'Young Angeal joins Young Sephiroth and videographer Russ Bachman on a mission into Wutai\'s Igara Forbidden Zone (Robio), where they meet Alissa Goldie and face Swordsmith Masamune.',
+    objectives: [
+      'Unlock Young Angeal as a permanent playable Tank.',
+      'Infiltrate Robio and defeat Swordsmith Masamune.',
+      'Clear the Episode II Chapter 1 Extra Section.',
+    ],
+    storyPartyTip:
+      'Angeal excels as a physical Tank with Stalwart Integrity (party PDEF + PATK Up) — invest early in his Statstream because Episode II Story Parties revolve around Sephiroth and Angeal.',
+    unlocks: 'Young Angeal Playable Debut',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-swordsmith-masamune'],
+    linkedAchievementIds: ['ach-56', 'ach-57'],
+  },
+  {
+    id: 'story-fs2-02',
+    saga: 'fs2',
+    sagaLabel: 'The First Soldier Ep. II',
+    chapterNumber: 2,
+    title: 'Robio\'s Hidden Truths',
+    releaseDate: 'Dec 18, 2024',
+    summary:
+      'Deepening the investigation around Da-Chao and Igara, Sephiroth and Angeal uncover the history of the swordsmith Masamune\'s massacre and confront Cursed Demon Masamune.',
+    objectives: [
+      'Uncover Robio and Da-Chao\'s historical records with Russ Bachman.',
+      'Defeat Cursed Demon Masamune and clear the Episode II Chapter 2 Extra Section.',
+    ],
+    storyPartyTip:
+      'Pair Angeal\'s defensive buffs with Sephiroth\'s high-potency elemental or neutral C. Abilities and keep Cure Materia on both if tackling Story Party without a dedicated Healer.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-cursed-demon-masamune'],
+    linkedAchievementIds: ['ach-58', 'ach-59'],
+  },
+  {
+    id: 'story-fs2-03',
+    saga: 'fs2',
+    sagaLabel: 'The First Soldier Ep. II',
+    chapterNumber: 3,
+    title: 'The Arduous Path to the Blade',
+    releaseDate: 'Apr 16, 2025',
+    summary:
+      'Inside Hodono Temple, spirits bewitch Young Sephiroth into coveting the blade Masamune while Young Angeal resists the mental pull through memories of the Buster Sword.',
+    objectives: [
+      'Advance through Hodono Temple and defeat Spirit Demon Masamune.',
+      'Finish the Episode II Chapter 3 Extra Section.',
+    ],
+    storyPartyTip:
+      'Carry status Esuna and Defense Stance timing for Hodono Temple\'s spectral debuffs.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-spirit-demon-masamune'],
+    linkedAchievementIds: ['ach-60', 'ach-61'],
+  },
+  {
+    id: 'story-fs2-04',
+    saga: 'fs2',
+    sagaLabel: 'The First Soldier Ep. II',
+    chapterNumber: 4,
+    title: 'Making a Choice',
+    releaseDate: 'Jun 11, 2025',
+    summary:
+      'Tracked under Steam Achievement Making a Choice (wiki/JP release table: The Ultimate Trial): entering the palace gardens and Umbral Void, Igara\'s spirits force Sephiroth through a cruel trial involving illusory comrades before the battle against Blighted Spirit.',
+    objectives: [
+      'Clear the Umbral Void trials and defeat Blighted Spirit.',
+      'Complete the Episode II Chapter 4 Extra Section.',
+    ],
+    storyPartyTip:
+      'Blighted Spirit has a neutral affinity profile; bring reliable DEF Down and high-OB weapons rather than chasing an elemental weakness.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-blighted-spirit'],
+    linkedAchievementIds: ['ach-62', 'ach-63'],
+  },
+  {
+    id: 'story-fs2-05',
+    saga: 'fs2',
+    sagaLabel: 'The First Soldier Ep. II',
+    chapterNumber: 5,
+    title: 'The Supreme Trial',
+    releaseDate: 'Oct 15, 2025',
+    summary:
+      'Pushing through the crimson corridors of Igara Sei Palace, Sephiroth relives the tribunal and defection of Glenn, Matt, and Lucia as spectral guardians close in.',
+    objectives: [
+      'Battle through the Igara Sei Palace spirit encounters.',
+      'Complete Episode II Chapter 5 (no Chapter 5 Extra Steam Achievement).',
+    ],
+    storyPartyTip:
+      'Stock AoE healing or strong self-sustain on Sephiroth and Angeal so consecutive palace waves never drain your HP before the final wave.',
+    scopes: ['story-campaign', 'steam-achievement'],
+    linkedBossIds: ['boss-blighted-spirit'],
+    linkedAchievementIds: ['ach-64'],
+  },
+  {
+    id: 'story-fs2-06',
+    saga: 'fs2',
+    sagaLabel: 'The First Soldier Ep. II',
+    chapterNumber: 6,
+    title: 'Masamune',
+    spoilerSafeTitle: 'First Soldier Ep. II Chapter 6 — Episode II Finale',
+    releaseDate: 'Oct 15, 2025',
+    summary:
+      'Young Sephiroth claims the legendary blade Masamune after defeating Shadow Sephiroth alongside an illusory Angeal and Revenant Mother Alissa, before a haunting epilogue reveals the true nature of Igara\'s illusions.',
+    objectives: [
+      'Defeat Shadow Sephiroth and the illusory Angeal inside the sanctum.',
+      'Overcome Revenant Mother Alissa to conclude Episode II.',
+      'Clear the Episode II Chapter 6 Extra Section to complete all 11 Episode II Steam Achievements.',
+    ],
+    storyPartyTip:
+      'Bring a full DEF-mitigation setup (Angeal PDEF Up + MATK/PATK Down) and manual Defense Stance for the two-stage finale gauntlet.',
+    warningBanner:
+      'Permanent vs. Limited-Time Note: THE FIRST SOLDIER: Episode - Three Ex-SOLDIERs (Oct 1–29, 2025, set in 1999 with boss Gallonbaloir Patres) remained a limited-time Seasonal Story event and was never converted into a permanent Story Mode chapter.',
+    scopes: ['story-campaign', 'steam-achievement', 'archival-note'],
+    linkedBossIds: ['boss-shadow-sephiroth', 'boss-revenant-mother-alissa'],
+    linkedAchievementIds: ['ach-65', 'ach-66'],
+  },
+
+  // =========================================================================
+  // ADVENT CHILDREN EC EDITION (1 Permanent Arc — Converted from Seasonal Event)
+  // =========================================================================
+  {
+    id: 'story-ac-01',
+    saga: 'ac',
+    sagaLabel: 'Advent Children EC Edition',
+    chapterNumber: 1,
+    title: 'Two Years Later',
+    spoilerSafeTitle: 'Advent Children EC Edition — Post-FFVII Arc',
+    releaseDate: 'Sep 6, 2025 (Permanent Oct 2025)',
+    summary:
+      'Two years after Meteorfall, Geostigma afflicts Edge while Kadaj, Loz, and Yazoo summon Bahamut SIN and trigger a fateful rematch against Sephiroth.',
+    objectives: [
+      'Battle Bahamut SIN in Edge and complete the climactic showdown against Sephiroth.',
+      'Clear Remembrance of Joy and Pain to unlock Sephiroth (Original) as a playable character.',
+    ],
+    storyPartyTip:
+      'Both Bahamut SIN and Sephiroth are neutral DPS checks; prioritize AoE MDEF/PDEF mitigation and strong non-elemental carries.',
+    warningBanner:
+      'Permanent Event Conversion & Roster Lock: Debuted as a limited-time 2nd Anniversary Seasonal Story (Sep 6 – Oct 22, 2025) before converting to permanent Story Mode (retaining clear status without re-issuing First Clear rewards). Sephiroth (Original) cannot share weapons, gear, or party slots with Young Sephiroth, and this campaign carries no Steam Achievements.',
+    unlocks: 'Sephiroth (Original) Playable Character (clear Remembrance of Joy and Pain)',
+    scopes: ['story-campaign', 'progression-warning', 'archival-note'],
+    linkedBossIds: ['boss-bahamut-sin', 'boss-sephiroth-story'],
+    linkedAchievementIds: [],
+  },
+
+  // =========================================================================
+  // DIRGE OF CERBERUS EC EDITION (3 Permanent Parts — Converted from Seasonal Events)
+  // =========================================================================
+  {
+    id: 'story-doc-01',
+    saga: 'doc',
+    sagaLabel: 'Dirge of Cerberus EC Edition',
+    chapterNumber: 1,
+    title: 'Arising Crisis',
+    releaseDate: 'Jan 28, 2026 (Permanent Mar 2026)',
+    summary:
+      'Covering Dirge of Cerberus Chapters 1–6, Deepground soldiers attack Kalm during the festival; Vincent teams up with Shelke and the WRO while clashing against Azul and Rosso.',
+    objectives: [
+      'Repel Deepground forces in Kalm and follow Vincent\'s alliance with the WRO.',
+      'Defeat Azul the Cerulean / Arch Azul and confront Rosso over the Protomateria.',
+    ],
+    storyPartyTip:
+      'Invest in Vincent\'s Galian Roar or S1976C (AoE MATK Down) before tackling Story Party sections so his solo/duo segments stay smooth; against Rosso (master-data stat table unarchived), bring PATK Down, PDEF Up, and manual Defense Stance.',
+    warningBanner:
+      'Permanent Event Conversion: Parts 1–3 debuted as limited-time Seasonal Story events (Jan–Jun 2026) before converting into permanent Story Mode without re-awarding First Clear rewards or adding Steam Achievements.',
+    scopes: ['story-campaign', 'archival-note'],
+    linkedBossIds: ['boss-arch-azul'],
+    linkedAchievementIds: [],
+  },
+  {
+    id: 'story-doc-02',
+    saga: 'doc',
+    sagaLabel: 'Dirge of Cerberus EC Edition',
+    chapterNumber: 2,
+    title: 'Breaking Chains',
+    releaseDate: 'Mar 25, 2026 (Permanent Apr 2026)',
+    summary:
+      'Covering Dirge of Cerberus Chapters 6–10, the WRO assaults Deepground headquarters beneath Midgar as Vincent battles Rosso the Crimson and Nero the Sable while deciphering Grimoire\'s secret reports.',
+    objectives: [
+      'Breach Deepground headquarters alongside Reeve\'s WRO assault.',
+      'Defeat Rosso the Crimson and Nero the Sable to reach the final sanctum.',
+    ],
+    storyPartyTip:
+      'Against Rosso the Crimson (master-data stat table unarchived), layer PATK Down and party PDEF Up with neutral high-OB DPS. Nero the Sable has neutral elemental affinities and high 2,000 PDEF / 2,000 MDEF — bring DEF Down debuffs and sustained party healing.',
+    scopes: ['story-campaign', 'archival-note'],
+    linkedBossIds: ['boss-nero'],
+    linkedAchievementIds: [],
+  },
+  {
+    id: 'story-doc-03',
+    saga: 'doc',
+    sagaLabel: 'Dirge of Cerberus EC Edition',
+    chapterNumber: 3,
+    title: 'Chaos Collides',
+    spoilerSafeTitle: 'Dirge of Cerberus Part 3 — Deepground Finale',
+    releaseDate: 'May 27, 2026 (Permanent Jun 2026)',
+    summary:
+      'Covering Dirge of Cerberus Chapter 10 through the finale, Vincent unleashes Chaos to confront Weiss the Immaculate and stop Omega Weapon from draining the Planet.',
+    objectives: [
+      'Defeat Weiss the Immaculate inside the Mako Reactor 0 core.',
+      'Overcome Omega Weapon to complete the Dirge of Cerberus EC Edition arc.',
+    ],
+    storyPartyTip:
+      'Weiss the Immaculate is neutral with 1,000 PDEF / 1,000 MDEF and high PATK — pair PDEF/PATK Down with Vincent\'s Chaos Rampage (LB3, Charge Speed 4000) and an AoE Healer; maintain the same DEF Down + AoE defensive buff shell against Omega Weapon (story master-data unarchived) with manual Defense Stance before big bursts.',
+    scopes: ['story-campaign', 'archival-note'],
+    linkedBossIds: ['boss-weiss'],
+    linkedAchievementIds: [],
+  },
+
+  // =========================================================================
+  // BEFORE CRISIS EC EDITION (3 Permanent Chapters — Complete)
+  // =========================================================================
+  {
+    id: 'story-bc-01',
+    saga: 'bc',
+    sagaLabel: 'Before Crisis EC Edition',
+    chapterNumber: 1,
+    title: 'Turks Business',
+    releaseDate: 'Jul 8, 2026',
+    summary:
+      'Turks rookies Aphromia and Rodd serve under Director Verdot against founding Avalanche leaders Elfe, Fuhito, and Shears, crossing paths with Sephiroth, Cloud, and Zack before Verdot is reassigned.',
+    objectives: [
+      'Follow Aphromia and Rodd through the early Shinra vs. Avalanche operations.',
+      'Confront Fuhito\'s Raven forces and complete Chapter 1.',
+    ],
+    storyPartyTip:
+      'Before Crisis story bosses (including Fuhito\'s Raven forces) released in Jul–Aug 2026 after master-data enemy-stat snapshots ended, so exact numeric affinities are not archived. Use Free Party with your top balanced trio (high-OB neutral Attacker + AoE Healer + DEF/ATK debuffer) and manual Defense Stance on telegraphed bursts.',
+    warningBanner:
+      'Final Archival Campaign (No Steam Achievements): Before Crisis Chapters 1–3 released between July 8 and August 26, 2026 after the End of Service notice to conclude the full Compilation story, and did not add Steam Achievements.',
+    scopes: ['story-campaign', 'archival-note'],
+    linkedBossIds: [],
+    linkedAchievementIds: [],
+  },
+  {
+    id: 'story-bc-02',
+    saga: 'bc',
+    sagaLabel: 'Before Crisis EC Edition',
+    chapterNumber: 2,
+    title: 'Turks Offensive',
+    spoilerSafeTitle: 'Before Crisis Chapter 2 — Turks Offensive',
+    releaseDate: 'Aug 5, 2026',
+    summary:
+      'Verdot returns to protect Aerith across Nibelheim, Wutai, Rocket Town, and Corel Reactor before Rufus is revealed as the traitor and Elfe is uncovered as Verdot\'s daughter carrying embedded Summon Materia.',
+    objectives: [
+      'Complete the Turks defense operations across Nibelheim, Wutai, Rocket Town, and Corel.',
+      'Clash with Fuhito and witness Tseng succeed Verdot as Director.',
+    ],
+    storyPartyTip:
+      'Exact numeric affinities for Before Crisis Ch. 2 (Fuhito & Raven skirmishes, Aug 2026) were never captured in community master-data tables; pack versatile non-elemental high-OB DPS, PDEF/MDEF Down, ATK Down, and AoE healing for back-to-back multi-location waves.',
+    scopes: ['story-campaign', 'archival-note'],
+    linkedBossIds: [],
+    linkedAchievementIds: [],
+  },
+  {
+    id: 'story-bc-03',
+    saga: 'bc',
+    sagaLabel: 'Before Crisis EC Edition',
+    chapterNumber: 3,
+    title: 'Turks Encirclement',
+    spoilerSafeTitle: 'Before Crisis Chapter 3 — Final Chapter',
+    releaseDate: 'Aug 26, 2026',
+    summary:
+      'Awakening from a three-year coma, Aphromia and the Turks defy Shinra to save Verdot and Elfe, defeating Fuhito and Zirconiade in a finale bridging directly into FFVII\'s Mako Reactor 1 bombing and Meteorfall.',
+    objectives: [
+      'Break Shinra\'s encirclement and defeat Fuhito.',
+      'Overcome Zirconiade to conclude Before Crisis EC Edition.',
+    ],
+    storyPartyTip:
+      'Exact numeric affinities for Before Crisis Ch. 3 (Fuhito and Zirconiade, Aug 2026) were not archived in master-data tables; run high-OB neutral DPS, PDEF/MDEF Down, AoE MDEF/PDEF Up, reliable ATK Down, and manual Defense Stance before Zirconiade\'s ultimate bursts.',
+    scopes: ['story-campaign', 'archival-note'],
+    linkedBossIds: [],
+    linkedAchievementIds: [],
+  },
+];
+
+export const CHARACTER_QUESTS: readonly CharacterQuestEntry[] = [
+  {
+    id: 'cq-01',
+    character: 'Cloud',
+    title: 'Memories Anew',
+    releaseDate: 'Sep 7, 2023',
+    summary:
+      'A permanent solo character side story following Cloud\'s reflections in Midgar, offering zero-stamina narrative battles tailored to Cloud.',
+    rewards: 'First Clear Blue Crystals, Character Memories, and Swordsman\'s Shield Highwind Relic milestone progress.',
+    scopes: ['story-campaign'],
+  },
+  {
+    id: 'cq-02',
+    character: 'Tifa',
+    title: 'A Fated Encounter',
+    releaseDate: 'Sep 7, 2023',
+    summary:
+      'A permanent solo character side story highlighting Tifa\'s life in Sector 7 before the events of the Sector 1 reactor mission.',
+    rewards: 'First Clear Blue Crystals, Character Memories, and Swordsman\'s Shield Highwind Relic milestone progress.',
+    scopes: ['story-campaign'],
+  },
+  {
+    id: 'cq-03',
+    character: 'Aerith',
+    title: 'A Dream Picnic',
+    releaseDate: 'Sep 7, 2023',
+    summary:
+      'A permanent solo character side story centered on Aerith\'s quiet moments in the Sector 5 Slums and church.',
+    rewards: 'First Clear Blue Crystals, Character Memories, and Swordsman\'s Shield Highwind Relic milestone progress.',
+    scopes: ['story-campaign'],
+  },
+  {
+    id: 'cq-04',
+    character: 'Barret',
+    title: 'A Dad\'s Struggles',
+    releaseDate: 'Dec 21, 2023',
+    summary:
+      'A permanent solo character side story showcasing Barret balancing Avalanche duties with caring for Marlene in Sector 7.',
+    rewards: 'First Clear Blue Crystals, Character Memories, and Swordsman\'s Shield Highwind Relic milestone progress.',
+    scopes: ['story-campaign'],
+  },
+  {
+    id: 'cq-05',
+    character: 'Zack',
+    title: 'My Hero',
+    releaseDate: 'Jun 1, 2026',
+    summary:
+      'The fifth and final permanent Character Quest, revisiting Zack\'s SOLDIER ideals and mentorship prior to the final months of service.',
+    rewards: 'First Clear Blue Crystals, Character Memories, and Swordsman\'s Shield Highwind Relic milestone progress.',
+    scopes: ['story-campaign'],
+  },
+];
+
+const STANDARD_PHYS_BOOSTS =
+  'Lv. 100 Max Statstream: +6,024 HP / +601 PATK / +587 MATK / +586 HEAL (1,880 Memories + 520 Noble Memories + 5,546 Power / 5,552 Magic / 5,552 Healing Pieces).';
+const STANDARD_HEAL_BOOSTS =
+  'Lv. 100 Max Statstream: +5,974 HP / +586 PATK / +601 MATK / +601 HEAL (1,880 Memories + 520 Noble Memories + 5,546 Power / 5,552 Magic / 5,552 Healing Pieces).';
+const ATTACKER_OVERSPEED =
+  'Reduces C. Ability ATB cost by 1 and boosts PATK/MATK. Role Stream (29 nodes; 150 Role + 40 Role Noble Memories): -6% O. Charge, +10% all 6 Elem. Potency, +1,500 HP, +300 PATK, +300 MATK.';
+const TANK_OVERSPEED =
+  'Reduces C. Ability ATB cost by 1 and boosts PDEF/MDEF. Role Stream (29 nodes; 150 Role + 40 Role Noble Memories): -6% O. Charge, +20% all 6 Elem. Resistance, +1,500 HP, +18 PDEF, +18 MDEF.';
+const HEALER_OVERSPEED =
+  'Reduces C. Ability ATB cost by 1 and boosts Healing Potency. Role Stream (29 nodes; 150 Role + 40 Role Noble Memories): -6% O. Charge, +18% Single Heal, +9% Group Heal, +1,500 HP, +180 HEAL.';
+
+export const PLAYABLE_CHARACTERS: readonly PlayableCharacterEntry[] = [
+  {
+    id: 'char-01',
+    name: 'Cloud',
+    origin: 'Final Fantasy VII',
+    role: 'Attacker',
+    overspeedSummary: ATTACKER_OVERSPEED,
+    lb1: 'Cross-Slash (Charge Speed 1800 — default)',
+    lb2: 'Blade Beam (Charge Speed 1800 — 10 Memories, 10k Gil, 30 Low-Grade Steel)',
+    lb3: 'Climhazzard (Charge Speed 900 — raise LB1 to Lv. 2)',
+    lb4: 'Omnislash (Charge Speed 7000, Max Lv. 1 — clear FFVII Ch. 13 Main Section 3 EP3)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_PHYS_BOOSTS,
+    unlockNote: 'Starter roster (Sep 7, 2023). Noble Memories farmed in The Amber Tower.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-02',
+    name: 'Barret',
+    origin: 'Final Fantasy VII',
+    role: 'Tank',
+    overspeedSummary: TANK_OVERSPEED,
+    lb1: 'Grenade Bomb (Charge Speed 1800 — default)',
+    lb2: 'Mindblow (Charge Speed 1800 — 10 Memories, 10k Gil, 30 Low-Grade Steel)',
+    lb3: 'Satellite Beam (Charge Speed 900 — raise LB1 to Lv. 2)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_PHYS_BOOSTS,
+    unlockNote: 'Starter roster (Sep 7, 2023). Noble Memories farmed in The Amber Tower.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-03',
+    name: 'Tifa',
+    origin: 'Final Fantasy VII',
+    role: 'Attacker',
+    overspeedSummary: ATTACKER_OVERSPEED,
+    lb1: 'Somersault (Charge Speed 800 — default)',
+    lb2: 'Waterkick (Charge Speed 1800 — 10 Memories, 10k Gil, 30 Rose Gold)',
+    lb3: 'Dolphin Blow (Charge Speed 900 — raise LB1 to Lv. 2)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_PHYS_BOOSTS,
+    unlockNote: 'Starter roster (Sep 7, 2023). Noble Memories farmed in The Amber Tower.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-04',
+    name: 'Aerith',
+    origin: 'Final Fantasy VII',
+    role: 'Healer',
+    overspeedSummary: HEALER_OVERSPEED,
+    lb1: 'Healing Wind (Charge Speed 1800 — default)',
+    lb2: 'Seal Evil (Charge Speed 1800 — 10 Memories, 10k Gil, 30 Electrum)',
+    lb3: 'Breath of the Earth (Charge Speed 1200 — raise LB1 to Lv. 2; premier debuff cleanse)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_HEAL_BOOSTS,
+    unlockNote: 'Starter roster (Sep 7, 2023). Noble Memories farmed in The Cerulean and The Golden Towers.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-05',
+    name: 'Red XIII',
+    origin: 'Final Fantasy VII',
+    role: 'Healer',
+    overspeedSummary: HEALER_OVERSPEED,
+    lb1: 'Sled Fang (Charge Speed 800 — default)',
+    lb2: 'Lunatic High (Charge Speed 1800 — 10 Memories, 10k Gil, 30 Electrum)',
+    lb3: 'Stardust Ray (Charge Speed 1200 — raise LB1 to Lv. 2; strips boss buffs)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_HEAL_BOOSTS,
+    unlockNote: 'Starter roster (Sep 7, 2023). Noble Memories farmed in The Amber and The Azure Towers.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-06',
+    name: 'Yuffie',
+    origin: 'Final Fantasy VII',
+    role: 'Attacker',
+    overspeedSummary: ATTACKER_OVERSPEED,
+    lb1: 'Bloodfest (Charge Speed 1800 — default)',
+    lb2: 'Clear Tranquil (Charge Speed 1800 — 10 Memories, 10k Gil, 30 Low-Grade Steel)',
+    lb3: 'Landscaper (Charge Speed 900 — raise LB1 to Lv. 2)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_PHYS_BOOSTS,
+    unlockNote: 'Added Jan 2024 (FFVII Ch. 5). Noble Memories farmed in The Cerulean and The Peridot Towers.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-07',
+    name: 'Cait Sith',
+    origin: 'Final Fantasy VII',
+    role: 'Supporter',
+    overspeedSummary:
+      'Reduces C. Ability ATB cost by 1, boosts PATK/MATK, and grants +1 Circle Sigil break. Role Stream (29 nodes; 150 Role + 40 Role Noble Memories): -6% O. Charge, +60% Buff & Debuff Duration, +1,500 HP, +300 PATK, +300 MATK.',
+    lb1: 'Dice (Charge Speed 1800 — default)',
+    lb2: 'Toy Box (Charge Speed 800 — 10 Memories, 10k Gil, 30 Rose Gold)',
+    lb3: 'Moogle Dance (Charge Speed 800 — raise LB1 to Lv. 2)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_PHYS_BOOSTS,
+    unlockNote: 'Added Apr 2024 (FFVII Ch. 6). Noble Memories farmed in The Cerulean Tower.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-08',
+    name: 'Vincent',
+    origin: 'Final Fantasy VII',
+    role: 'Attacker',
+    overspeedSummary: ATTACKER_OVERSPEED,
+    lb1: 'Berserk Dance (Charge Speed 1800 — default)',
+    lb2: 'Beast Flare (Charge Speed 4000 — 10 Memories, 10k Gil, 30 Low-Grade Steel)',
+    lb3: 'Chaos Rampage (Charge Speed 4000 — raise LB1 to Lv. 2)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_PHYS_BOOSTS,
+    unlockNote: 'Added Jul 2024 (FFVII Ch. 7). Noble Memories farmed in The Golden Tower.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-09',
+    name: 'Cid',
+    origin: 'Final Fantasy VII',
+    role: 'Supporter',
+    overspeedSummary:
+      'Reduces C. Ability ATB cost by 1, boosts PATK/MATK, and grants +1 Cross Sigil break. Role Stream (29 nodes; 150 Role + 40 Role Noble Memories): -6% O. Charge, +60% Buff & Debuff Duration, +1,500 HP, +300 PATK, +300 MATK.',
+    lb1: 'Boost Jump (Charge Speed 1800 — default)',
+    lb2: 'Dynamite (Charge Speed 800 — 10 Memories, 10k Gil, 30 Rose Gold)',
+    lb3: 'Hyper Jump (Charge Speed 1800 — raise LB1 to Lv. 2)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_PHYS_BOOSTS,
+    unlockNote: 'Added Jan 15, 2025 (FFVII Ch. 8). Noble Memories farmed in The Peridot Tower.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-10',
+    name: 'Zack',
+    origin: 'Crisis Core -FFVII-',
+    role: 'Attacker',
+    overspeedSummary: ATTACKER_OVERSPEED,
+    lb1: 'Slash Combo (Charge Speed 1800 — default)',
+    lb2: 'Meteor Shots (Charge Speed 1800 — 10 Memories, 10k Gil, 30 Rose Gold)',
+    lb3: 'Apocalypse (Charge Speed 900 — raise LB1 to Lv. 2)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_PHYS_BOOSTS,
+    unlockNote: 'Starter roster (Sep 7, 2023). Noble Memories farmed in The Cerulean and The Azure Towers.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-11',
+    name: 'Glenn',
+    origin: 'The First Soldier',
+    role: 'Tank',
+    overspeedSummary: TANK_OVERSPEED,
+    lb1: 'Blazing Onslaught (Charge Speed 1800 — default)',
+    lb2: 'Stage of Defeat (Charge Speed 1800 — 10 Memories, 10k Gil, 30 Low-Grade Steel)',
+    lb3: 'Hell on Wheels (Charge Speed 900 — raise LB1 to Lv. 2)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_PHYS_BOOSTS,
+    unlockNote: 'Starter roster (Sep 7, 2023). Noble Memories farmed in The Emerald Tower.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-12',
+    name: 'Matt',
+    origin: 'The First Soldier',
+    role: 'Healer',
+    overspeedSummary: HEALER_OVERSPEED,
+    lb1: 'Valiant Attempt (Charge Speed 1800 — default)',
+    lb2: 'Gigantic Shield (Charge Speed 1800 — 10 Memories, 10k Gil, 30 Electrum)',
+    lb3: 'Vanquishing X (Charge Speed 1200 — raise LB1 to Lv. 2)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_HEAL_BOOSTS,
+    unlockNote: 'Starter roster (Sep 7, 2023). Noble Memories farmed in The Emerald and The Peridot Towers.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-13',
+    name: 'Lucia',
+    origin: 'The First Soldier',
+    role: 'Supporter',
+    overspeedSummary:
+      'Reduces C. Ability ATB cost by 1, boosts PATK/MATK, and grants +1 Triangle Sigil break. Role Stream (29 nodes; 150 Role + 40 Role Noble Memories): -6% O. Charge, +60% Buff & Debuff Duration, +1,500 HP, +300 PATK, +300 MATK.',
+    lb1: 'Queen\'s Shot (Charge Speed 1800 — default)',
+    lb2: 'Cerulean Raven (Charge Speed 1800 — 10 Memories, 10k Gil, 30 Rose Gold)',
+    lb3: 'Cheering Shots (Charge Speed 800 — raise LB1 to Lv. 2)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_PHYS_BOOSTS,
+    unlockNote: 'Starter roster (Sep 7, 2023). Noble Memories farmed in The Emerald and The Golden Towers.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-14',
+    name: 'Sephiroth',
+    origin: 'The First Soldier (Young Sephiroth)',
+    role: 'Attacker',
+    overspeedSummary: ATTACKER_OVERSPEED,
+    lb1: 'Astral Gate (Charge Speed 1800 — default)',
+    lb2: 'Ardent Flare (Charge Speed 1800 — 10 Memories, 10k Gil, 30 Electrum)',
+    lb3: 'Heliacal Rising (Charge Speed 1000 — raise LB1 to Lv. 2)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_PHYS_BOOSTS,
+    unlockNote: 'Added Sep 28, 2023 (First Soldier Ep. I Ch. 5). Noble Memories farmed in The Emerald Tower.',
+    specialRestriction:
+      'Cannot be deployed in the same party as Sephiroth (Original), and exclusive weapons/gear are strictly separated.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-15',
+    name: 'Angeal',
+    origin: 'The First Soldier (Young Angeal)',
+    role: 'Tank',
+    overspeedSummary: TANK_OVERSPEED,
+    lb1: 'Heavy Assault (Charge Speed 1800 — default)',
+    lb2: 'Serit Arbores (Charge Speed 1800 — 10 Memories, 10k Gil, 30 Electrum)',
+    lb3: 'Ad Astra (Charge Speed 800 — raise LB1 to Lv. 2)',
+    streamNodes: 442,
+    statBoostSummary: STANDARD_PHYS_BOOSTS,
+    unlockNote: 'Added Oct 16, 2024 (First Soldier Ep. II Ch. 1). Noble Memories farmed in The Azure Tower.',
+    scopes: ['story-campaign', 'endgame-permanent'],
+  },
+  {
+    id: 'char-16',
+    name: 'Sephiroth (Original)',
+    spoilerSafeName: '2nd Anniversary Secret Character',
+    origin: 'Advent Children EC Edition (2nd Anniversary)',
+    role: 'Unknown',
+    overspeedSummary:
+      'Unknown Tuning (max 10s): Grants damage immunity (gauge drops 10% each time absorbed damage exceeds 30% of max HP), sets all C. Ability ATB costs to 1, and boosts self ATK. Innate unique R. Ability: Reprieve (once-per-battle revive at 25% HP + 10s Invincible). Role Stream (29 nodes; unlocked at Lv. 10; requires Unknown Memory & Unknown Noble Memory): -6% O. Charge, +10% all 6 Elem. Potency, +1,500 HP, +300 PATK, +300 MATK.',
+    lb1: 'Octaslash (Charge Speed 900 — default)',
+    lb2: 'None (exclusive single-LB kit)',
+    lb3: 'None (exclusive single-LB kit)',
+    streamNodes: 424,
+    statBoostSummary:
+      '424-node Lv. 100 Statstream yielding identical final totals (+6,024 HP / +601 PATK / +587 MATK / +586 HEAL; 1,880 Memories + 520 Noble Memories + 5,546 Power / 5,552 Magic / 5,552 Healing Pieces). Memories, Noble Memories, and Unknown Memories come from his Enhancement Event rather than Colosseum of the Chosen.',
+    unlockNote: 'Added Sep 6/7, 2025 (with Masamune & Kotetsu 5-star launch gifts). Unlocked by clearing Remembrance of Joy and Pain in Advent Children EC Edition.',
+    specialRestriction:
+      'Cannot share exclusive weapons or gear with Young Sephiroth and cannot join the same Solo party formation (Co-op lifts the formation lock). Role Stream unlocks at Lv. 10.',
+    scopes: ['story-campaign', 'endgame-permanent', 'progression-warning'],
+  },
+];
