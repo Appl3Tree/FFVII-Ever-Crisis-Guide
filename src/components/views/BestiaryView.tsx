@@ -138,9 +138,9 @@ export function BestiaryView({
 
   return (
     <div className="space-y-4">
-      <header className="deck-card deck-stance-rule space-y-3 p-5 sm:p-6">
-        <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-teal-strong)]">
-          <span className="deck-badge-teal rounded px-2 py-0.5">C4</span>
+      <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
+        <p className="deck-module-line">
+          <span className="deck-badge-teal px-2 py-0.5">C4</span>
           <span>Archival Combat Reference · {BESTIARY.length} Permanent Bosses</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">

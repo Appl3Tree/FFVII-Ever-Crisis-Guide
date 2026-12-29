@@ -134,9 +134,9 @@ export function CommandPalette({
                     onSelectResult(rec);
                     onClose();
                   }}
-                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors ${
+                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-[3px] border px-3 py-2.5 text-left transition-colors ${
                     selected
-                      ? 'border-[var(--accent-defense)] bg-[var(--accent-defense-soft)]'
+                      ? 'border-[var(--accent-defense)] bg-[var(--accent-defense-soft)] shadow-[inset_3px_0_var(--signal-cyan)]'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)]'
                   }`}
                 >

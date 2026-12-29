@@ -26,12 +26,12 @@ export const LoadoutAndOverboostSvg = memo(function LoadoutAndOverboostSvg() {
         </desc>
 
         {/* Left Panel: Loadout Carry-Over */}
-        <rect x="12" y="14" width="476" height="272" rx="12" fill="var(--bg-inset)" stroke="var(--accent-defense)" strokeWidth="1.8" />
+        <rect x="12" y="14" width="476" height="272" rx="3" fill="var(--bg-inset)" stroke="var(--accent-defense)" strokeWidth="1.8" />
         <text x="28" y="40" fill="var(--accent-defense-strong)" fontSize="13.5" fontWeight="700">
           9-SLOT LOADOUT R. ABILITY CARRY-OVER MATH
         </text>
 
-        <rect x="28" y="54" width="444" height="68" rx="8" fill="var(--bg-card)" stroke="var(--accent-teal)" strokeWidth="1.5" />
+        <rect x="28" y="54" width="444" height="68" rx="3" fill="var(--bg-card)" stroke="var(--accent-teal)" strokeWidth="1.5" />
         <text x="42" y="75" fill="var(--accent-teal-strong)" fontSize="11.5" fontWeight="700">
           100% FULL R. ABILITY POINTS (UN-HALVED)
         </text>
@@ -42,7 +42,7 @@ export const LoadoutAndOverboostSvg = memo(function LoadoutAndOverboostSvg() {
           • Ultimate Weapon (6★ UC slot) · Main Gear / Costume (Arcanum)
         </text>
 
-        <rect x="28" y="134" width="444" height="86" rx="8" fill="var(--bg-card)" stroke="var(--accent-amber)" strokeWidth="1.5" />
+        <rect x="28" y="134" width="444" height="86" rx="3" fill="var(--bg-card)" stroke="var(--accent-amber)" strokeWidth="1.5" />
         <text x="42" y="155" fill="var(--accent-amber-strong)" fontSize="11.5" fontWeight="700">
           50% R. ABILITY POINTS — FLOORED PER SLOT FIRST
         </text>
@@ -64,27 +64,27 @@ export const LoadoutAndOverboostSvg = memo(function LoadoutAndOverboostSvg() {
         </text>
 
         {/* Right Panel: Overboost Breakpoints */}
-        <rect x="512" y="14" width="476" height="272" rx="12" fill="var(--bg-inset)" stroke="var(--accent-amber)" strokeWidth="1.8" />
+        <rect x="512" y="14" width="476" height="272" rx="3" fill="var(--bg-inset)" stroke="var(--accent-amber)" strokeWidth="1.8" />
         <text x="528" y="40" fill="var(--accent-amber-strong)" fontSize="13.5" fontWeight="700">
           OVERBOOST BREAKPOINTS (200 PARTS = +1 OB STEP)
         </text>
 
-        <rect x="528" y="54" width="444" height="38" rx="7" fill="var(--bg-card)" stroke="var(--border-subtle)" />
+        <rect x="528" y="54" width="444" height="38" rx="3" fill="var(--bg-card)" stroke="var(--border-subtle)" />
         <text x="542" y="77" fill="var(--text-primary)" fontSize="11.5" fontWeight="700">
           OB0 (Base 5★): Unlocks Lv. 80+ uncaps &amp; 2nd R. Ability at Lv. 70
         </text>
 
-        <rect x="528" y="100" width="444" height="38" rx="7" fill="var(--bg-card)" stroke="var(--accent-teal)" strokeWidth="1.5" />
+        <rect x="528" y="100" width="444" height="38" rx="3" fill="var(--bg-card)" stroke="var(--accent-teal)" strokeWidth="1.5" />
         <text x="542" y="123" fill="var(--accent-teal-strong)" fontSize="11.5" fontWeight="700">
           OB1 (1st Dupe — Biggest Spike): Upgrades C. Ability + R1 + R2
         </text>
 
-        <rect x="528" y="146" width="444" height="38" rx="7" fill="var(--bg-card)" stroke="var(--accent-defense)" strokeWidth="1.5" />
+        <rect x="528" y="146" width="444" height="38" rx="3" fill="var(--bg-card)" stroke="var(--accent-defense)" strokeWidth="1.5" />
         <text x="542" y="169" fill="var(--accent-defense-strong)" fontSize="11.5" fontWeight="700">
           OB6 (6th Dupe — Support Stop): Major C. Ability upgrade (0 R. gain)
         </text>
 
-        <rect x="528" y="192" width="444" height="38" rx="7" fill="var(--bg-card)" stroke="var(--accent-amber)" strokeWidth="1.5" />
+        <rect x="528" y="192" width="444" height="38" rx="3" fill="var(--bg-card)" stroke="var(--accent-amber)" strokeWidth="1.5" />
         <text x="542" y="215" fill="var(--accent-amber-strong)" fontSize="11.5" fontWeight="700">
           OB10 (11 Total 5★ Copies): Max C. Ability (++) + Final R1 Boost
         </text>

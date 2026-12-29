@@ -2,6 +2,9 @@ import { memo, useMemo, useState } from 'react';
 import { Calculator, RotateCcw } from 'lucide-react';
 import { R_ABILITY_LEVEL_THRESHOLDS, R_ABILITY_PRESETS } from '../../data/bestiaryArmoryAndShops';
 
+const GAUGE_STEP = 52;
+const GAUGE_WIDTH = 44;
+
 function parsePts(raw: string): number {
   const n = Number.parseInt(raw, 10);
   if (!Number.isFinite(n) || n < 0) return 0;
@@ -99,7 +102,11 @@ export const RAbilityCalculator = memo(function RAbilityCalculator() {
   };
 
   return (
-    <section className="deck-card deck-stance-rule space-y-4 p-4 sm:p-5">
+    <section className="deck-card deck-module space-y-4 p-4 sm:p-5">
+      <div className="deck-module-line justify-between">
+        <span>Loadout Power Console</span>
+        <span>50% Floor Per Slot · 10-Tier Ladder</span>
+      </div>
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="inline-flex items-center gap-2 font-deck text-lg font-bold">
@@ -162,34 +169,97 @@ export const RAbilityCalculator = memo(function RAbilityCalculator() {
         ))}
       </div>
 
-      <div role="status" aria-live="polite" className="deck-callout-defense flex flex-wrap items-center justify-between gap-3 p-3.5 text-sm">
-        <div className="space-y-0.5">
-          <p className="font-deck text-base font-bold">
-            Effective Total: <span className="font-mono text-[var(--accent-teal-strong)]">{calc.total} pts</span> ·{' '}
-            <span className="font-mono text-[var(--accent-defense-strong)]">
-              Lv. {calc.level} / {preset.maxLevel}
-            </span>
-          </p>
-          <p className="text-xs text-[var(--text-secondary)]">
-            {calc.currentBonus ? `Current tier: ${calc.currentBonus} · ` : ''}
-            Max cap: {preset.maxBonusLabel}
-            {calc.nextThreshold !== null
-              ? ` · Need +${calc.neededForNext} more carried pts for Lv. ${calc.level + 1} (${calc.nextThreshold} pts).`
-              : ' · Maximum level reached!'}
-          </p>
+      <div role="status" aria-live="polite" className="deck-gauge space-y-3 p-3.5 text-sm">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <div>
+            <p className="font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+              R. Ability Power Gauge · {preset.name}
+            </p>
+            <p className="font-deck text-base font-bold">
+              Effective Total: <span className="font-mono text-[var(--accent-teal-strong)]">{calc.total} pts</span> ·{' '}
+              <span className="font-mono text-[var(--accent-defense-strong)]">
+                Lv. {calc.level} / {preset.maxLevel}
+              </span>
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 font-mono text-xs">
+            {calc.roundingLoss > 0 && (
+              <span className="deck-badge-amber px-2 py-1 font-medium">
+                {calc.roundingLoss} odd-slot pt{calc.roundingLoss === 1 ? '' : 's'} lost to 50% floor
+              </span>
+            )}
+            {calc.wastedOverflow > 0 && (
+              <span className="deck-badge-attack px-2 py-1 font-medium">
+                +{calc.wastedOverflow} pts truncated past {preset.capPoints}-pt cap
+              </span>
+            )}
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2 font-mono text-xs">
-          {calc.roundingLoss > 0 && (
-            <span className="deck-badge-amber rounded px-2 py-1 font-semibold">
-              {calc.roundingLoss} odd-slot pt{calc.roundingLoss === 1 ? '' : 's'} lost to 50% floor
-            </span>
-          )}
-          {calc.wastedOverflow > 0 && (
-            <span className="deck-badge-attack rounded px-2 py-1 font-semibold">
-              +{calc.wastedOverflow} pts truncated past {preset.capPoints}-pt cap
-            </span>
-          )}
-        </div>
+
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 518 68" className="h-auto w-full">
+          {R_ABILITY_LEVEL_THRESHOLDS.map((threshold, index) => {
+            const x = 3 + index * GAUGE_STEP;
+            const prev = index === 0 ? 0 : R_ABILITY_LEVEL_THRESHOLDS[index - 1]!;
+            const available = index < preset.maxLevel;
+            const reached = available && calc.total >= threshold;
+            const ratio =
+              !available || calc.total <= prev
+                ? 0
+                : Math.min(1, (calc.total - prev) / (threshold - prev));
+            const fillWidth = Math.round(ratio * (GAUGE_WIDTH - 4));
+            const fillClass =
+              index === preset.maxLevel - 1 && reached
+                ? 'deck-gauge-cap'
+                : reached
+                  ? 'deck-gauge-full'
+                  : 'deck-gauge-charge';
+
+            return (
+              <g key={threshold}>
+                <text
+                  x={x + GAUGE_WIDTH / 2}
+                  y="11"
+                  textAnchor="middle"
+                  fill={reached ? 'var(--accent-teal-strong)' : 'var(--text-muted)'}
+                  fontSize="10"
+                  className="font-mono"
+                >
+                  L{index + 1}
+                </text>
+                <rect x={x} y="16" width={GAUGE_WIDTH} height="30" rx="2" className="deck-gauge-well" />
+                {available ? (
+                  fillWidth > 0 && (
+                    <rect x={x + 2} y="18" width={fillWidth} height="26" rx="1" className={fillClass} />
+                  )
+                ) : (
+                  <path
+                    d={`M${x + 6} 40L${x + GAUGE_WIDTH - 6} 22`}
+                    strokeWidth="1.5"
+                    className="deck-gauge-lock"
+                  />
+                )}
+                <text
+                  x={x + GAUGE_WIDTH / 2}
+                  y="60"
+                  textAnchor="middle"
+                  fill={available ? 'var(--text-secondary)' : 'var(--text-muted)'}
+                  fontSize="10"
+                  className="font-mono"
+                >
+                  {available ? `${threshold}pt` : 'CAP'}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+
+        <p className="text-xs text-[var(--text-secondary)]">
+          {calc.currentBonus ? `Current tier: ${calc.currentBonus} · ` : ''}
+          Max cap: {preset.maxBonusLabel}
+          {calc.nextThreshold !== null
+            ? ` · Need +${calc.neededForNext} more carried pts for Lv. ${calc.level + 1} (${calc.nextThreshold} pts).`
+            : ' · Maximum level reached!'}
+        </p>
       </div>
     </section>
   );

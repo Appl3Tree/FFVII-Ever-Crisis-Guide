@@ -35,9 +35,9 @@ export const DeckCheckbox = memo(function DeckCheckbox({
       />
       <span
         aria-hidden="true"
-        className={`flex h-5 w-5 items-center justify-center rounded border transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--focus-ring)] ${
+        className={`flex h-5 w-5 items-center justify-center rounded-[3px] border transition-colors peer-focus-visible:outline peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-[var(--focus-ring)] ${
           checked
-            ? 'border-[var(--accent-teal)] bg-[var(--accent-teal)] text-white dark:text-[#041f1e]'
+            ? 'border-[var(--accent-teal)] bg-[var(--accent-teal)] text-[var(--on-command)]'
             : 'border-[var(--border-control)] bg-[var(--bg-card)] text-transparent'
         }`}
       >

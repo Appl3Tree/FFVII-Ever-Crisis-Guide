@@ -48,6 +48,15 @@ const MATERIA_CATEGORIES: readonly ('All' | MateriaRecipeEntry['category'])[] = 
   'Healing & Esuna',
 ];
 
+function potencyReadout(text: string) {
+  if (!text.includes('%')) return text;
+  return text.split(/(\d+(?:\.\d+)?%)/).map((part, index) =>
+    index % 2 === 0 ? part : (
+      <span key={index} className="font-mono font-medium text-[var(--accent-teal-strong)]">{part}</span>
+    ),
+  );
+}
+
 export function ArmoryMateriaView({
   pendingNav,
   onConsumeNav,
@@ -179,9 +188,9 @@ export function ArmoryMateriaView({
 
   return (
     <div className="space-y-4">
-      <header className="deck-card deck-stance-rule space-y-3 p-5 sm:p-6">
-        <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-teal-strong)]">
-          <span className="deck-badge-teal rounded px-2 py-0.5">C5</span>
+      <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
+        <p className="deck-module-line">
+          <span className="deck-badge-teal px-2 py-0.5">C5</span>
           <span>Loadout Architecture · Permanent Weapons, Materia Forge &amp; Exchanges</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
@@ -203,7 +212,7 @@ export function ArmoryMateriaView({
         </div>
       </details>
 
-      <div role="tablist" aria-label="Armory reference directories" className="deck-card flex flex-wrap gap-1.5 p-2.5">
+      <div role="tablist" aria-label="Armory reference directories" className="deck-tab-tray flex flex-wrap gap-1.5 p-2.5">
         {ARMORY_TABS.map((tab) => {
           const selected = activeTab === tab.id;
           return (
@@ -217,7 +226,7 @@ export function ArmoryMateriaView({
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveTab(tab.id)}
               onKeyDown={(e) => handleTabListKeyDown(e, ARMORY_TAB_IDS, activeTab, setActiveTab, 'armory')}
-              className={`deck-touch px-3.5 text-xs font-semibold ${selected ? 'deck-btn-active' : 'deck-btn-ghost'}`}
+              className={`deck-tab deck-touch px-3.5 ${selected ? 'deck-btn-active' : 'deck-btn-ghost'}`}
             >
               {tab.label}
             </button>
@@ -264,6 +273,7 @@ export function ArmoryMateriaView({
               }}
               className={`deck-touch px-3 text-xs font-semibold ${diamondOnly ? 'deck-btn-active' : 'deck-btn-ghost'}`}
             >
+              <span aria-hidden="true" className="mr-1 text-[var(--accent-violet-strong)]">◇</span>
               Diamond Sigil Only
             </button>
           </>
@@ -312,11 +322,12 @@ export function ArmoryMateriaView({
                     </div>
                     <span className="deck-badge-amber rounded px-2 py-0.5 font-mono text-xs">{w.elementAndType}</span>
                   </div>
-                  <p className="text-xs text-[var(--text-secondary)]">
-                    <strong className="text-[var(--text-primary)]">C. Ability: </strong>
-                    {w.commandAbility}
-                  </p>
-                  <p className="font-mono text-xs text-[var(--accent-teal-strong)]">{w.rAbilities}</p>
+                  <dl className="deck-inset grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 border-l-[3px] p-2.5 text-xs">
+                    <dt className="font-deck font-bold">C. Ability</dt>
+                    <dd className="text-[var(--text-secondary)]">{potencyReadout(w.commandAbility)}</dd>
+                    <dt className="font-deck font-bold">R. Abilities</dt>
+                    <dd className="font-mono text-[var(--accent-teal-strong)]">{w.rAbilities}</dd>
+                  </dl>
                   <p className="text-xs text-[var(--text-secondary)]">
                     <SpoilerText text={w.roleNotes} spoilerSafe={spoilerSafe} allowReveal />
                   </p>
@@ -349,7 +360,7 @@ export function ArmoryMateriaView({
 
         {activeTab === 'materia' && (
           <>
-            <section className="deck-card space-y-3 p-4 text-xs">
+            <section className="deck-card deck-module space-y-3 p-4 text-xs">
               <h2 className="inline-flex items-center gap-2 font-deck text-base font-bold text-[var(--accent-teal-strong)]">
                 <FlaskConical className="h-4 w-4" aria-hidden="true" />
                 Materia Synthesis Rules, Catalysts &amp; Sub-Stat Roll Ranges
@@ -398,7 +409,7 @@ export function ArmoryMateriaView({
                     </span>
                   </div>
                   <p className="font-mono text-[var(--accent-defense-strong)]">{m.materials}</p>
-                  <p className="text-[var(--text-secondary)]">{m.effect}</p>
+                  <p className="text-[var(--text-secondary)]">{potencyReadout(m.effect)}</p>
                 </article>
               ))}
             </div>

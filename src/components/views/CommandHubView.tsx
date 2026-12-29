@@ -135,22 +135,93 @@ export const CommandHubView = memo(function CommandHubView({
 
   return (
     <div className="space-y-5">
-      {/* Archival Status Hero */}
-      <header className="deck-card deck-stance-rule space-y-4 p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-teal-strong)]">
-            <span className="deck-badge-teal rounded px-2 py-0.5">C0</span>
+      <header className="deck-card deck-module space-y-4 p-5 sm:p-6">
+        <div className="deck-module-line flex-wrap justify-between">
+          <p className="inline-flex items-center gap-2">
+            <span className="deck-badge-teal px-2 py-0.5">C0</span>
             <span>Shinra Temporal Holocron · Ver. 4.0.10 Complete Archive</span>
           </p>
-          <span className="deck-badge-amber inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-mono text-xs font-semibold">
+          <span className="deck-badge-amber inline-flex items-center gap-1.5 px-2.5 py-1 text-xs normal-case tracking-normal">
             <Archive className="h-3.5 w-3.5" aria-hidden="true" />
             Service Ended Oct 6, 2026 (PDT)
           </span>
         </div>
 
-        <h1 className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
-          Final Fantasy VII: Ever Crisis — Campaign &amp; Loadout Command Deck
-        </h1>
+        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-center">
+          <div className="space-y-4">
+            <h1 className="font-deck text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
+              <span className="block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[var(--accent-teal-strong)]">
+                Final Fantasy VII: Ever Crisis
+              </span>
+              Campaign &amp; Loadout Command Deck
+            </h1>
+
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
+                <span>Overall Permanent Archive Checklist</span>
+                <span className="font-mono text-[var(--accent-teal-strong)]">
+                  {summary.overallDone} / {summary.overallTotal} ({summary.overallPercent}%)
+                </span>
+              </div>
+              <progress
+                value={summary.overallDone}
+                max={summary.overallTotal}
+                aria-label="Overall Ever Crisis archive checklist progress"
+                className="deck-progress-bar"
+              />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={() =>
+                  bookmarkedEntry
+                    ? onNavigate('campaigns', bookmarkedEntry.id, bookmarkedEntry.saga)
+                    : onNavigate('campaigns', undefined, 'ff7')
+                }
+                className="deck-btn-primary deck-touch inline-flex items-center gap-2 px-4 text-xs"
+              >
+                <Bookmark className="h-4 w-4" aria-hidden="true" />
+                {bookmarkedEntry ? `Resume Bookmark · ${bookmarkedEntry.label}` : 'Open Story Campaigns (C1)'}
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('armory')}
+                className="deck-btn-ghost deck-touch inline-flex items-center gap-2 px-4 text-xs font-semibold"
+              >
+                Open R. Ability 50% Calculator &amp; Armory (C5)
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('bestiary')}
+                className="deck-btn-ghost deck-touch inline-flex items-center gap-2 px-4 text-xs font-semibold"
+              >
+                Open Bestiary &amp; Boss Matrix (C4)
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+
+          <figure aria-hidden="true" className="deck-holocron hidden p-3 lg:block">
+            <svg focusable="false" viewBox="0 0 240 152" fill="none" className="h-auto w-full">
+              <path d="M120 8L176 64L120 120L64 64Z" stroke="var(--signal-cyan)" strokeWidth="2" />
+              <path d="M120 22L162 64L120 106L78 64Z" stroke="var(--signal-violet)" strokeDasharray="5 3" />
+              <path d="M12 64H64M176 64H228" stroke="var(--border-strong)" />
+              <circle cx="120" cy="39" r="6" stroke="var(--signal-amber)" strokeWidth="2.2" />
+              <path d="M94 58L101 70H87Z" stroke="var(--signal-cyan)" strokeWidth="2.2" />
+              <path d="M141 59L151 69M151 59L141 69" stroke="var(--accent-violet-strong)" strokeWidth="2.2" />
+              <path d="M120 55L129 64L120 73L111 64Z" stroke="var(--signal-cyan)" strokeWidth="2.2" />
+              <text x="120" y="142" textAnchor="middle" fill="var(--text-primary)" fontSize="11" className="font-mono">
+                7 SAGAS · 223 IDS
+              </text>
+            </svg>
+            <figcaption className="mt-2 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+              <span>◯ △ ✕ ◇ SIGIL ARRAY</span>
+              <span>VER 4.0.10</span>
+            </figcaption>
+          </figure>
+        </div>
 
         <div className="deck-callout-amber space-y-1.5 p-3.5 text-sm">
           <p className="font-deck font-bold text-[var(--accent-amber-strong)]">
@@ -161,97 +232,57 @@ export const CommandHubView = memo(function CommandHubView({
           </p>
         </div>
 
-        <div className="space-y-2">
-          <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
-            <span>Overall Permanent Archive Checklist</span>
-            <span className="font-mono text-[var(--accent-teal-strong)]">
-              {summary.overallDone} / {summary.overallTotal} ({summary.overallPercent}%)
-            </span>
-          </div>
-          <progress
-            value={summary.overallDone}
-            max={summary.overallTotal}
-            aria-label="Overall Ever Crisis archive checklist progress"
-            className="deck-progress-bar"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 pt-1">
-          <button
-            type="button"
-            onClick={() =>
-              bookmarkedEntry
-                ? onNavigate('campaigns', bookmarkedEntry.id, bookmarkedEntry.saga)
-                : onNavigate('campaigns', undefined, 'ff7')
-            }
-            className="deck-btn-primary deck-touch inline-flex items-center gap-2 px-4 text-xs"
-          >
-            <Bookmark className="h-4 w-4" aria-hidden="true" />
-            {bookmarkedEntry ? `Resume Bookmark · ${bookmarkedEntry.label}` : 'Open Story Campaigns (C1)'}
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('armory')}
-            className="deck-btn-ghost deck-touch inline-flex items-center gap-2 px-4 text-xs font-semibold"
-          >
-            Open R. Ability 50% Calculator &amp; Armory (C5)
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-          <button
-            type="button"
-            onClick={() => onNavigate('bestiary')}
-            className="deck-btn-ghost deck-touch inline-flex items-center gap-2 px-4 text-xs font-semibold"
-          >
-            Open Bestiary &amp; Boss Matrix (C4)
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </button>
-        </div>
       </header>
 
-      {/* 9-Bucket Progress Matrix */}
-      <section aria-labelledby="hub-buckets-heading" className="space-y-3">
+      <section aria-labelledby="hub-buckets-heading" className="deck-card deck-module space-y-3 p-4 sm:p-5">
+        <div className="deck-module-line justify-between">
+          <span>Archive Telemetry Ledger</span>
+          <span>9 Permanent Channels</span>
+        </div>
         <h2 id="hub-buckets-heading" className="font-deck text-lg font-bold">
           Permanent Completion Breakdown
         </h2>
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {buckets.map((bucket) => {
+        <ol className="space-y-2">
+          {buckets.map((bucket, index) => {
             const pct = calcProgressPercent(bucket.done, bucket.total);
             return (
-              <article key={bucket.title} className="deck-card flex flex-col justify-between gap-2.5 p-4">
-                <div className="flex items-start justify-between gap-2">
-                  <h3 className="font-deck text-sm font-bold">{bucket.title}</h3>
-                  <span className="deck-badge-defense shrink-0 rounded px-2 py-0.5 font-mono text-xs font-semibold">
-                    {bucket.done}/{bucket.total}
-                  </span>
+              <li key={bucket.title} className="deck-ledger-row deck-inset">
+                <span className="deck-ledger-address deck-badge-violet px-2 py-1 font-mono text-[11px] font-medium">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div className="deck-ledger-details min-w-0">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-deck text-sm font-bold">{bucket.title}</h3>
+                    <span className="deck-badge-defense px-1.5 py-0.5 font-mono text-[11px]">
+                      {bucket.done}/{bucket.total}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[var(--text-secondary)]">{bucket.note}</p>
                 </div>
-                <p className="text-xs text-[var(--text-secondary)]">{bucket.note}</p>
-                <div className="space-y-1">
+                <div className="deck-ledger-meter space-y-1">
                   <progress
                     value={bucket.done}
                     max={bucket.total}
                     aria-label={`${bucket.title} progress`}
                     className="deck-progress-bar"
                   />
-                  <div className="flex items-center justify-between gap-2 pt-1">
-                    <span className="font-mono text-[11px] text-[var(--text-muted)]">{pct}% complete</span>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(bucket.view, bucket.anchorId, bucket.saga)}
-                      className="deck-btn-ghost deck-touch inline-flex items-center gap-1 px-2.5 text-xs font-semibold"
-                    >
-                      Open
-                      <ArrowRight className="h-3 w-3" aria-hidden="true" />
-                    </button>
-                  </div>
+                  <span className="block font-mono text-[11px] text-[var(--text-muted)]">{pct}% synced</span>
                 </div>
-              </article>
+                <button
+                  type="button"
+                  onClick={() => onNavigate(bucket.view, bucket.anchorId, bucket.saga)}
+                  className="deck-ledger-access deck-btn-ghost deck-touch inline-flex items-center gap-1 px-2.5 text-xs font-semibold"
+                >
+                  Open
+                  <ArrowRight className="h-3 w-3" aria-hidden="true" />
+                </button>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </section>
 
-      {/* 8 Account & Resource Pitfall Watchpoints */}
-      <section aria-labelledby="hub-watchpoints-heading" className="deck-card space-y-3 p-4 sm:p-5">
+      <section aria-labelledby="hub-watchpoints-heading" className="deck-card deck-module space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 id="hub-watchpoints-heading" className="inline-flex items-center gap-2 font-deck text-lg font-bold">

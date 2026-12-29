@@ -33,7 +33,7 @@ export const CompilationTimelineSvg = memo(function CompilationTimelineSvg({
         <line x1="36" y1="86" x2="924" y2="86" stroke="var(--accent-teal)" strokeWidth="3" />
 
         {/* Node 1: FS Ep I */}
-        <rect x="16" y="18" width="122" height="122" rx="10" fill="var(--bg-inset)" stroke="var(--accent-teal)" strokeWidth="1.8" />
+        <rect x="16" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-teal)" strokeWidth="1.8" />
         <text x="26" y="40" fill="var(--accent-teal-strong)" fontSize="11.5" fontWeight="700">1992 · FS EP. I</text>
         <text x="26" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">8 Chapters</text>
         <text x="26" y="76" fill="var(--text-secondary)" fontSize="10.5">Rhadore Survey</text>
@@ -42,7 +42,7 @@ export const CompilationTimelineSvg = memo(function CompilationTimelineSvg({
         <text x="26" y="126" fill="var(--text-muted)" fontSize="10">Ch.5: Young Seph.</text>
 
         {/* Node 2: FS Ep II */}
-        <rect x="150" y="18" width="122" height="122" rx="10" fill="var(--bg-inset)" stroke="var(--accent-teal)" strokeWidth="1.8" />
+        <rect x="150" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-teal)" strokeWidth="1.8" />
         <text x="160" y="40" fill="var(--accent-teal-strong)" fontSize="11.5" fontWeight="700">FS EPISODE II</text>
         <text x="160" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">6 Chapters</text>
         <text x="160" y="76" fill="var(--text-secondary)" fontSize="10.5">Igara &amp; Robio</text>
@@ -51,7 +51,7 @@ export const CompilationTimelineSvg = memo(function CompilationTimelineSvg({
         <text x="160" y="126" fill="var(--text-muted)" fontSize="10">11 Steam Ach.</text>
 
         {/* Node 3: Crisis Core */}
-        <rect x="284" y="18" width="122" height="122" rx="10" fill="var(--bg-inset)" stroke="var(--accent-defense)" strokeWidth="1.8" />
+        <rect x="284" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-defense)" strokeWidth="1.8" />
         <text x="294" y="40" fill="var(--accent-defense-strong)" fontSize="11.5" fontWeight="700">2000–07 · CC</text>
         <text x="294" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">8 Chapters</text>
         <text x="294" y="76" fill="var(--text-secondary)" fontSize="10.5">Zack's Saga</text>
@@ -60,7 +60,7 @@ export const CompilationTimelineSvg = memo(function CompilationTimelineSvg({
         <text x="294" y="126" fill="var(--text-muted)" fontSize="10">15 Steam Ach.</text>
 
         {/* Node 4: Before Crisis */}
-        <rect x="418" y="18" width="122" height="122" rx="10" fill="var(--bg-inset)" stroke="var(--accent-violet)" strokeWidth="1.8" />
+        <rect x="418" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-violet)" strokeWidth="1.8" />
         <text x="428" y="40" fill="var(--accent-violet-strong)" fontSize="11.5" fontWeight="700">2001–07 · BC EC</text>
         <text x="428" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">3 Chapters</text>
         <text x="428" y="76" fill="var(--text-secondary)" fontSize="10.5">
@@ -71,7 +71,7 @@ export const CompilationTimelineSvg = memo(function CompilationTimelineSvg({
         <text x="428" y="126" fill="var(--text-muted)" fontSize="10">0 Steam Ach.</text>
 
         {/* Node 5: FFVII */}
-        <rect x="552" y="18" width="130" height="122" rx="10" fill="var(--bg-inset)" stroke="var(--accent-attack)" strokeWidth="2" />
+        <rect x="552" y="18" width="130" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-attack)" strokeWidth="2" />
         <text x="562" y="40" fill="var(--accent-attack-strong)" fontSize="11.5" fontWeight="700">0007 · FFVII MAIN</text>
         <text x="562" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">13 Chapters</text>
         <text x="562" y="76" fill="var(--text-secondary)" fontSize="10.5">Midgar → N. Cave</text>
@@ -82,7 +82,7 @@ export const CompilationTimelineSvg = memo(function CompilationTimelineSvg({
         <text x="562" y="126" fill="var(--text-muted)" fontSize="10">25 Steam Ach.</text>
 
         {/* Node 6: Advent Children */}
-        <rect x="694" y="18" width="122" height="122" rx="10" fill="var(--bg-inset)" stroke="var(--accent-amber)" strokeWidth="1.8" />
+        <rect x="694" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-amber)" strokeWidth="1.8" />
         <text x="704" y="40" fill="var(--accent-amber-strong)" fontSize="11.5" fontWeight="700">0009 · AC EC</text>
         <text x="704" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">1 Story Arc</text>
         <text x="704" y="76" fill="var(--text-secondary)" fontSize="10.5">Two Years Later</text>
@@ -93,7 +93,7 @@ export const CompilationTimelineSvg = memo(function CompilationTimelineSvg({
         <text x="704" y="126" fill="var(--text-muted)" fontSize="10">Permanent Story</text>
 
         {/* Node 7: Dirge of Cerberus */}
-        <rect x="828" y="18" width="116" height="122" rx="10" fill="var(--bg-inset)" stroke="var(--accent-attack)" strokeWidth="1.8" />
+        <rect x="828" y="18" width="116" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-attack)" strokeWidth="1.8" />
         <text x="838" y="40" fill="var(--accent-attack-strong)" fontSize="11.5" fontWeight="700">0010 · DOC EC</text>
         <text x="838" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">3 Chapters</text>
         <text x="838" y="76" fill="var(--text-secondary)" fontSize="10.5">Deepground War</text>
@@ -102,7 +102,7 @@ export const CompilationTimelineSvg = memo(function CompilationTimelineSvg({
         <text x="838" y="126" fill="var(--text-muted)" fontSize="10">Permanent Story</text>
 
         {/* Bottom Gate Strip */}
-        <rect x="16" y="156" width="928" height="104" rx="10" fill="var(--bg-card)" stroke="var(--border-strong)" strokeWidth="1.5" />
+        <rect x="16" y="156" width="928" height="104" rx="3" fill="var(--bg-card)" stroke="var(--border-strong)" strokeWidth="1.5" />
         <text x="32" y="182" fill="var(--accent-teal-strong)" fontSize="13.5" fontWeight="700">
           CRITICAL STORY-TO-ENDGAME PROGRESSION GATES (0 STAMINA STORY CHAPTERS)
         </text>

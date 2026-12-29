@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { defineConfig, loadEnv } from 'vite';
 import react from '@vitejs/plugin-react';
 import { getValidFirebaseAuthOrigin } from './src/lib/firebaseAuthDomain';
@@ -14,12 +15,16 @@ export default defineConfig(({ command, mode }) => {
       env.VITE_FIREBASE_APP_ID?.trim(),
   );
   const isDev = command === 'serve';
+  const base = '/FFVII-Ever-Crisis-Guide/';
 
   const scriptSrc = [
     "'self'",
+    // Authorize only Vite's React refresh bootstrap during development.
+    ...(isDev
+      ? [`'sha256-${createHash('sha256').update(react.preambleCode.replace('__BASE__', base)).digest('base64')}'`]
+      : []),
     ...(firebaseConfigured ? ['https://apis.google.com/js/api.js'] : []),
   ].join(' ');
-  const styleSrc = isDev ? "'self' 'unsafe-inline'" : "'self'";
   const connectSrc = [
     "'self'",
     ...(isDev ? ['ws://localhost:*', 'ws://127.0.0.1:*'] : []),
@@ -40,7 +45,7 @@ export default defineConfig(({ command, mode }) => {
   const csp = [
     "default-src 'self'",
     `script-src ${scriptSrc}`,
-    `style-src ${styleSrc}`,
+    "style-src 'self'",
     "font-src 'self'",
     "img-src 'self'",
     `connect-src ${connectSrc}`,
@@ -51,7 +56,7 @@ export default defineConfig(({ command, mode }) => {
   ].join('; ');
 
   return {
-    base: '/FFVII-Ever-Crisis-Guide/',
+    base,
     plugins: [
       react(),
       {

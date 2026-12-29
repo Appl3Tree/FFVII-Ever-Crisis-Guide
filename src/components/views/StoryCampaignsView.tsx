@@ -31,6 +31,7 @@ const SAGA_TABS: readonly { id: CampaignSagaId; label: string; shortLabel: strin
   { id: 'character-quests', label: 'Character Quests (5)', shortLabel: 'Char. Q.' },
 ];
 const SAGA_TAB_IDS: readonly CampaignSagaId[] = SAGA_TABS.map((s) => s.id);
+const SAGA_SIGILS = ['◯', '△', '✕', '◇'] as const;
 
 const CHAPTER_BY_ID = new Map(STORY_CHAPTERS.map((c) => [c.id, c]));
 const CQ_BY_ID = new Map(CHARACTER_QUESTS.map((q) => [q.id, q]));
@@ -70,7 +71,7 @@ function InlineDrawer({
       onToggle={(e) => setOpen(e.currentTarget.open)}
       className="deck-inset group"
     >
-      <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 rounded-lg px-3 py-2 font-deck text-sm font-bold [&::-webkit-details-marker]:hidden">
+      <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-deck text-sm font-bold [&::-webkit-details-marker]:hidden">
         <span>{label}</span>
         <span className="flex shrink-0 items-center gap-2">
           <span className={`${badgeClass} rounded px-2 py-0.5 font-mono text-xs`}>{badge}</span>
@@ -399,9 +400,9 @@ export function StoryCampaignsView({
 
   return (
     <div className="space-y-4">
-      <header className="deck-card deck-stance-rule space-y-3 p-5 sm:p-6">
-        <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-teal-strong)]">
-          <span className="deck-badge-teal rounded px-2 py-0.5">C1</span>
+      <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
+        <p className="deck-module-line">
+          <span className="deck-badge-teal px-2 py-0.5">C1</span>
           <span>Multi-Timeline Story Archive · 7 Sagas (42 Chapters) + 5 Character Quests</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
@@ -416,9 +417,9 @@ export function StoryCampaignsView({
       <div
         role="tablist"
         aria-label="Compilation story timelines"
-        className="deck-card flex flex-wrap gap-1.5 p-2.5"
+        className="deck-tab-tray flex flex-wrap gap-1.5 p-2.5"
       >
-        {SAGA_TABS.map((tab) => {
+        {SAGA_TABS.map((tab, index) => {
           const selected = activeSaga === tab.id;
           return (
             <button
@@ -431,10 +432,13 @@ export function StoryCampaignsView({
               tabIndex={selected ? 0 : -1}
               onClick={() => selectSaga(tab.id)}
               onKeyDown={(e) => handleTabListKeyDown(e, SAGA_TAB_IDS, activeSaga, selectSaga, 'saga')}
-              className={`deck-touch px-3 py-1.5 text-xs font-semibold ${
+              className={`deck-tab deck-touch inline-flex items-center gap-1.5 px-3 py-1.5 ${
                 selected ? 'deck-btn-active' : 'deck-btn-ghost'
               }`}
             >
+              <span aria-hidden="true" className="deck-badge-violet inline-flex size-5 shrink-0 items-center justify-center font-sans text-xs">
+                {SAGA_SIGILS[index % SAGA_SIGILS.length]}
+              </span>
               <span className="hidden sm:inline">{tab.label}</span>
               <span className="sm:hidden">{tab.shortLabel}</span>
             </button>

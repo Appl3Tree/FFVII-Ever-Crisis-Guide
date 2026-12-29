@@ -116,9 +116,9 @@ export function AchievementsArchiveView({
 
   return (
     <div className="space-y-5">
-      <header className="deck-card deck-stance-rule space-y-3 p-5 sm:p-6">
-        <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-teal-strong)]">
-          <span className="deck-badge-teal rounded px-2 py-0.5">C6</span>
+      <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
+        <p className="deck-module-line">
+          <span className="deck-badge-teal px-2 py-0.5">C6</span>
           <span>Steam App ID 2484110 · 82 Official Achievements &amp; Platform Archive</span>
         </p>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -251,7 +251,7 @@ export function AchievementsArchiveView({
       )}
 
       {/* Platform & Archival Matrix */}
-      <section aria-labelledby="platform-matrix-heading" className="deck-card space-y-4 p-5">
+      <section aria-labelledby="platform-matrix-heading" className="deck-card deck-module space-y-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="platform-matrix-heading" className="inline-flex items-center gap-2 font-deck text-lg font-bold">
             <Archive className="h-5 w-5 text-[var(--accent-teal-strong)]" aria-hidden="true" />

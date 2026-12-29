@@ -150,9 +150,9 @@ export function ExpeditionsRosterView({
 
   return (
     <div className="space-y-4">
-      <header className="deck-card deck-stance-rule space-y-3 p-5 sm:p-6">
-        <p className="inline-flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-wider text-[var(--accent-teal-strong)]">
-          <span className="deck-badge-teal rounded px-2 py-0.5">C3</span>
+      <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
+        <p className="deck-module-line">
+          <span className="deck-badge-teal px-2 py-0.5">C3</span>
           <span>Account Growth · 16 Heroes (Lv. 100), Highwind (Lv. 120) &amp; Chocobo Farms</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
@@ -163,7 +163,7 @@ export function ExpeditionsRosterView({
         </p>
       </header>
 
-      <div role="tablist" aria-label="Growth sections" className="deck-card flex flex-wrap gap-1.5 p-2.5">
+      <div role="tablist" aria-label="Growth sections" className="deck-tab-tray flex flex-wrap gap-1.5 p-2.5">
         {EXP_TABS.map((tab) => {
           const selected = activeTab === tab.id;
           return (
@@ -177,7 +177,7 @@ export function ExpeditionsRosterView({
               tabIndex={selected ? 0 : -1}
               onClick={() => selectTab(tab.id)}
               onKeyDown={(e) => handleTabListKeyDown(e, EXP_TAB_IDS, activeTab, selectTab, 'exp')}
-              className={`deck-touch px-3.5 text-xs font-semibold ${selected ? 'deck-btn-active' : 'deck-btn-ghost'}`}
+              className={`deck-tab deck-touch px-3.5 ${selected ? 'deck-btn-active' : 'deck-btn-ghost'}`}
             >
               {tab.label}
             </button>

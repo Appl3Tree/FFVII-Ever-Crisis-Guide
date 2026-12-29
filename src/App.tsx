@@ -204,45 +204,54 @@ export function App() {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--bg-deck)] text-[var(--text-primary)]">
+    <div className="min-h-screen text-[var(--text-primary)]">
       <div inert={isModalOpen}>
       <a
         href="#deck-main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-[var(--accent-teal)] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-white dark:focus:text-[#041f1e]"
+        className="deck-btn-primary sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:px-4 focus:py-2 focus:text-sm"
       >
         Skip to Command Deck content
       </a>
 
-      {/* Top Compact Command Bar + Horizontal Holocron Station Ribbon */}
-      <header
-        aria-label="Ever Crisis Command Deck Header"
-        className="sticky top-0 z-30 border-b border-[var(--border-subtle)] bg-[var(--bg-ribbon)]"
-      >
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-5">
+      <header aria-label="Ever Crisis Command Deck Header" className="deck-chrome sticky top-0 z-30">
+        <div className="deck-masthead mx-auto grid max-w-7xl items-center gap-2 px-3 py-2.5 sm:px-5 lg:gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <span
+            <svg
               aria-hidden="true"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--accent-teal)] bg-[var(--accent-teal-soft)] font-deck text-sm font-bold text-[var(--accent-teal-strong)]"
+              focusable="false"
+              viewBox="0 0 44 44"
+              fill="none"
+              className="deck-brand-mark h-11 w-11 shrink-0"
             >
-              EC
-            </span>
+              <path d="M22 4L40 22L22 40L4 22Z" stroke="var(--signal-violet)" />
+              <g strokeWidth="1.8">
+                <circle cx="22" cy="12" r="2.75" stroke="var(--signal-amber)" />
+                <path d="M12 18L15.5 24H8.5Z" stroke="currentColor" />
+                <path d="M29 18L35 24M35 18L29 24" stroke="var(--accent-violet-strong)" />
+                <path d="M22 18L26 22L22 26L18 22Z" stroke="currentColor" />
+              </g>
+              <path d="M18 31H26M20 34H24" stroke="currentColor" />
+            </svg>
             <div className="min-w-0">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="truncate font-deck text-base font-bold tracking-tight sm:text-lg">
-                  FFVII: Ever Crisis Command Deck
-                </span>
-                <span className="deck-badge-amber inline-flex items-center gap-1 rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold">
+              <p className="font-deck text-base font-bold leading-tight sm:text-lg sm:leading-tight">FFVII: Ever Crisis</p>
+              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
+                <span className="hidden font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] min-[420px]:inline">Command Deck</span>
+                <span className="deck-badge-amber inline-flex items-center gap-1 px-1.5 py-0.5 font-mono text-[10px] font-medium">
                   <Archive className="h-3 w-3" aria-hidden="true" />
-                  Ver. 4.0.10 Archive
+                  VER 4.0.10
                 </span>
               </div>
-              <p className="hidden text-xs text-[var(--text-muted)] sm:block">
-                7 Compilation Sagas · {summary.overallDone}/{summary.overallTotal} Tracked ({summary.overallPercent}%)
-              </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-1.5">
+          <a
+            href="https://appl3tree.github.io/FF-Guides/"
+            className="deck-hub-link inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2.5 font-deck text-sm font-bold sm:px-3"
+          >
+            <span aria-hidden="true">←</span> All Guides
+          </a>
+
+          <div className="deck-utilities flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => openOverlay('search')}
@@ -251,7 +260,7 @@ export function App() {
             >
               <Search className="h-4 w-4 text-[var(--accent-defense-strong)]" aria-hidden="true" />
               <span className="sr-only sm:not-sr-only">Search</span>
-              <kbd className="hidden rounded border border-[var(--border-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] md:inline">
+              <kbd className="deck-inset hidden px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] md:inline">
                 Ctrl+K
               </kbd>
             </button>
@@ -269,7 +278,7 @@ export function App() {
               ) : (
                 <Eye className="h-4 w-4" aria-hidden="true" />
               )}
-              <span>{spoilerSafe ? 'Spoiler-Safe ON' : 'Spoilers Shown'}</span>
+              <span className="sr-only min-[420px]:not-sr-only">{spoilerSafe ? 'Spoiler-Safe ON' : 'Spoilers Shown'}</span>
             </button>
 
             <button
@@ -301,24 +310,20 @@ export function App() {
               aria-label={getSyncButtonLabel(syncStatus, Boolean(user))}
               className={`deck-touch inline-flex items-center gap-1.5 px-3 text-xs font-semibold ${
                 syncStatus === 'synced'
-                  ? 'deck-badge-teal rounded-lg'
+                  ? 'deck-badge-teal'
                   : syncStatus === 'error' || syncStatus === 'conflict'
-                    ? 'deck-badge-attack rounded-lg'
+                    ? 'deck-badge-attack'
                     : 'deck-btn-ghost'
               }`}
             >
               <Cloud className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden lg:inline">{getSyncButtonLabel(syncStatus, Boolean(user))}</span>
+              <span className="hidden xl:inline">{getSyncButtonLabel(syncStatus, Boolean(user))}</span>
             </button>
           </div>
         </div>
 
-        {/* Horizontal Segmented Holocron Command Ribbon */}
-        <nav
-          aria-label="Command Deck Stations"
-          className="border-t border-[var(--border-subtle)] bg-[var(--bg-card)]"
-        >
-          <div className="mx-auto flex max-w-7xl items-center gap-1.5 overflow-x-auto px-3 py-2 sm:px-5 lg:flex-wrap lg:overflow-x-visible">
+        <nav aria-label="Command Deck Stations" className="border-t border-[var(--border-control)] bg-[var(--bg-card)]">
+          <div className="deck-station-strip mx-auto flex max-w-7xl items-stretch gap-1.5 overflow-x-auto px-3 py-2 sm:px-5">
             {STATIONS.map((station) => {
               const Icon = station.icon;
               const isActive = activeView === station.id;
@@ -329,16 +334,12 @@ export function App() {
                   aria-current={isActive ? 'page' : undefined}
                   title={station.label}
                   onClick={() => navigateTo(station.id)}
-                  className={`deck-touch inline-flex shrink-0 items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold ${
-                    isActive ? 'deck-btn-active' : 'deck-btn-ghost'
-                  }`}
+                  className="deck-station deck-touch"
                 >
-                  <Icon className="h-4 w-4 shrink-0" aria-hidden={true} />
-                  <span className="font-mono text-[11px] opacity-80">{station.code}</span>
-                  <span>{station.shortLabel}</span>
-                  <span className="rounded bg-[var(--bg-deck)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-secondary)]">
-                    {stationBadge(station.id)}
-                  </span>
+                  <Icon className="deck-station-icon h-4 w-4" aria-hidden={true} />
+                  <span className="deck-station-code font-mono text-[10px] leading-none">{station.code}</span>
+                  <span className="deck-station-label font-deck text-sm font-bold leading-tight">{station.shortLabel}</span>
+                  <span className="deck-station-readout font-mono text-[11px]">{stationBadge(station.id)}</span>
                 </button>
               );
             })}
