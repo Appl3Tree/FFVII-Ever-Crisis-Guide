@@ -18,6 +18,8 @@ import {
   Sun,
 } from 'lucide-react';
 import {
+  PLATINUM_STORY_CHAPTER_IDS,
+  PLATINUM_TOWER_IDS,
   STORY_AC_IDS,
   STORY_BC_IDS,
   STORY_CC_IDS,
@@ -26,8 +28,10 @@ import {
   STORY_FS1_IDS,
   STORY_FS2_IDS,
   countChecked,
+  getPlaystyleProgressSummary,
   getProgressSummary,
 } from './data/progressIds';
+import { CompanionModeProvider, useCompanionMode } from './hooks/useCompanionMode';
 import { useGuideProgress } from './hooks/useGuideProgress';
 import type { SearchRecord } from './lib/search';
 import type { ActiveView, CampaignSagaId, SyncStatus } from './types/guide';
@@ -163,8 +167,17 @@ function getSyncButtonLabel(status: SyncStatus, signedIn: boolean): string {
 }
 
 export function App() {
+  return (
+    <CompanionModeProvider>
+      <AppShell />
+    </CompanionModeProvider>
+  );
+}
+
+function AppShell() {
   const { state, user, syncStatus, conflict, setTheme, setSpoilerSafe, setActiveSaga } =
     useGuideProgress();
+  const { playstyle } = useCompanionMode();
   const [activeView, setActiveView] = useState<ActiveView>('hub');
   const [overlay, setOverlay] = useState<OverlayKind>('none');
   const [pendingNav, setPendingNav] = useState<NavigationRequest | null>(null);
@@ -175,6 +188,18 @@ export function App() {
   const prevModalOpenRef = useRef(false);
 
   const summary = useMemo(() => getProgressSummary(state.checked), [state.checked]);
+  const playstyleSummary = useMemo(
+    () => getPlaystyleProgressSummary(state.checked, playstyle, summary),
+    [state.checked, playstyle, summary],
+  );
+  const platinumStoryDone = useMemo(
+    () => countChecked(state.checked, PLATINUM_STORY_CHAPTER_IDS),
+    [state.checked],
+  );
+  const platinumTowersDone = useMemo(
+    () => countChecked(state.checked, PLATINUM_TOWER_IDS),
+    [state.checked],
+  );
   const eraProgress = useMemo(
     () =>
       ERA_CAMPAIGNS.map((era) => ({
@@ -262,10 +287,16 @@ export function App() {
   const stationBadge = (id: ActiveView): string => {
     switch (id) {
       case 'hub':
-        return `${summary.overallPercent}%`;
+        return `${playstyleSummary.percent}%`;
       case 'campaigns':
+        if (playstyle === 'platinum') {
+          return `${platinumStoryDone}/${PLATINUM_STORY_CHAPTER_IDS.length}`;
+        }
         return `${summary.storyDone + summary.charQuestsDone}/${summary.storyTotal + summary.charQuestsTotal}`;
       case 'endgame':
+        if (playstyle === 'platinum') {
+          return `${platinumTowersDone}/${PLATINUM_TOWER_IDS.length}`;
+        }
         return `${summary.summonsDone + summary.towersDone + summary.dungeonsDone}/${summary.summonsTotal + summary.towersTotal + summary.dungeonsTotal}`;
       case 'expeditions':
         return `${summary.charactersDone + summary.highwindDone + summary.chocoboDone}/${summary.charactersTotal + summary.highwindTotal + summary.chocoboTotal}`;
@@ -307,8 +338,15 @@ export function App() {
                   VER 4.0.10
                 </span>
                 <span className="ec-chamfer ec-telemetry-pill hidden items-center gap-1.5 px-2 py-0.5 font-mono text-[10px] font-semibold sm:inline-flex">
-                  <span className="text-[var(--accent-teal-strong)]">{summary.overallDone}/{summary.overallTotal}</span>
-                  <span>({summary.overallPercent}%)</span>
+                  <span className="text-[var(--accent-teal-strong)]">
+                    {playstyleSummary.done}/{playstyleSummary.total}
+                  </span>
+                  <span>({playstyleSummary.percent}%)</span>
+                  {playstyle !== '100%' && (
+                    <span className="deck-badge-violet px-1 py-0.5 text-[9px] uppercase">
+                      {playstyleSummary.shortLabel}
+                    </span>
+                  )}
                 </span>
               </div>
             </div>

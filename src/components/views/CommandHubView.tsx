@@ -1,7 +1,15 @@
 import { memo, useMemo, type ComponentType } from 'react';
 import { AlertTriangle, ArrowRight, Bookmark, CheckCircle2 } from 'lucide-react';
 import { CHARACTER_QUESTS, PITFALL_WATCHPOINTS, STORY_CHAPTERS } from '../../data/campaignsAndRoster';
-import { calcProgressPercent, getProgressSummary } from '../../data/progressIds';
+import {
+  PLATINUM_STORY_CHAPTER_IDS,
+  PLATINUM_TOWER_IDS,
+  calcProgressPercent,
+  countChecked,
+  getPlaystyleProgressSummary,
+  getProgressSummary,
+} from '../../data/progressIds';
+import { useCompanionMode } from '../../hooks/useCompanionMode';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { parseRouteBookmark } from '../../lib/storage';
 import type { ActiveView, CampaignSagaId } from '../../types/guide';
@@ -9,6 +17,8 @@ import { CommandStanceSigilSvg } from '../svg/CommandStanceSigilSvg';
 import { CompilationTimelineSvg } from '../svg/CompilationTimelineSvg';
 import { DeckCheckbox } from '../ui/DeckCheckbox';
 import { GameTitleLockup } from '../ui/GameEmblem';
+import { PlaystyleSelector } from '../ui/PlaystyleSelector';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import {
   ArchiveTrophyIcon,
   BattleTowerIcon,
@@ -52,8 +62,21 @@ export const CommandHubView = memo(function CommandHubView({
   onNavigate: (view: ActiveView, anchorId?: string, saga?: CampaignSagaId) => void;
 }) {
   const { state, toggleReviewedWatchpoint } = useGuideProgress();
+  const { playstyle, setPlaystyle } = useCompanionMode();
   const { spoilerSafe, routeBookmark, reviewedWatchpoints } = state.preferences;
   const summary = useMemo(() => getProgressSummary(state.checked), [state.checked]);
+  const playstyleSummary = useMemo(
+    () => getPlaystyleProgressSummary(state.checked, playstyle, summary),
+    [state.checked, playstyle, summary],
+  );
+  const platinumStoryDone = useMemo(
+    () => countChecked(state.checked, PLATINUM_STORY_CHAPTER_IDS),
+    [state.checked],
+  );
+  const platinumTowersDone = useMemo(
+    () => countChecked(state.checked, PLATINUM_TOWER_IDS),
+    [state.checked],
+  );
   const bookmarkedEntry = useMemo(() => {
     const parsed = parseRouteBookmark(routeBookmark);
     return parsed ? BOOKMARK_BY_ID.get(parsed.entryId) : undefined;
@@ -69,17 +92,22 @@ export const CommandHubView = memo(function CommandHubView({
       anchorId?: string;
       saga?: CampaignSagaId;
       note: string;
+      inActivePlaystyle: boolean;
       icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
     }[]
   >(
     () => [
       {
         title: 'Story Campaigns',
-        done: summary.storyDone,
-        total: summary.storyTotal,
+        done: playstyle === 'platinum' ? platinumStoryDone : summary.storyDone,
+        total: playstyle === 'platinum' ? PLATINUM_STORY_CHAPTER_IDS.length : summary.storyTotal,
         view: 'campaigns',
         saga: 'ff7',
-        note: '42 chapters across all 7 Compilation sagas (0 Stamina)',
+        note:
+          playstyle === 'platinum'
+            ? '35 Steam-achievement chapters across FFVII, CC, FS Ep. I & II'
+            : '42 chapters across all 7 Compilation sagas (0 Stamina)',
+        inActivePlaystyle: true,
         icon: StoryCampaignIcon,
       },
       {
@@ -89,6 +117,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'campaigns',
         saga: 'character-quests',
         note: '5 permanent solo stories (Cloud, Tifa, Aerith, Barret, Zack)',
+        inActivePlaystyle: playstyle !== 'platinum',
         icon: RosterStreamIcon,
       },
       {
@@ -98,6 +127,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'expeditions',
         anchorId: 'char-01',
         note: '16 playable characters · Lv. 100 & Role Streams',
+        inActivePlaystyle: playstyle === '100%',
         icon: RosterStreamIcon,
       },
       {
@@ -107,15 +137,20 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'endgame',
         anchorId: 'sum-01',
         note: '7 Single + 3 Double Summons & EX mechanics',
+        inActivePlaystyle: playstyle === '100%',
         icon: SummonPactIcon,
       },
       {
         title: 'Permanent Battle Towers',
-        done: summary.towersDone,
-        total: summary.towersTotal,
+        done: playstyle === 'platinum' ? platinumTowersDone : summary.towersDone,
+        total: playstyle === 'platinum' ? PLATINUM_TOWER_IDS.length : summary.towersTotal,
         view: 'endgame',
         anchorId: 'twr-mf-10',
-        note: 'Midgar Falls B100 + 6 Colosseum Towers B50',
+        note:
+          playstyle === 'platinum'
+            ? '10 Steam-achievement towers (Midgar Falls B50–B100 + 6 Colosseums)'
+            : 'Midgar Falls B100 + 6 Colosseum Towers B50',
+        inActivePlaystyle: playstyle !== 'story',
         icon: BattleTowerIcon,
       },
       {
@@ -125,6 +160,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'endgame',
         anchorId: 'cd-01',
         note: '21 Crisis Dungeons (14 N/H/VH + 7 H/VH) & 11 Criterion',
+        inActivePlaystyle: playstyle === '100%',
         icon: CrisisTranceIcon,
       },
       {
@@ -134,6 +170,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'expeditions',
         anchorId: 'hw-01',
         note: '14 roster-wide passive relic categories (Hull Lv. 120)',
+        inActivePlaystyle: playstyle === '100%',
         icon: HighwindHullIcon,
       },
       {
@@ -143,6 +180,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'expeditions',
         anchorId: 'cho-01',
         note: '21 permanent regions (75% unlock / 100% discoveries)',
+        inActivePlaystyle: playstyle === '100%',
         icon: ChocoboFeatherIcon,
       },
       {
@@ -151,10 +189,11 @@ export const CommandHubView = memo(function CommandHubView({
         total: summary.achievementsTotal,
         view: 'achievements',
         note: '82 official Steam achievements (66 Story + 16 Tower)',
+        inActivePlaystyle: playstyle !== 'story',
         icon: ArchiveTrophyIcon,
       },
     ],
-    [summary],
+    [summary, playstyle, platinumStoryDone, platinumTowersDone],
   );
 
   return (
@@ -177,15 +216,15 @@ export const CommandHubView = memo(function CommandHubView({
 
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
-                <span>Permanent Archive Sync</span>
+                <span>{playstyleSummary.shortLabel} Checklist</span>
                 <span className="font-mono text-[var(--accent-teal-strong)]">
-                  {summary.overallDone} / {summary.overallTotal} ({summary.overallPercent}%)
+                  {playstyleSummary.done} / {playstyleSummary.total} ({playstyleSummary.percent}%)
                 </span>
               </div>
               <progress
-                value={summary.overallDone}
-                max={summary.overallTotal}
-                aria-label="Overall Ever Crisis archive checklist progress"
+                value={playstyleSummary.done}
+                max={playstyleSummary.total}
+                aria-label={`${playstyleSummary.label} checklist progress`}
                 className="deck-progress-bar"
               />
             </div>
@@ -247,17 +286,26 @@ export const CommandHubView = memo(function CommandHubView({
             <HolocronShardIcon className="h-3.5 w-3.5" aria-hidden={true} />
             Archive Telemetry Ledger
           </span>
-          <span>9 Permanent Channels</span>
+          <span>
+            {playstyleSummary.done}/{playstyleSummary.total} ({playstyleSummary.percent}%) · {playstyleSummary.shortLabel}
+          </span>
         </div>
-        <h2 id="hub-buckets-heading" className="font-deck text-lg font-bold">
-          Permanent Completion Breakdown
-        </h2>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 id="hub-buckets-heading" className="font-deck text-lg font-bold">
+            Permanent Completion Breakdown
+          </h2>
+          <PlaystyleSelector playstyle={playstyle} onChange={setPlaystyle} compact />
+        </div>
+        <p className="text-xs text-[var(--text-secondary)]">{playstyleSummary.description}</p>
         <ol className="space-y-2">
           {buckets.map((bucket, index) => {
             const pct = calcProgressPercent(bucket.done, bucket.total);
             const BucketIcon = bucket.icon;
             return (
-              <li key={bucket.title} className="deck-ledger-row deck-inset">
+              <li
+                key={bucket.title}
+                className="deck-ledger-row deck-inset"
+              >
                 <span className="deck-ledger-address deck-badge-violet inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[11px] font-medium">
                   <BucketIcon className="h-3.5 w-3.5" aria-hidden={true} />
                   {String(index + 1).padStart(2, '0')}
@@ -268,6 +316,11 @@ export const CommandHubView = memo(function CommandHubView({
                     <span className="deck-badge-defense px-1.5 py-0.5 font-mono text-[11px]">
                       {bucket.done}/{bucket.total}
                     </span>
+                    {!bucket.inActivePlaystyle && (
+                      <span className="deck-badge-violet px-1.5 py-0.5 font-mono text-[10px]">
+                        Optional in {playstyleSummary.shortLabel}
+                      </span>
+                    )}
                   </div>
                   <p className="text-xs text-[var(--text-secondary)]">{bucket.note}</p>
                 </div>
@@ -328,14 +381,17 @@ export const CommandHubView = memo(function CommandHubView({
                     <h3 className="font-deck text-sm font-bold">
                       <SpoilerText text={wp.title} spoilerSafe={spoilerSafe} allowReveal />
                     </h3>
-                    <span className={`${badgeClass} inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[11px] font-semibold`}>
-                      {reviewed ? (
-                        <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                      ) : (
-                        <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                      )}
-                      {wp.severity}
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <RecoveryBadge status={wp.recoveryStatus} compact note={wp.recoveryNote} />
+                      <span className={`${badgeClass} inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[11px] font-semibold`}>
+                        {reviewed ? (
+                          <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
+                        ) : (
+                          <AlertTriangle className="h-3 w-3" aria-hidden="true" />
+                        )}
+                        {wp.severity}
+                      </span>
+                    </div>
                   </div>
                   <p className="text-[var(--text-muted)]">
                     <strong className="text-[var(--text-primary)]">When: </strong>

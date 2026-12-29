@@ -7,6 +7,7 @@ import { foldSearch, matchesFoldedTokens, tokenizeQuery } from '../../lib/textSe
 import type { ActiveView, CampaignSagaId, GuidePlatform, SteamAchievementEntry } from '../../types/guide';
 import { DeckCheckbox } from '../ui/DeckCheckbox';
 import { ArchiveTrophyIcon, HolocronShardIcon } from '../ui/GameIcons';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import {
@@ -129,9 +130,12 @@ export function AchievementsArchiveView({
           <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
             Steam Achievements &amp; Platform Archive
           </h1>
-          <span className="deck-badge-amber rounded-md px-3 py-1 font-mono text-xs font-bold">
-            {totalEarned} / {STEAM_ACHIEVEMENTS.length} Earned
-          </span>
+          <div className="flex flex-wrap items-center gap-2">
+            <RecoveryBadge status="eos-archived" />
+            <span className="deck-badge-amber rounded-md px-3 py-1 font-mono text-xs font-bold">
+              {totalEarned} / {STEAM_ACHIEVEMENTS.length} Earned
+            </span>
+          </div>
         </div>
         <p className="text-sm text-[var(--text-secondary)]">
           All <strong>82</strong> official Steam Achievements (<strong>66</strong> Story Chapter &amp; Extra clears + <strong>16</strong> Permanent Battle Tower milestones). <em>Before Crisis</em> (Jul–Aug 2026) did not add Steam achievements, and all Steam achievements became unobtainable after global shutdown on Oct 6, 2026.

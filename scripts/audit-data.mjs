@@ -239,7 +239,26 @@ for (const id of ALL_TRACKABLE_IDS) {
 // 4. 100% Cross-reference closure (linkedBossIds, linkedBossId, linkedAchievementIds, targetAnchorId)
 const mappedAchIds = new Set();
 
+const linkedStoryShopCoverage = new Set();
+const trackableIdSet = new Set(ALL_TRACKABLE_IDS);
+const watchpointIdSet = new Set(VALID_WATCHPOINT_IDS);
+
+function assertValidPreCutoffGate(gate, label) {
+  check(typeof gate.gateId === 'string' && gate.gateId.length > 0, `${label}: missing gateId`);
+  check(Array.isArray(gate.requiredItems) && gate.requiredItems.length > 0, `${label}: empty requiredItems`);
+  for (const item of gate.requiredItems ?? []) {
+    if (item.kind === 'trackable') {
+      check(trackableIdSet.has(item.id), `${label}: unknown trackable gate item "${item.id}"`);
+    } else if (item.kind === 'watchpoint') {
+      check(watchpointIdSet.has(item.id), `${label}: unknown watchpoint gate item "${item.id}"`);
+    } else {
+      check(false, `${label}: invalid gate item kind "${item.kind}"`);
+    }
+  }
+}
+
 for (const ch of STORY_CHAPTERS) {
+  check(Boolean(ch.recoveryStatus), `STORY_CHAPTERS[${ch.id}] missing recoveryStatus`);
   for (const bossId of ch.linkedBossIds ?? []) {
     check(bestiaryIds.has(bossId), `STORY_CHAPTERS[${ch.id}].linkedBossIds references unknown boss "${bossId}"`);
   }
@@ -248,10 +267,33 @@ for (const ch of STORY_CHAPTERS) {
     check(!mappedAchIds.has(achId), `Duplicate achievement mapping for "${achId}" in STORY_CHAPTERS[${ch.id}]`);
     mappedAchIds.add(achId);
   }
+  for (const shopId of ch.linkedShopIds ?? []) {
+    check(shopIds.has(shopId), `STORY_CHAPTERS[${ch.id}].linkedShopIds references unknown shop "${shopId}"`);
+    linkedStoryShopCoverage.add(shopId);
+  }
+  for (const unlock of ch.inlineShopUnlocks ?? []) {
+    check(shopIds.has(unlock.shopId), `STORY_CHAPTERS[${ch.id}].inlineShopUnlocks references unknown shop "${unlock.shopId}"`);
+    check(
+      (ch.linkedShopIds ?? []).includes(unlock.shopId),
+      `STORY_CHAPTERS[${ch.id}].inlineShopUnlocks shop "${unlock.shopId}" missing from linkedShopIds`,
+    );
+    check(unlock.recommendedBuys.length > 0, `STORY_CHAPTERS[${ch.id}].inlineShopUnlocks[${unlock.shopId}] empty recommendedBuys`);
+  }
+  for (const qc of ch.bossQuickCards ?? []) {
+    check(bestiaryIds.has(qc.bossId), `STORY_CHAPTERS[${ch.id}].bossQuickCards references unknown boss "${qc.bossId}"`);
+  }
+  if (ch.preCutoffGate) {
+    assertValidPreCutoffGate(ch.preCutoffGate, `STORY_CHAPTERS[${ch.id}].preCutoffGate`);
+  }
 }
+
+assertSetEquality(linkedStoryShopCoverage, shopIds, 'All 13 SHOPS_AND_EXCHANGES linked inline in STORY_CHAPTERS');
 
 for (const sum of SUMMON_TRIALS) {
   check(bestiaryIds.has(sum.linkedBossId), `SUMMON_TRIALS[${sum.id}].linkedBossId unknown boss "${sum.linkedBossId}"`);
+  if (sum.bossQuickCard) {
+    check(bestiaryIds.has(sum.bossQuickCard.bossId), `SUMMON_TRIALS[${sum.id}].bossQuickCard unknown boss "${sum.bossQuickCard.bossId}"`);
+  }
 }
 
 for (const twr of BATTLE_TOWERS) {
@@ -259,6 +301,9 @@ for (const twr of BATTLE_TOWERS) {
     check(achIds.has(achId), `BATTLE_TOWERS[${twr.id}].linkedAchievementIds references unknown achievement "${achId}"`);
     check(!mappedAchIds.has(achId), `Duplicate achievement mapping for "${achId}" in BATTLE_TOWERS[${twr.id}]`);
     mappedAchIds.add(achId);
+  }
+  for (const qc of twr.bossQuickCards ?? []) {
+    check(bestiaryIds.has(qc.bossId), `BATTLE_TOWERS[${twr.id}].bossQuickCards unknown boss "${qc.bossId}"`);
   }
 }
 

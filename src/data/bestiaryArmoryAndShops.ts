@@ -3625,8 +3625,8 @@ export const SHOPS_AND_EXCHANGES: readonly ShopExchangeEntry[] = [
     currency: 'Idle 30-minute ticks (base 5h / Engine Lv. 6 = 8h cap) + Highwind Boosters',
     resetOrSource: 'Continuous passive collection; Rare Enemies expire 1 hour after spawning',
     keyInventory:
-      'Paint Cans & Sheet Metal (Ship Parts), Astrowind (overboost 14 Collection Relics), rare Character Memories & Pieces, plus Cactuar / Gold Cactuar / Gold Bomb spawns.',
-    priorityAdvice: 'Upgrade order: Highwind (Hull) > Engine to Lv. 6 > Stabilizer > Propeller. Always bring Sigils for hidden Gold Bomb rare spawns.',
+      'Paint Cans & Iron Metal (Ship Parts), Astrowind (overboost 14 Collection Relics), rare Character Memories & Pieces, plus Cactuar / Golden Cactuar / Golden Bomb spawns.',
+    priorityAdvice: 'Upgrade order: Highwind (Hull) > Engine to Lv. 6 > Stabilizer > Propeller. Always bring Sigils for hidden Golden Bomb rare spawns.',
   },
   {
     id: 'shop-07',

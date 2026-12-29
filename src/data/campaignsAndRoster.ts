@@ -15,6 +15,8 @@ export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
       'Service ended across iOS, Android, and PC (Steam) with no offline mode or story-viewer app, and Steam downloads were delisted after Red Crystal sales halted on July 7–8, 2026. All 82 Steam Achievements are now permanently unobtainable. Unused paid Red Crystal refund claims remained open only in Japan through March 15, 2027 (23:59 JST; Taiwan closed October 6, 2026). Use this archive to track and review the complete permanent Ver. 4.0.10 content catalog.',
     targetView: 'achievements',
     targetAnchorId: 'ach-01',
+    recoveryStatus: 'eos-archived',
+    recoveryNote: 'Permanent — Global service ended Oct 6, 2026 (PDT) / Oct 7, 2026 (JST) with no offline mode.',
   },
   {
     id: 'wp-bridge-link',
@@ -25,6 +27,8 @@ export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
       'Save data never synced via Steam Cloud. Cross-save required linking through a Square Enix Account (Square Enix Bridge) from the source device Menu -> Link Data, then importing on Steam from the Title Screen Menu -> Link Data with Steam Overlay enabled (without Steam Overlay, Link Data silently failed). Linking in the wrong direction risked overwriting progress, simultaneous logins were blocked, and VPN connections outside supported regions were banned.',
     targetView: 'achievements',
     targetAnchorId: 'ach-01',
+    recoveryStatus: 'permanent-gone',
+    recoveryNote: 'Permanent — Reverse-direction Square Enix Bridge overwrites could never be rolled back.',
   },
   {
     id: 'wp-red-crystals',
@@ -35,6 +39,8 @@ export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
       'Free Blue Crystals carried across platforms, but paid Red Crystals stayed permanently locked to the storefront where they were purchased. Only iOS and Android offered daily ad rewards (100 free Blue Crystals per day plus ad-supported draws — roughly 3,000+ monthly Crystals missed by Steam-only accounts). During regional refund windows, uninstalling or reinstalling the app before verification completed invalidated in-app balance checks.',
     targetView: 'achievements',
     targetAnchorId: 'ach-01',
+    recoveryStatus: 'permanent-gone',
+    recoveryNote: 'Permanent — Paid Red Crystals stayed locked to their original OS storefront.',
   },
   {
     id: 'wp-dungeon-keys',
@@ -45,6 +51,8 @@ export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
       'Dungeon Keys cap at 6 held with 3 replenished every Monday at 05:00 JST (Sunday 20:00 UTC) — spend down to 3 or fewer before reset so none overflow, and note failed runs still consume a key. Four Summon unlock chains require S+ clears in specific Crisis Dungeons while the Summon mission is actively challenged: Ifrit (Mako Reactor 1 Hard), Shiva (La\'paina Coast Normal & Hard), Ramuh (Padapili Sea Cave Normal & Hard), and Leviathan (Mt. Nibel Normal & Hard). Clearing them beforehand forces burning scarce keys on zero-bonus reruns.',
     targetView: 'endgame',
     targetAnchorId: 'sum-01',
+    recoveryStatus: 'weekly-recoverable',
+    recoveryNote: 'Weekly Key Delay (Not Irreversible) — Keys replenished +3 every Monday 05:00 JST (Sunday 20:00 UTC), so early un-tracked runs cost extra weekly keys rather than locking out Summon Pacts forever.',
   },
   {
     id: 'wp-lb-tracking',
@@ -55,6 +63,8 @@ export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
       'Only one Limit Break unlock mission set per character tracked progress at a time; inactive LB missions ignored battle progress. Character Roles (Attacker, Tank, Healer, Supporter, Unknown) were permanently fixed — never invest healing builds on an Attacker. Sephiroth (Original) cannot share exclusive weapons or gear with Young Sephiroth, cannot join the same Solo party formation (Co-op removes the formation lock), and requires Unknown Memories instead of standard Role Memories.',
     targetView: 'expeditions',
     targetAnchorId: 'char-01',
+    recoveryStatus: 'permanent-gone',
+    recoveryNote: 'Permanent — Character Roles were fixed and inactive Limit Break missions never tracked retroactively.',
   },
   {
     id: 'wp-weapon-parts',
@@ -65,6 +75,8 @@ export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
       'Enable Auto-Convert in Weapons -> Armory (3-star = 1 part, 4-star = 10, 5-star = 200; 200 parts per Overboost). Hoard character-specific Weapon Parts strictly for non-wishlistable Limit Break and Crossover weapons. Command Abilities only upgrade at OB1, OB6, and OB10; past OB10 (OB+1 to OB+20), convert surplus gacha parts 1:1 into Rare Weapon Medals. Spend scarce Mythril Ore, Alloy, Refined, and High-Purity Mythril only on core main and sub weapons.',
     targetView: 'armory',
     targetAnchorId: 'wpn-wl-01',
+    recoveryStatus: 'permanent-gone',
+    recoveryNote: 'Permanent Material Spend — Spent Character Weapon Parts and Mythril uncaps could not be refunded.',
   },
   {
     id: 'wp-stamp-budget',
@@ -75,6 +87,8 @@ export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
       'Never spend 300 Crystals on single pulls — only 3,000-Crystal 10-pulls award Stamps and Mako Gems. Budget 18,000 Crystals worst-case for a 6-stamp guaranteed weapon and 36,000 worst-case (avg ~27,000) for a 12-stamp Gear costume, as unfinished Stamps expire with the banner. Ultimate Weapon pity costs 300 Mako Gems (~90,000 Crystals) at a 0.31% draw rate. Always customize the 5-slot Wishlist (never wishlist the featured weapon), never spend Crystals on Stamina refills, and watch the 99 Stamina Tonic inventory cap so Gift Box overflow never expires.',
     targetView: 'armory',
     targetAnchorId: 'shop-11',
+    recoveryStatus: 'permanent-gone',
+    recoveryNote: 'Permanent Banner Cutoff — Unfinished Stamp cards and expired Gift Box Stamina Tonics vanished permanently.',
   },
   {
     id: 'wp-chocobo-75',
@@ -85,6 +99,8 @@ export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
       'Unlock Expedition Slot 2 (500 Crystals) and Slot 3 (1,500 Crystals) early for nonstop character EXP, large synthesis catalysts, and medals (assigned characters stay usable in battle). Advance each region to 75% exploration to unlock the next zone instead of stalling at 100%, and save Chocobo Medals for Mountain (Wutai / Corel / Gold Saucer) and River (Rhadore / Junon) Chocobos with high Intellect.',
     targetView: 'expeditions',
     targetAnchorId: 'cho-01',
+    recoveryStatus: 'story-replay',
+    recoveryNote: 'Recoverable Anytime — Regions stayed permanently open for 75% rush -> 100% completion clean-up.',
   },
 ];
 
@@ -116,10 +132,126 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Story Quests cost 0 Stamina. Cloud and Barret handle Mako Reactor 1 cleanly; slot Thunder or Blizzard Materia on Cloud for 2x weakness damage against Scorpion Sentinel and Airbuster.',
     warningBanner:
       'Ver. 4.0.10 End of Service Archive: Live servers closed permanently on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST) with no offline mode. Clearing chapters with the Story Party awarded bonus First Clear Blue Crystals, while Free Party let players bypass character-level walls.',
-    unlocks: 'Character Statstreams, Crisis Core Story & Another Dungeons (Main 3-4); Solo Content (Sub 1-3)',
+    unlocks: 'Character Statstreams, Crisis Core Story & Another Dungeons (Main 3-4); Solo Content & Core Exchanges (Sub 1-3); Chocobo Expeditions at Player Lv. 5',
     scopes: ['story-campaign', 'steam-achievement', 'archival-note'],
     linkedBossIds: ['boss-scorpion-sentinel', 'boss-airbuster', 'boss-reno'],
     linkedAchievementIds: ['ach-01'],
+    linkedShopIds: ['shop-03', 'shop-07', 'shop-08', 'shop-09', 'shop-10', 'shop-11', 'shop-12', 'shop-13'],
+    levelMilestoneCallout:
+      'Player Lv. 5 (Chocobo Expeditions) & Zero-Stamina Character Quests: Reaching Player Lv. 5 during FFVII Ch. 1 unlocks Chocobo Expeditions & the Chocobo Exchange — open Expedition Slots 2 (500 Crystals) and 3 (1,500 Crystals) immediately and push each region to 75% to unlock the next zone. All 5 Character Quests (Cloud, Tifa, Aerith, Barret, Zack) cost 0 Stamina and feed the Swordsman\'s Shield Highwind Collection Relic milestone.',
+    inlineShopUnlocks: [
+      {
+        shopId: 'shop-03',
+        milestoneGate: 'Player Lv. 5 Unlock — Chocobo Expeditions',
+        recommendedBuys: [
+          'Unlock Expedition Slot 2 (500 Blue Crystals) and Slot 3 (1,500 Blue Crystals) immediately for 3x passive EXP, Large Catalysts, and Medals.',
+          'Buy 3 starter Rank H Chocobos (5 Medals each) to fill all slots, then bank Medals for high-Intellect Mountain & River Chocobos (Rank C+ 10,000 to B+ 20,000 Medals).',
+          'Advance each region at 75% exploration instead of stalling at 100%.',
+        ],
+      },
+      {
+        shopId: 'shop-07',
+        milestoneGate: 'Main 3-4 / Sub 1-3 — Core Exchange (Daily Gil Stock)',
+        recommendedBuys: [
+          'Check daily rotating stock for 5-star Materia Synthesis Catalysts and Microcube I / Genome Megapod X without starving weapon uncap Gil.',
+        ],
+      },
+      {
+        shopId: 'shop-12',
+        milestoneGate: 'Main 3-4 / Sub 1-3 — Core Exchange (Vouchers & Rouse Medals)',
+        recommendedBuys: [
+          'Redeem Rouse Medals for Rousing Wizer Staff (Aerith — premier free Healer weapon) first, then Rousing Arc Sword (Zack).',
+          'Save 5-Star Weapon Exchange Vouchers to hit exact OB1 or OB6 Command Ability upgrades.',
+        ],
+      },
+      {
+        shopId: 'shop-10',
+        milestoneGate: 'Main 3-4 / Sub 1-3 — Core Exchange (Starter Ultimate Weapons)',
+        recommendedBuys: [
+          'Claim Starter Ultimate Weapons (100 Ultimate Medals each) for your core Attacker and primary Healer first to gain 100% un-halved R. Abilities in the UW slot.',
+        ],
+      },
+      {
+        shopId: 'shop-11',
+        milestoneGate: 'Main 3-4 / Sub 1-3 — Core Exchange (Mako Gems & LB Tickets)',
+        recommendedBuys: [
+          'Only pull via 3,000-Crystal 10-pulls (never 300-Crystal singles) to accrue Stamps, 10 Mako Gems (300 pity = ~90,000 Crystals), and Reawakened: LB Draw Ticket Fragments.',
+        ],
+      },
+      {
+        shopId: 'shop-08',
+        milestoneGate: 'Main 3-4 / Sub 1-3 — Core Exchange (Surplus Part Conversion)',
+        recommendedBuys: [
+          'Convert only excess free summon or event weapon parts into Grindstone Chunks — never spend gacha parts here.',
+        ],
+      },
+      {
+        shopId: 'shop-09',
+        milestoneGate: 'Main 3-4 / Sub 1-3 — Core Exchange (OB10+ Gacha Conversion)',
+        recommendedBuys: [
+          'Convert surplus gacha parts past OB10 (OB+1..+20) 1:1 into Rare Weapon Medals for scarce character-specific Weapon Parts.',
+        ],
+      },
+      {
+        shopId: 'shop-13',
+        milestoneGate: 'Main 3-4 / Sub 1-3 — Core Exchange (Mythril Tier Conversion)',
+        recommendedBuys: [
+          'Converts 4x Mythril Alloy -> 1x Refined Mythril (Lv. 130) and 4x Refined -> 1x High-Purity Mythril (Lv. 140 = 16 Alloys); spend past Lv. 120 only on core universal weapons.',
+        ],
+      },
+    ],
+    bossQuickCards: [
+      {
+        bossId: 'boss-scorpion-sentinel',
+        bossName: 'Scorpion Sentinel',
+        weakness: 'Lightning (+100%), Ice (+100%)',
+        immuneOrResist: 'Fire (80% Resist)',
+        mustBreakSigil: '✕ Cross / △ Triangle',
+        staggerOrDebuffTrigger: 'Standard PATK/MATK/PDEF/MDEF Down · Break Target Search',
+        killMoveWarning: 'Tail Laser — shift manually to Defense Stance before impact!',
+      },
+      {
+        bossId: 'boss-airbuster',
+        bossName: 'Airbuster',
+        weakness: 'Lightning (+100%)',
+        immuneOrResist: 'Earth (100% Immune), Fire (80% Resist)',
+        mustBreakSigil: '✕ Cross / ◇ Diamond',
+        staggerOrDebuffTrigger: 'All 4 ATK/DEF debuffs valid · Lightning DPS',
+        killMoveWarning: 'Tankbuster beam — top up AoE HP and hold Defense Stance!',
+      },
+    ],
+    preCutoffGate: {
+      gateId: 'gate-ff7-01-foundations',
+      title: 'Archival Pre-Cutoff Gate — FFVII Ch. 1 Core Exchanges, Banner Budget & Lv. 5 Chocobo Rules',
+      cutoffSummary:
+        'Historical Ver. 4.0.10 pre-cutoff checklist (live servers closed Oct 6, 2026) — verify Ch. 1 unlock milestones and irreversible banner/Crystal rules vs. permanent Chocobo zone progression:',
+      safeSummary:
+        'Safe to Advance (Archive Checklist Clear) — FFVII Ch. 1 milestone and historical banner/Chocobo rules reviewed.',
+      recoveryStatus: 'eos-archived',
+      requiredItems: [
+        {
+          id: 'story-ff7-01',
+          kind: 'trackable',
+          label: 'FFVII Ch. 1 Cleared (Main 3-4 Statstreams & Sub 1-3 Core Exchanges)',
+          detail: 'Historical gate unlocking Character Statstreams, Crisis Core Ch. 1, Another Dungeons, and Core Exchanges.',
+        },
+        {
+          id: 'wp-stamp-budget',
+          kind: 'watchpoint',
+          label: 'Review 3,000-Crystal 10-Pull Stamp & Wishlist Rule (Irreversible Banner Cutoff)',
+          detail: 'Unfinished banner Stamp cards and expired Gift Box Stamina Tonics were permanently lost during live service.',
+        },
+        {
+          id: 'wp-chocobo-75',
+          kind: 'watchpoint',
+          label: 'Review Player Lv. 5 Chocobo Slots 2 & 3 + 75% Zone Rule (Recoverable Anytime)',
+          detail: 'Expedition Slots 2 (500) & 3 (1,500 Crystals) and 75% zone unlocks remained permanently available.',
+        },
+      ],
+    },
+    recoveryStatus: 'eos-archived',
+    recoveryNote:
+      'Service Ended Oct 6, 2026 (live exchanges & Steam Achievements retired); during live service, Story Party First-Clear Crystals remained replayable at 0 Stamina.',
   },
   {
     id: 'story-ff7-02',
@@ -145,10 +277,77 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Keep Aerith equipped with AoE Cure / Healing Wind for the multi-boss stretch from Abzu through the Sector 7 Pillar; bring Fire for Abzu, Ice for Eligor and Reno, and Wind for Rude.',
     warningBanner:
       'Story Party Bonus Gate: First-clearing both Main and Extra stages with the locked Story Party awards extra Blue Crystals. If a canon trio stalls, clear in Free Party first to unlock Materia Synthesis, then return once leveled.',
-    unlocks: 'Materia Synthesis + Circle/Triangle/Cross Ruin, Barrier, Manaward & Cure recipes (Main 4-2)',
+    unlocks: 'Materia Synthesis + ◯/△/✕ Ruin, Barrier, Manaward & Cure recipes (Main 4-2); Highwind Airship unlocks at Player Lv. 20',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-abzu', 'boss-eligor', 'boss-reno', 'boss-rude'],
     linkedAchievementIds: ['ach-02', 'ach-03'],
+    linkedShopIds: ['shop-06', 'shop-07'],
+    levelMilestoneCallout:
+      'Player Lv. 20 Milestone (Highwind Airship) & Main 4-2 Materia Synthesis: Expand Materia Synthesis to 5 slots early (100 / 300 / 500 Crystals). Upon hitting Player Lv. 20 right after FFVII Ch. 2 / First Soldier Ch. 1, upgrade Highwind Hull Lv. 6 -> Engine Lv. 6 on Day 1 to secure an 8-hour overnight idle cap!',
+    inlineShopUnlocks: [
+      {
+        shopId: 'shop-06',
+        milestoneGate: 'Player Lv. 20 Unlock — Highwind Airship (30-Min Idle Ticks)',
+        recommendedBuys: [
+          'Day-1 priority (Kamigame): Highwind Hull Lv. 6 -> Engine Lv. 6 (8-hour overnight storage cap vs. 5h base) -> Stabilizer (Paint Cans) -> Propeller (Rare discovery).',
+          'Always carry ◯ / △ / ✕ / ◇ Sigils into Highwind Rare Enemy fights (1-hour expiry!) because enemy identity stays hidden until a Golden Bomb appears.',
+          'Feed Astrowind into the 14 Highwind Collection Relics for permanent roster-wide stats and potency passives.',
+        ],
+      },
+      {
+        shopId: 'shop-07',
+        milestoneGate: 'Main Section 4-2 — Daily Synthesis Catalyst Top-Ups',
+        recommendedBuys: [
+          'Buy daily 5-star Synthesis Catalysts in the Gil Exchange once Materia Synthesis opens to hit Synth Lv. 4–5 sub-stat guarantees.',
+        ],
+      },
+    ],
+    bossQuickCards: [
+      {
+        bossId: 'boss-abzu',
+        bossName: 'Abzu',
+        weakness: 'Fire (+100%)',
+        immuneOrResist: 'Ice (100% Immune)',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'PDEF/MDEF Down + Fire DPS',
+        killMoveWarning: 'Consecutive 3-boss stretch (Abzu -> Eligor -> Sector 7) — slot AoE Cure on Aerith!',
+      },
+      {
+        bossId: 'boss-eligor',
+        bossName: 'Eligor',
+        weakness: 'Ice (+100%)',
+        immuneOrResist: 'Lightning (100% Immune)',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'Swap Thunder off Cloud -> Blizzard + PDEF/MDEF Down',
+        killMoveWarning: 'Heavy lance hits — heal before transitioning to Reno & Rude!',
+      },
+    ],
+    preCutoffGate: {
+      gateId: 'gate-ff7-02-synth',
+      title: 'Archival Pre-Cutoff Gate — Main 4-2 Materia Synthesis & Irreversible Weapon Part Rules',
+      cutoffSummary:
+        'Historical Ver. 4.0.10 pre-cutoff checklist (live servers closed Oct 6, 2026) — verify the Main 4-2 synthesis unlock and irreversible Character Weapon Part / Mythril rules:',
+      safeSummary:
+        'Safe to Advance (Archive Checklist Clear) — Main 4-2 synthesis milestone and irreversible Weapon Part safeguards reviewed.',
+      recoveryStatus: 'permanent-gone',
+      requiredItems: [
+        {
+          id: 'story-ff7-02',
+          kind: 'trackable',
+          label: 'FFVII Ch. 2 Cleared (Main 4-2 Materia Synthesis Unlock)',
+          detail: 'Unlocked ◯/△/✕ Ruin, Cure, Barrier, and Manaward synthesis recipes permanently.',
+        },
+        {
+          id: 'wp-weapon-parts',
+          kind: 'watchpoint',
+          label: 'Review Character Weapon Part & Mythril Cap Safeguards (Irreversible Spend)',
+          detail: 'Spent Character Weapon Parts and Lv. 90–140 Mythril uncaps could never be refunded.',
+        },
+      ],
+    },
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-ff7-03',
@@ -176,6 +375,29 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-sample-h0512', 'boss-rufus', 'boss-motor-ball'],
     linkedAchievementIds: ['ach-04', 'ach-05'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-motor-ball',
+        bossName: 'Motor Ball',
+        weakness: 'Lightning (+100% — Physical favored: 200 PDEF vs. 600 MDEF)',
+        immuneOrResist: 'Fire (80% Resist) · Immune to ALL 4 ATK/DEF debuffs!',
+        mustBreakSigil: '△ Triangle / ✕ Cross / ◇ Diamond',
+        staggerOrDebuffTrigger: 'Skip debuffs — stack Party MDEF Up, Fire Resist & rapid Sigil breaks',
+        killMoveWarning: 'Rolling Fire — escalates rapidly if Stream Phase stalls!',
+      },
+      {
+        bossId: 'boss-rufus',
+        bossName: 'Rufus & Darkstar',
+        weakness: 'Darkstar: Ice (+100%) · Rufus: Neutral',
+        immuneOrResist: 'Darkstar: Lightning (80% Resist)',
+        mustBreakSigil: '△ Triangle',
+        staggerOrDebuffTrigger: 'Burn Darkstar first with Ice to stop Curaga · PATK/PDEF Down',
+        killMoveWarning: 'Tread Softly (DEF Down) + Up in Smoke (Fatigue) physical burst!',
+      },
+    ],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-ff7-04',
@@ -201,6 +423,20 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-dragon-nibel', 'boss-materia-keeper'],
     linkedAchievementIds: ['ach-06', 'ach-07'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-materia-keeper',
+        bossName: 'Materia Guardian',
+        weakness: 'Fire (+100%)',
+        immuneOrResist: 'Lightning (80% Resist)',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'Fire Blow / Fire Magic + PATK Down',
+        killMoveWarning: 'Heavy physical cleaves & Poison from Mt. Nibel Dragon — carry Poison Esuna!',
+      },
+    ],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-ff7-05',
@@ -228,6 +464,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-mysterious-ninja', 'boss-rude', 'boss-elena'],
     linkedAchievementIds: ['ach-08', 'ach-09'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-ff7-06',
@@ -255,6 +494,29 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-jenova-birth', 'boss-dyne'],
     linkedAchievementIds: ['ach-10', 'ach-11'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-jenova-birth',
+        bossName: 'Jenova-BIRTH',
+        weakness: 'Neutral (Non-Elemental)',
+        immuneOrResist: 'Balanced 100 PDEF / 100 MDEF',
+        mustBreakSigil: '◯ Circle (pack both ◯ Ruin & ◯ Ruin Blow)',
+        staggerOrDebuffTrigger: 'MATK Down + AoE MDEF Up (4x higher MATK)',
+        killMoveWarning: 'Sustained magic lasers — keep AoE MDEF Up active!',
+      },
+      {
+        bossId: 'boss-dyne',
+        bossName: 'Dyne',
+        weakness: 'Neutral (Non-Elemental)',
+        immuneOrResist: 'Balanced 100 PDEF / 100 MDEF',
+        mustBreakSigil: '△ Triangle',
+        staggerOrDebuffTrigger: 'PATK Down + Party PDEF Up (4x higher PATK)',
+        killMoveWarning: 'Molotov Cocktail 0-HP Final Attack in VH — finish with LB/Summon!',
+      },
+    ],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-ff7-07',
@@ -281,6 +543,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-gi-nattak', 'boss-lost-number'],
     linkedAchievementIds: ['ach-12', 'ach-13'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-ff7-08',
@@ -308,6 +573,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-rapps'],
     linkedAchievementIds: ['ach-14', 'ach-15'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-ff7-09',
@@ -335,6 +603,29 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-red-dragon', 'boss-demon-gate', 'boss-jenova-life'],
     linkedAchievementIds: ['ach-16', 'ach-17'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-demon-gate',
+        bossName: 'Demon Gate',
+        weakness: 'Non-Elemental Physical',
+        immuneOrResist: 'Resists ALL 6 Elements (80% Resist)!',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'PATK Down + PDEF Down + Party PDEF Up (4x higher PATK)',
+        killMoveWarning: 'Heavy physical AoE slams — shift manually to Defense Stance!',
+      },
+      {
+        bossId: 'boss-red-dragon',
+        bossName: 'Red Dragon',
+        weakness: 'Ice (+200% — Magic favored)',
+        immuneOrResist: 'Fire (80% Resist) · Immune to PDEF Down',
+        mustBreakSigil: '△ Triangle',
+        staggerOrDebuffTrigger: 'Ice Magic + MATK/MDEF Down + Healing Esuna (Fog)',
+        killMoveWarning: 'Fog Breath + Red Dragon Screech — cleanses required for casters!',
+      },
+    ],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-ff7-10',
@@ -361,6 +652,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-jenova-death'],
     linkedAchievementIds: ['ach-18', 'ach-19'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-ff7-11',
@@ -388,6 +682,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-ultima-weapon'],
     linkedAchievementIds: ['ach-20', 'ach-21'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-ff7-12',
@@ -414,6 +711,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-hojo'],
     linkedAchievementIds: ['ach-22', 'ach-23'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-ff7-13',
@@ -444,6 +744,51 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement', 'archival-note'],
     linkedBossIds: ['boss-safer-sephiroth'],
     linkedAchievementIds: ['ach-24', 'ach-25'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-safer-sephiroth',
+        bossName: 'Safer-Sephiroth',
+        spoilerSafeBossName: 'Final Northern Cave Boss',
+        weakness: 'Base story stat table unarchived · Exceed Lv. 25 favored Lightning Magic',
+        immuneOrResist: 'Wall self-buffs PDEF/MDEF Up + Veil',
+        mustBreakSigil: '◇ Diamond (×15–×40 in Exceed)',
+        keyReward: 'Unlocks Cloud LB4: Omnislash (Main Section 3 - EP3)',
+        staggerOrDebuffTrigger: '◇ Diamond Sigil weapons + AoE MDEF Up + MATK Down',
+        killMoveWarning: 'Heartless Angel -> Supernova — instant AoE Heal + Veil + Defense Stance!',
+      },
+    ],
+    preCutoffGate: {
+      gateId: 'gate-ff7-13-finale',
+      title: 'Archival Pre-Cutoff Gate — Northern Cave Finale & Ver. 4.0.10 Closure Checklist',
+      cutoffSummary:
+        'Historical Ver. 4.0.10 finale checklist (live servers closed Oct 6, 2026 with no offline mode) — confirm Ch. 12 completion, Limit Break mission tracking rules, and EoS archive status:',
+      safeSummary:
+        'Safe to Advance (Archive Checklist Clear) — Pre-finale FFVII chapter and Ver. 4.0.10 archival rules reviewed.',
+      recoveryStatus: 'eos-archived',
+      requiredItems: [
+        {
+          id: 'story-ff7-12',
+          kind: 'trackable',
+          label: 'FFVII Ch. 12 Cleared (Midgar Raid & Sister Ray)',
+          detail: 'Completes the penultimate FFVII campaign chapter.',
+        },
+        {
+          id: 'wp-lb-tracking',
+          kind: 'watchpoint',
+          label: 'Review Single Limit Break Mission Tracking & Fixed Role Rules',
+          detail: 'Only one active LB mission set tracked per character; Main 3-EP3 unlocked Cloud\'s Lv. 1 Omnislash.',
+        },
+        {
+          id: 'wp-eos-archive',
+          kind: 'watchpoint',
+          label: 'Review Ver. 4.0.10 Oct 6/7, 2026 End of Service Closure Notice',
+          detail: 'Released Sep 6, 2026; live service and Steam Achievements ended permanently Oct 6, 2026.',
+        },
+      ],
+    },
+    recoveryStatus: 'eos-archived',
+    recoveryNote:
+      'Final FFVII Campaign Chapter (Sep 6, 2026; Steam Achievements & live servers closed Oct 6, 2026).',
   },
 
   // =========================================================================
@@ -471,10 +816,46 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     storyPartyTip:
       'Bring Earth attacks against Vajradhara Wu & Tai (who resist ATK/DEF debuffs in dungeon variants) and Ice attacks against Ifrit.',
-    unlocks: 'Co-op Content (Sub 1-3) & First Soldier Story (Main 3-6)',
+    unlocks: 'Co-op Content & Co-op Medal Exchange (Sub 1-3); First Soldier Story (Main 3-6)',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-behemoth', 'boss-vajradhara', 'boss-ifrit'],
     linkedAchievementIds: ['ach-26', 'ach-27'],
+    linkedShopIds: ['shop-01'],
+    levelMilestoneCallout:
+      'Sub 1-3 Weekly Co-op Exchange & Zero-Stamina Character Quests: Clearing Sub 1-3 opens Co-op Battles (5,000 Medals/week cap; 2x drops with friends/Guildmates) — always buy weekly Mythril Ore & Character Weapon Parts first! Also clear all 5 zero-stamina Character Quests (including Zack\'s "My Hero") for free Crystals and Swordsman\'s Shield Highwind Relic milestones.',
+    inlineShopUnlocks: [
+      {
+        shopId: 'shop-01',
+        milestoneGate: 'Crisis Core Ch. 1 Sub 1-3 — Co-op Medal Exchange (Weekly Monday Reset)',
+        recommendedBuys: [
+          'Buy out weekly Mythril Ore (100 Medals) and Rotating Character Weapon Parts (20 Medals) FIRST every week before Monday reset.',
+          'Spend surplus weekly Co-op Medals (5,000/week earn cap; 9,999 max hold) on Microcube I / Genome Megapod X (20) and Large Catalysts Mimei/Hakuchuu (10).',
+        ],
+      },
+    ],
+    bossQuickCards: [
+      {
+        bossId: 'boss-behemoth',
+        bossName: 'Behemoth',
+        weakness: 'Neutral (Non-Elemental)',
+        immuneOrResist: 'Counters Magic during Alert / Counter Stance!',
+        mustBreakSigil: '✕ Cross (Physical Ruin Blow!)',
+        staggerOrDebuffTrigger: 'PATK/MATK Down + Physical ✕ Cross Ruin Blow',
+        killMoveWarning: 'Furious Tantrum ATK buff + Magic Counter — avoid spells during Alert!',
+      },
+      {
+        bossId: 'boss-ifrit',
+        bossName: 'Ifrit',
+        weakness: 'Ice (+100%)',
+        immuneOrResist: 'Fire (100% Immune) · Immune: PATK/MATK Down',
+        mustBreakSigil: '◇ Diamond',
+        staggerOrDebuffTrigger: 'Ice DPS drains IGNITION + PDEF/MDEF Down + Bio',
+        killMoveWarning: 'Hellfire — deplete IGNITION gauge before impact!',
+      },
+    ],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-cc-02',
@@ -499,6 +880,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-bahamut'],
     linkedAchievementIds: ['ach-28'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-cc-03',
@@ -523,6 +907,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-a-rejector'],
     linkedAchievementIds: ['ach-29', 'ach-30'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-cc-04',
@@ -547,6 +934,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-bahamut'],
     linkedAchievementIds: ['ach-31', 'ach-32'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-cc-05',
@@ -573,6 +963,21 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-genesis', 'boss-angeal-penance'],
     linkedAchievementIds: ['ach-33', 'ach-34'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-angeal-penance',
+        bossName: 'Angeal Penance',
+        spoilerSafeBossName: 'Modeoheim Finale Boss',
+        weakness: 'Fire (+100%), Ice (+100%)',
+        immuneOrResist: 'Resists Lightning, Earth, Water & Wind (80% each)!',
+        mustBreakSigil: '✕ Cross (Modeoheim VH)',
+        staggerOrDebuffTrigger: 'PDEF/MDEF Down + Fire/Ice Resist Down vs. Lust Guard',
+        killMoveWarning: 'Check Materia before locking Story Party — 4 elements lose 80% damage!',
+      },
+    ],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-cc-06',
@@ -599,6 +1004,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-sephiroth-story'],
     linkedAchievementIds: ['ach-35', 'ach-36'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-cc-07',
@@ -624,6 +1032,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-hollander'],
     linkedAchievementIds: ['ach-37', 'ach-38'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-cc-08',
@@ -650,6 +1061,21 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-genesis-avatar', 'boss-genesis'],
     linkedAchievementIds: ['ach-39', 'ach-40'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-genesis-avatar',
+        bossName: 'Genesis Avatar',
+        spoilerSafeBossName: 'Banora Underground Boss',
+        weakness: 'Neutral (Non-Elemental or Fire/Ice/Lightning)',
+        immuneOrResist: 'Earth, Water & Wind (100% Immune!)',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'Zack Surfer Blade / Pressure Ridge + all 4 ATK/DEF debuffs',
+        killMoveWarning: 'Back-to-back Banora Underground -> Shinra Army stretch — pack healing!',
+      },
+    ],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
 
   // =========================================================================
@@ -678,10 +1104,88 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Matt\'s healing weapons carry Team Glenn comfortably through every First Soldier Episode I Story Party fight; slot Quake or Quake Blow for Baloir King.',
     warningBanner:
       'Critical Progression Gate: Clearing First Soldier Ch. 1 Main Section 1 EP. 3 (Ribbit) unlocks Guilds, and Main Section 4 EP. 1 (A Quiet Struggle) unlocks Role Statstreams (Overspeed) and the Sealed Tower of Cetra: Midgar Falls (which unlocks Crisis Dungeons at B10F and Weapon Colosseum at B30F). Prioritize this chapter right after FFVII Ch. 1.',
-    unlocks: 'Guilds (Main 1-3 "Ribbit"); Role Statstreams (Overspeed) & Sealed Tower of Cetra (Main 4-1 "A Quiet Struggle")',
+    unlocks: 'Guilds & Guild Exchanges (Main 1-3 "Ribbit"); Role Statstreams (Overspeed) & Sealed Tower of Cetra -> Crisis Dungeons / Crisis Exchange at B10F (Main 4-1 "A Quiet Struggle")',
     scopes: ['story-campaign', 'progression-warning', 'steam-achievement'],
     linkedBossIds: ['boss-baloir-king'],
     linkedAchievementIds: ['ach-41', 'ach-42'],
+    linkedShopIds: ['shop-04', 'shop-05', 'shop-02', 'shop-06'],
+    levelMilestoneCallout:
+      'Guilds (Main 1-3), Crisis Materia Recipes (B10F -> Crisis Dungeons), & Player Lv. 20 Highwind: Join an active Guild immediately after Main 1-3 ("Ribbit") for Guild Materia Catalyst bonuses and passive Guild Low Medals. Clearing Main 4-1 -> Midgar Falls B10F unlocks Crisis Dungeons — Normal Rank C/A clears in early dungeons (cd-01..cd-09) unlock Elemental Blow, Breach/Mana Breach, Debrave/Defaith, and Esuna recipes, while Hard Rank C clears in cd-15..cd-20 unlock all 6 Elemental Breach recipes (and cd-21 unlocks Bravery)! At Player Lv. 20, pair Highwind Hull Lv. 6 + Engine Lv. 6 with your Guild Highwind Bonus.',
+    inlineShopUnlocks: [
+      {
+        shopId: 'shop-04',
+        milestoneGate: 'Main 1-3 ("Ribbit") — Guild Medal Exchange',
+        recommendedBuys: [
+          'Join an active Guild immediately! Prioritize party-wide PDEF-All / MDEF-All defensive sub-weapons first: Umbrella, Foam Sword, Orchard Shovel, Mop, and Headphones (1,300 cumulative Guild Medals for OB10).',
+        ],
+      },
+      {
+        shopId: 'shop-05',
+        milestoneGate: 'Main 1-3 ("Ribbit") — Guild Low Medal Exchange',
+        recommendedBuys: [
+          'Every 1 Stamina spent anywhere prints 1+ Guild Low Medal — redeem for Branding Stones, Draw Tickets, and Stamina Tonics.',
+        ],
+      },
+      {
+        shopId: 'shop-02',
+        milestoneGate: 'Main 4-1 ("A Quiet Struggle") -> Midgar Falls B10F — Crisis Medal Exchange',
+        recommendedBuys: [
+          'Clear one-time Mythril Ore, Buster Sword (Cloud), and Buster Sword Origin (Zack) FIRST.',
+          'PACT-KEY EFFICIENCY RULE (Weekly Delay, Not Irreversible): Activate Ifrit (Mako Reactor 1 H), Shiva (La\'paina N/H), Ramuh (Padapili N/H), and Leviathan (Mt. Nibel N/H) Summon Pact missions before spending Dungeon Keys (+3 replenished Mon 05:00 JST / Sun 20:00 UTC; un-tracked runs delayed progress by extra weekly keys rather than locking out Pacts forever).',
+          'Clear Normal Rank C/A in early Crisis Dungeons (cd-01..cd-09) for Elemental Blow, Breach/Mana Breach, Debrave/Defaith & Esuna recipes, and Hard Rank C in cd-15..cd-20 for all 6 Elemental Breach recipes (plus Bravery in cd-21).',
+        ],
+      },
+      {
+        shopId: 'shop-06',
+        milestoneGate: 'Player Lv. 20 Milestone — Highwind Airship + Guild Highwind Bonus',
+        recommendedBuys: [
+          'Rush Highwind Hull Lv. 6 -> Engine Lv. 6 (8h overnight cap) -> Stabilizer -> Propeller, and always pack Sigils for hidden Golden Bomb rare spawns (1h expiry!).',
+        ],
+      },
+    ],
+    bossQuickCards: [
+      {
+        bossId: 'boss-baloir-king',
+        bossName: 'Baloir King',
+        weakness: 'Earth (+150% — Magic favored: 200 PDEF vs. 100 MDEF)',
+        immuneOrResist: 'Water (80% Resist), Wind (80% Resist)',
+        mustBreakSigil: '◯ Circle',
+        staggerOrDebuffTrigger: 'Quake Magic + all 4 ATK/DEF debuffs valid',
+        killMoveWarning: 'Heavy physical stomps — anchor Team Glenn with Matt AoE heals!',
+      },
+    ],
+    preCutoffGate: {
+      gateId: 'gate-fs1-01-pact-keys',
+      title: 'Archival Pact-Key Efficiency Gate — Midgar Falls B10F & Summon Pact Key-Saver Checklist',
+      cutoffSummary:
+        'Historical Ver. 4.0.10 Dungeon Key efficiency checklist (live servers closed Oct 6, 2026). Note: spending a Dungeon Key without an active Summon Pact mission caused a weekly key delay (+3 keys Mon 05:00 JST; max 6 held), NOT an irreversible lockout:',
+      safeSummary:
+        'Safe to Advance (Archive Checklist Clear) — First Soldier Ch. 1, Midgar Falls B10F, and weekly Pact-Key efficiency rules reviewed.',
+      recoveryStatus: 'weekly-recoverable',
+      requiredItems: [
+        {
+          id: 'story-fs1-01',
+          kind: 'trackable',
+          label: 'First Soldier Ep. I Ch. 1 Cleared (Main 1-3 Guilds & Main 4-1 Cetra Tower)',
+          detail: 'Historical gate unlocking Guilds, Role Statstreams (Overspeed), and Sealed Tower of Cetra.',
+        },
+        {
+          id: 'twr-mf-10',
+          kind: 'trackable',
+          label: 'Midgar Falls B10F Cleared (Behemoth · ✕ Cross · 31,100 Power)',
+          detail: 'Historical gate unlocking Crisis Dungeons & the Crisis Medal Exchange.',
+        },
+        {
+          id: 'wp-dungeon-keys',
+          kind: 'watchpoint',
+          label: 'Review Summon Pact Mission Key-Saver Rule (Weekly Key Delay vs. Irreversible Loss)',
+          detail: 'Ifrit (cd-01 H), Shiva (cd-03 N/H), Ramuh (cd-04 N/H), and Leviathan (cd-09 N/H) required active Pact missions to avoid spending extra weekly keys.',
+        },
+      ],
+    },
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Chapter replayable at 0 Stamina; un-tracked Dungeon Key runs cost weekly-replenishing keys (+3/week) rather than causing permanent loss (EoS Oct 6, 2026).',
   },
   {
     id: 'story-fs1-02',
@@ -706,6 +1210,20 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-gallonbaloir'],
     linkedAchievementIds: ['ach-43', 'ach-44'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-gallonbaloir',
+        bossName: 'Gallonbaloir',
+        weakness: 'Fire (+100%)',
+        immuneOrResist: 'Lightning (80% Resist), Water (80% Resist)',
+        mustBreakSigil: '△ Triangle',
+        staggerOrDebuffTrigger: 'Fire DPS drains CHARGE Force Gauge + △ Ruin breaks Mend',
+        killMoveWarning: 'Unbroken Mend restores boss HP + full CHARGE AoE slam!',
+      },
+    ],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-fs1-03',
@@ -730,6 +1248,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-spooky-balloon'],
     linkedAchievementIds: ['ach-45', 'ach-46'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-fs1-04',
@@ -754,6 +1275,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-gallonbaloir'],
     linkedAchievementIds: ['ach-47', 'ach-48'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-fs1-05',
@@ -780,6 +1304,20 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-mole-crawler'],
     linkedAchievementIds: ['ach-49', 'ach-50'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-mole-crawler',
+        bossName: 'Mole Crawler',
+        weakness: 'Lightning (+100%), Earth (+100%)',
+        immuneOrResist: 'Wind (80% Resist) · Immune to ALL 4 ATK/DEF debuffs in VH!',
+        mustBreakSigil: 'None (Elemental burst check)',
+        staggerOrDebuffTrigger: 'Lightning / Earth Magic carries + Party AoE MDEF Up',
+        killMoveWarning: 'Tear Gas Bomb (MDEF Down) -> Blazing Ray Fire burst!',
+      },
+    ],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-fs1-06',
@@ -804,6 +1342,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-gallonbaloir-akena'],
     linkedAchievementIds: ['ach-51', 'ach-52'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-fs1-07',
@@ -829,6 +1370,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-buno-drhad'],
     linkedAchievementIds: ['ach-53', 'ach-54'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-fs1-08',
@@ -854,6 +1398,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-behemoth'],
     linkedAchievementIds: ['ach-55'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
 
   // =========================================================================
@@ -884,6 +1431,20 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-swordsmith-masamune'],
     linkedAchievementIds: ['ach-56', 'ach-57'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-swordsmith-masamune',
+        bossName: 'Swordsmith Masamune',
+        weakness: 'Ice (+100%), Water (+100%)',
+        immuneOrResist: 'Fire (80% Resist)',
+        mustBreakSigil: '✕ Cross (Modeoheim VH)',
+        staggerOrDebuffTrigger: 'PATK Down + Angeal Stalwart Integrity PDEF Up',
+        killMoveWarning: 'Dark Blade (4x PATK + Pain/Great Pain in VH) — avoid Fire!',
+      },
+    ],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-fs2-02',
@@ -908,6 +1469,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-cursed-demon-masamune'],
     linkedAchievementIds: ['ach-58', 'ach-59'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-fs2-03',
@@ -932,6 +1496,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-spirit-demon-masamune'],
     linkedAchievementIds: ['ach-60', 'ach-61'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-fs2-04',
@@ -956,6 +1523,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-blighted-spirit'],
     linkedAchievementIds: ['ach-62', 'ach-63'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-fs2-05',
@@ -980,6 +1550,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-blighted-spirit'],
     linkedAchievementIds: ['ach-64'],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-fs2-06',
@@ -1008,6 +1581,21 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement', 'archival-note'],
     linkedBossIds: ['boss-shadow-sephiroth', 'boss-revenant-mother-alissa'],
     linkedAchievementIds: ['ach-65', 'ach-66'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-revenant-mother-alissa',
+        bossName: 'Revenant Mother Alissa',
+        spoilerSafeBossName: 'Episode II Final Boss',
+        weakness: 'Neutral (500 PDEF / 500 MDEF)',
+        immuneOrResist: 'High balanced defenses (500 PDEF / 500 MDEF)',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'Angeal PDEF Up + PATK/MATK Down + DEF Down',
+        killMoveWarning: 'Two-stage finale gauntlet — hold manual Defense Stance!',
+      },
+    ],
+    recoveryStatus: 'story-replay',
+    recoveryNote:
+      'Permanent Story Finale (Three Ex-SOLDIERs Oct 2025 seasonal event remained permanently retired).',
   },
 
   // =========================================================================
@@ -1040,6 +1628,44 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'progression-warning', 'archival-note'],
     linkedBossIds: ['boss-bahamut-sin', 'boss-sephiroth-story'],
     linkedAchievementIds: [],
+    bossQuickCards: [
+      {
+        bossId: 'boss-bahamut-sin',
+        bossName: 'Bahamut SIN',
+        weakness: 'Neutral (Non-Elemental)',
+        immuneOrResist: 'Up to 2,000 PDEF / 2,000 MDEF wall',
+        mustBreakSigil: '◇ Diamond / ◯ / △ / ✕ coverage',
+        keyReward: 'Unlocks Sephiroth (Original) via Remembrance of Joy and Pain',
+        staggerOrDebuffTrigger: 'PDEF/MDEF Down + AoE MDEF/PDEF Up',
+        killMoveWarning: 'High-potency neutral flare bursts — shift to Defense Stance!',
+      },
+    ],
+    preCutoffGate: {
+      gateId: 'gate-ac-01-roster-lock',
+      title: 'Archival Roster-Lock Gate — Advent Children Dual-Attacker Separation Checklist',
+      cutoffSummary:
+        'Historical Ver. 4.0.10 roster-separation checklist (live servers closed Oct 6, 2026) — review the permanent weapon, gear, Unknown Memory, and Solo formation lock:',
+      safeSummary:
+        'Safe to Advance (Archive Checklist Clear) — Dual-Attacker separation rules and Advent Children arc reviewed.',
+      recoveryStatus: 'converted-seasonal',
+      requiredItems: [
+        {
+          id: 'wp-lb-tracking',
+          kind: 'watchpoint',
+          label: 'Review Sephiroth (Original) vs. Young Sephiroth Separation Rules',
+          detail: 'Cannot share exclusive weapons/gear or Solo party slots; Role Stream uses Unknown Memories.',
+        },
+        {
+          id: 'story-ac-01',
+          kind: 'trackable',
+          label: 'Advent Children EC Edition Cleared (Remembrance of Joy and Pain)',
+          detail: 'Unlocked Sephiroth (Original) as a permanent playable character.',
+        },
+      ],
+    },
+    recoveryStatus: 'converted-seasonal',
+    recoveryNote:
+      'Converted Seasonal Story -> Permanent 0-Stamina Mode (kept event clears without re-issuing First Clear rewards; 0 Steam Achievements).',
   },
 
   // =========================================================================
@@ -1070,6 +1696,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: ['boss-arch-azul'],
     linkedAchievementIds: [],
+    recoveryStatus: 'converted-seasonal',
+    recoveryNote:
+      'Converted Seasonal Story -> Permanent 0-Stamina Mode (0 Steam Achievements; retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-doc-02',
@@ -1094,6 +1723,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: ['boss-nero'],
     linkedAchievementIds: [],
+    recoveryStatus: 'converted-seasonal',
+    recoveryNote:
+      'Converted Seasonal Story -> Permanent 0-Stamina Mode (0 Steam Achievements; retired at Oct 6, 2026 EoS).',
   },
   {
     id: 'story-doc-03',
@@ -1119,6 +1751,21 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: ['boss-weiss'],
     linkedAchievementIds: [],
+    bossQuickCards: [
+      {
+        bossId: 'boss-weiss',
+        bossName: 'Weiss the Immaculate',
+        spoilerSafeBossName: 'Deepground Final Commander',
+        weakness: 'Neutral (1,000 PDEF / 1,000 MDEF)',
+        immuneOrResist: '4x higher PATK than MATK',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'PATK Down + PDEF Down + Vincent Chaos Rampage LB3',
+        killMoveWarning: 'Fast physical combos — layer Party PDEF Up + Defense Stance!',
+      },
+    ],
+    recoveryStatus: 'converted-seasonal',
+    recoveryNote:
+      'Converted Seasonal Story -> Permanent 0-Stamina Mode (0 Steam Achievements; retired at Oct 6, 2026 EoS).',
   },
 
   // =========================================================================
@@ -1149,6 +1796,8 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: [],
     linkedAchievementIds: [],
+    recoveryStatus: 'eos-archived',
+    recoveryNote: 'Final Archival Story Campaign (Jul 2026; 0 Steam Achievements; service closed Oct 6, 2026).',
   },
   {
     id: 'story-bc-02',
@@ -1174,6 +1823,8 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: [],
     linkedAchievementIds: [],
+    recoveryStatus: 'eos-archived',
+    recoveryNote: 'Final Archival Story Campaign (Aug 2026; 0 Steam Achievements; service closed Oct 6, 2026).',
   },
   {
     id: 'story-bc-03',
@@ -1199,6 +1850,8 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: [],
     linkedAchievementIds: [],
+    recoveryStatus: 'eos-archived',
+    recoveryNote: 'Final Archival Story Campaign (Aug 26, 2026; 0 Steam Achievements; service closed Oct 6, 2026).',
   },
 ];
 
@@ -1212,6 +1865,8 @@ export const CHARACTER_QUESTS: readonly CharacterQuestEntry[] = [
       'A permanent solo character side story following Cloud\'s reflections in Midgar, offering zero-stamina narrative battles tailored to Cloud.',
     rewards: 'First Clear Blue Crystals, Character Memories, and Swordsman\'s Shield Highwind Relic milestone progress.',
     scopes: ['story-campaign'],
+    recoveryStatus: 'story-replay',
+    recoveryNote: 'Permanent 0-Stamina Solo Story — feeds Swordsman\'s Shield Highwind Relic.',
   },
   {
     id: 'cq-02',
@@ -1222,6 +1877,8 @@ export const CHARACTER_QUESTS: readonly CharacterQuestEntry[] = [
       'A permanent solo character side story highlighting Tifa\'s life in Sector 7 before the events of the Sector 1 reactor mission.',
     rewards: 'First Clear Blue Crystals, Character Memories, and Swordsman\'s Shield Highwind Relic milestone progress.',
     scopes: ['story-campaign'],
+    recoveryStatus: 'story-replay',
+    recoveryNote: 'Permanent 0-Stamina Solo Story — feeds Swordsman\'s Shield Highwind Relic.',
   },
   {
     id: 'cq-03',
@@ -1232,6 +1889,8 @@ export const CHARACTER_QUESTS: readonly CharacterQuestEntry[] = [
       'A permanent solo character side story centered on Aerith\'s quiet moments in the Sector 5 Slums and church.',
     rewards: 'First Clear Blue Crystals, Character Memories, and Swordsman\'s Shield Highwind Relic milestone progress.',
     scopes: ['story-campaign'],
+    recoveryStatus: 'story-replay',
+    recoveryNote: 'Permanent 0-Stamina Solo Story — feeds Swordsman\'s Shield Highwind Relic.',
   },
   {
     id: 'cq-04',
@@ -1242,6 +1901,8 @@ export const CHARACTER_QUESTS: readonly CharacterQuestEntry[] = [
       'A permanent solo character side story showcasing Barret balancing Avalanche duties with caring for Marlene in Sector 7.',
     rewards: 'First Clear Blue Crystals, Character Memories, and Swordsman\'s Shield Highwind Relic milestone progress.',
     scopes: ['story-campaign'],
+    recoveryStatus: 'story-replay',
+    recoveryNote: 'Permanent 0-Stamina Solo Story — feeds Swordsman\'s Shield Highwind Relic.',
   },
   {
     id: 'cq-05',
@@ -1252,6 +1913,8 @@ export const CHARACTER_QUESTS: readonly CharacterQuestEntry[] = [
       'The fifth and final permanent Character Quest, revisiting Zack\'s SOLDIER ideals and mentorship prior to the final months of service.',
     rewards: 'First Clear Blue Crystals, Character Memories, and Swordsman\'s Shield Highwind Relic milestone progress.',
     scopes: ['story-campaign'],
+    recoveryStatus: 'story-replay',
+    recoveryNote: 'Permanent 0-Stamina Solo Story — feeds Swordsman\'s Shield Highwind Relic.',
   },
 ];
 

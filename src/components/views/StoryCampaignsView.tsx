@@ -1,14 +1,40 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AlertTriangle, Bookmark, ChevronDown } from 'lucide-react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
+  CheckCircle2,
+  ChevronDown,
+  Focus,
+  ShieldCheck,
+  Smartphone,
+  Sparkles,
+} from 'lucide-react';
 import { STEAM_ACHIEVEMENTS } from '../../data/achievementsAndLabels';
-import { BESTIARY } from '../../data/bestiaryArmoryAndShops';
+import { BESTIARY, SHOPS_AND_EXCHANGES } from '../../data/bestiaryArmoryAndShops';
 import { CHARACTER_QUESTS, STORY_CHAPTERS } from '../../data/campaignsAndRoster';
+import {
+  PLATINUM_STORY_CHAPTER_IDS,
+  getPlaystyleProgressSummary,
+} from '../../data/progressIds';
+import { useCompanionMode } from '../../hooks/useCompanionMode';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
-import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
+import { useWakeLock } from '../../hooks/useWakeLock';
+import { cleanSpoilerText, safeTitle, scrollAndFocusElement } from '../../lib/spoiler';
 import { ALL_SCOPES, parseRouteBookmark } from '../../lib/storage';
 import type { CampaignSagaId, StoryChapterEntry } from '../../types/guide';
+import { BossQuickCardList } from '../ui/BossQuickCardList';
 import { DeckCheckbox } from '../ui/DeckCheckbox';
-import { ArchiveTrophyIcon, SigilClusterIcon, StoryCampaignIcon } from '../ui/GameIcons';
+import {
+  ArchiveTrophyIcon,
+  OverboostArmoryIcon,
+  SigilClusterIcon,
+  StoryCampaignIcon,
+} from '../ui/GameIcons';
+import { PlaystyleSelector } from '../ui/PlaystyleSelector';
+import { PreCutoffGateBox } from '../ui/PreCutoffGateBox';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScopeFilterBar } from '../ui/ScopeFilterBar';
 import { matchesScope } from '../ui/scopeUtils';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
@@ -38,6 +64,9 @@ const CHAPTER_BY_ID = new Map(STORY_CHAPTERS.map((c) => [c.id, c]));
 const CQ_BY_ID = new Map(CHARACTER_QUESTS.map((q) => [q.id, q]));
 const BOSS_BY_ID = new Map(BESTIARY.map((b) => [b.id, b]));
 const ACH_BY_ID = new Map(STEAM_ACHIEVEMENTS.map((a) => [a.id, a]));
+const SHOP_BY_ID = new Map(SHOPS_AND_EXCHANGES.map((s) => [s.id, s]));
+const PLATINUM_CHAPTER_SET = new Set(PLATINUM_STORY_CHAPTER_IDS);
+const CHAPTERS_WITH_GATES = STORY_CHAPTERS.filter((c) => Boolean(c.preCutoffGate));
 const CHAPTER_LINKS_BY_ID = new Map(
   STORY_CHAPTERS.map((ch) => [
     ch.id,
@@ -48,6 +77,12 @@ const CHAPTER_LINKS_BY_ID = new Map(
       achievements: (ch.linkedAchievementIds ?? [])
         .map((id) => ACH_BY_ID.get(id))
         .filter((a): a is NonNullable<typeof a> => Boolean(a)),
+      shops: (ch.inlineShopUnlocks ?? [])
+        .map((unlock) => {
+          const shop = SHOP_BY_ID.get(unlock.shopId);
+          return shop ? { unlock, shop } : null;
+        })
+        .filter((item): item is NonNullable<typeof item> => Boolean(item)),
     },
   ]),
 );
@@ -87,16 +122,20 @@ function InlineDrawer({
 const ChapterCard = memo(function ChapterCard({
   chapter,
   checked,
+  reviewedWatchpoints,
   bookmarked,
   spoilerSafe,
   toggleChecked,
+  onToggleWatchpoint,
   onToggleBookmark,
 }: {
   chapter: StoryChapterEntry;
   checked: Readonly<Record<string, true>>;
+  reviewedWatchpoints: readonly string[];
   bookmarked: boolean;
   spoilerSafe: boolean;
   toggleChecked: (id: string) => void;
+  onToggleWatchpoint: (id: string) => void;
   onToggleBookmark: (saga: CampaignSagaId, stepId: string, bookmarked: boolean) => void;
 }) {
   const isDone = Boolean(checked[chapter.id]);
@@ -105,7 +144,7 @@ const ChapterCard = memo(function ChapterCard({
     ? `Chapter ${chapter.chapterNumber}: ${chapter.spoilerSafeTitle}`
     : cleanSpoilerText(realHeading, true);
 
-  const { bosses, achievements } = CHAPTER_LINKS_BY_ID.get(chapter.id)!;
+  const { bosses, achievements, shops } = CHAPTER_LINKS_BY_ID.get(chapter.id)!;
   const achDone = achievements.filter((a) => checked[a.id]).length;
 
   return (
@@ -122,6 +161,9 @@ const ChapterCard = memo(function ChapterCard({
             <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
               <span className="deck-badge-teal rounded px-2 py-0.5 font-semibold">{chapter.sagaLabel}</span>
               <span className="deck-badge-defense rounded px-2 py-0.5">0 Stamina</span>
+              {chapter.recoveryStatus && (
+                <RecoveryBadge status={chapter.recoveryStatus} compact note={chapter.recoveryNote} />
+              )}
               <span className="text-[var(--text-muted)]">{chapter.releaseDate}</span>
             </div>
             <h2 className="font-deck text-lg font-bold tracking-tight">
@@ -147,6 +189,31 @@ const ChapterCard = memo(function ChapterCard({
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-attack-strong)]" aria-hidden="true" />
           <p>
             <SpoilerText text={chapter.warningBanner} spoilerSafe={spoilerSafe} allowReveal />
+          </p>
+        </div>
+      )}
+
+      {chapter.preCutoffGate && (
+        <PreCutoffGateBox
+          gate={chapter.preCutoffGate}
+          checked={checked}
+          reviewedWatchpoints={reviewedWatchpoints}
+          spoilerSafe={spoilerSafe}
+          onToggleTrackable={toggleChecked}
+          onToggleWatchpoint={onToggleWatchpoint}
+        />
+      )}
+
+      {chapter.bossQuickCards && chapter.bossQuickCards.length > 0 && (
+        <BossQuickCardList cards={chapter.bossQuickCards} spoilerSafe={spoilerSafe} />
+      )}
+
+      {chapter.levelMilestoneCallout && (
+        <div className="deck-callout-defense flex items-start gap-2.5 p-3 text-xs sm:text-sm">
+          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-defense-strong)]" aria-hidden="true" />
+          <p className="text-[var(--text-secondary)]">
+            <strong className="text-[var(--text-primary)]">Progression Milestone &amp; Recipe Reminder: </strong>
+            <SpoilerText text={chapter.levelMilestoneCallout} spoilerSafe={spoilerSafe} allowReveal />
           </p>
         </div>
       )}
@@ -201,6 +268,49 @@ const ChapterCard = memo(function ChapterCard({
 
       {/* Zero-Redirect Inline Collapsible Dossiers */}
       <div className="space-y-2">
+        {shops.length > 0 && (
+          <InlineDrawer
+            label="New Exchange / Shop Stock & Recommended Buys (Inline)"
+            badge={`${shops.length} ${shops.length === 1 ? 'exchange' : 'exchanges'}`}
+            badgeClass="deck-badge-teal"
+            renderBody={() => (
+              <ul className="space-y-2.5 text-xs" role="list">
+                {shops.map(({ unlock, shop }) => (
+                  <li key={`${chapter.id}-${shop.id}`} className="deck-card space-y-2 p-3">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center gap-1.5 font-deck text-sm font-bold text-[var(--text-primary)]">
+                        <OverboostArmoryIcon
+                          className="h-4 w-4 shrink-0 text-[var(--accent-teal-strong)]"
+                          aria-hidden={true}
+                        />
+                        {shop.name}
+                      </span>
+                      <span className="deck-badge-defense rounded px-2 py-0.5 font-mono text-[11px]">
+                        {unlock.milestoneGate}
+                      </span>
+                    </div>
+                    <p className="text-[var(--text-muted)]">
+                      <strong className="text-[var(--text-primary)]">Currency &amp; Reset: </strong>
+                      {shop.currency} · {shop.resetOrSource}
+                    </p>
+                    <ul className="list-disc space-y-1 pl-4 text-[var(--text-primary)]">
+                      {unlock.recommendedBuys.map((buy) => (
+                        <li key={buy}>
+                          <SpoilerText text={buy} spoilerSafe={spoilerSafe} allowReveal />
+                        </li>
+                      ))}
+                    </ul>
+                    <p className="text-[var(--text-secondary)]">
+                      <strong className="text-[var(--text-primary)]">Full Key Stock: </strong>
+                      <SpoilerText text={shop.keyInventory} spoilerSafe={spoilerSafe} allowReveal />
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            )}
+          />
+        )}
+
         {bosses.length > 0 && (
           <InlineDrawer
             label="Inline Boss Dossiers (Weaknesses, Sigils & Tactics)"
@@ -305,14 +415,36 @@ export function StoryCampaignsView({
     setRouteBookmark,
     setHideCompleted,
     toggleChecked,
+    toggleReviewedWatchpoint,
     toggleScope,
     updatePreferences,
   } = useGuideProgress();
+  const {
+    playstyle,
+    focusMode,
+    setPlaystyle,
+    toggleFocusMode,
+    syncCompanionContext,
+  } = useCompanionMode();
+  const wakeLock = useWakeLock();
   const { checked, preferences } = state;
-  const { spoilerSafe, activeSaga, routeBookmark, hideCompleted, activeScopes } = preferences;
+  const {
+    spoilerSafe,
+    activeSaga,
+    routeBookmark,
+    hideCompleted,
+    activeScopes,
+    reviewedWatchpoints,
+  } = preferences;
   const [forcedVisibleId, setForcedVisibleId] = useState<string | null>(null);
+  const [focusCursorId, setFocusCursorId] = useState<string | null>(null);
   const hideBtnRef = useRef<HTMLButtonElement | null>(null);
   const cancelFocusRef = useRef<(() => void) | null>(null);
+
+  const playstyleSummary = useMemo(
+    () => getPlaystyleProgressSummary(checked, playstyle),
+    [checked, playstyle],
+  );
 
   useEffect(() => () => cancelFocusRef.current?.(), []);
 
@@ -328,6 +460,7 @@ export function StoryCampaignsView({
     }
     if (targetSaga) setActiveSaga(targetSaga);
     setForcedVisibleId(anchor ?? null);
+    if (anchor) setFocusCursorId(anchor);
     return scheduleAnchorFocus(anchor ?? HEADING_ID, onConsumeNav, { fallbackId: HEADING_ID });
   }, [pendingNav, onConsumeNav, setActiveSaga]);
 
@@ -379,14 +512,27 @@ export function StoryCampaignsView({
   const checkedForHide = hideCompleted ? checked : null;
 
   const visibleChapters = useMemo(() => {
+    const reviewedSet = new Set(reviewedWatchpoints);
     return sagaChapters.filter((ch) => {
       if (ch.id === forcedVisibleId) return true;
-      if (!matchesScope(ch.scopes, activeScopes)) return false;
+      const hasWarningOrGate =
+        Boolean(ch.preCutoffGate) ||
+        Boolean(ch.warningBanner) ||
+        ch.scopes.includes('progression-warning');
+      if (playstyle !== 'story' || !hasWarningOrGate) {
+        if (!matchesScope(ch.scopes, activeScopes)) return false;
+      }
       if (!checkedForHide) return true;
+      if (ch.preCutoffGate) {
+        const gatePending = ch.preCutoffGate.requiredItems.some((item) =>
+          item.kind === 'trackable' ? !checkedForHide[item.id] : !reviewedSet.has(item.id),
+        );
+        if (gatePending) return true;
+      }
       const relevantIds = [ch.id, ...(ch.linkedAchievementIds ?? [])];
       return relevantIds.some((id) => !checkedForHide[id]);
     });
-  }, [sagaChapters, forcedVisibleId, checkedForHide, activeScopes]);
+  }, [sagaChapters, forcedVisibleId, checkedForHide, activeScopes, playstyle, reviewedWatchpoints]);
 
   const visibleCharQuests = useMemo(() => {
     return CHARACTER_QUESTS.filter((q) => {
@@ -397,13 +543,124 @@ export function StoryCampaignsView({
     });
   }, [forcedVisibleId, checkedForHide, activeScopes]);
 
+  const nextUpcomingCutoff = useMemo(() => {
+    const reviewedSet = new Set(reviewedWatchpoints);
+    const ordered = [
+      ...CHAPTERS_WITH_GATES.filter((c) => c.saga === activeSaga),
+      ...CHAPTERS_WITH_GATES.filter((c) => c.saga !== activeSaga),
+    ];
+    for (const ch of ordered) {
+      const gate = ch.preCutoffGate!;
+      const remainingCount = gate.requiredItems.filter((item) =>
+        item.kind === 'trackable' ? !checked[item.id] : !reviewedSet.has(item.id),
+      ).length;
+      if (remainingCount > 0) {
+        return {
+          chapterId: ch.id,
+          saga: ch.saga,
+          label: cleanSpoilerText(`${ch.sagaLabel} Ch. ${ch.chapterNumber} — ${gate.title}`, spoilerSafe),
+          shortLabel: cleanSpoilerText(
+            `${ch.sagaLabel} Ch. ${ch.chapterNumber} (${remainingCount} archival left)`,
+            spoilerSafe,
+          ),
+          remainingCount,
+        };
+      }
+    }
+    return null;
+  }, [checked, reviewedWatchpoints, activeSaga, spoilerSafe]);
+
+  const focusStepSequence = useMemo(() => {
+    if (activeSaga === 'character-quests') {
+      return CHARACTER_QUESTS.filter(
+        (q) => q.id === forcedVisibleId || matchesScope(q.scopes, activeScopes),
+      );
+    }
+    return sagaChapters.filter((ch) => {
+      if (ch.id === forcedVisibleId) return true;
+      const hasWarningOrGate =
+        Boolean(ch.preCutoffGate) ||
+        Boolean(ch.warningBanner) ||
+        ch.scopes.includes('progression-warning');
+      if (playstyle === 'story' && hasWarningOrGate) return true;
+      return matchesScope(ch.scopes, activeScopes);
+    });
+  }, [activeSaga, forcedVisibleId, activeScopes, sagaChapters, playstyle]);
+
+  const activeStepSequence = useMemo(
+    () =>
+      focusMode
+        ? focusStepSequence
+        : activeSaga === 'character-quests'
+          ? visibleCharQuests
+          : visibleChapters,
+    [focusMode, focusStepSequence, activeSaga, visibleCharQuests, visibleChapters],
+  );
+
+  const focusedIndex = useMemo(() => {
+    if (activeStepSequence.length === 0) return -1;
+    if (focusCursorId) {
+      const idx = activeStepSequence.findIndex((item) => item.id === focusCursorId);
+      if (idx >= 0) return idx;
+    }
+    const firstUnchecked = activeStepSequence.findIndex((item) => !checked[item.id]);
+    return firstUnchecked >= 0 ? firstUnchecked : 0;
+  }, [activeStepSequence, focusCursorId, checked]);
+
+  const focusedStepId =
+    focusedIndex >= 0 ? activeStepSequence[focusedIndex]!.id : null;
+
+  const focusedStepLabel = useMemo(() => {
+    if (!focusedStepId) return '';
+    const ch = CHAPTER_BY_ID.get(focusedStepId);
+    if (ch) {
+      return `${ch.sagaLabel} Ch. ${ch.chapterNumber}: ${safeTitle(ch.title, ch.spoilerSafeTitle, spoilerSafe)}`;
+    }
+    const cq = CQ_BY_ID.get(focusedStepId);
+    return cq ? `${cq.character} — ${cq.title}` : '';
+  }, [focusedStepId, spoilerSafe]);
+
+  useEffect(() => {
+    const label =
+      focusedStepLabel ||
+      (nextActiveChapter ? `${nextActiveChapter.eyebrow}: ${nextActiveChapter.title}` : 'All timelines complete');
+    const cutoffText = nextUpcomingCutoff
+      ? nextUpcomingCutoff.shortLabel
+      : 'All pre-cutoff gates clear';
+    syncCompanionContext(label, cutoffText);
+  }, [focusedStepLabel, nextActiveChapter, nextUpcomingCutoff, syncCompanionContext]);
+
   const selectSaga = useCallback(
     (nextSaga: CampaignSagaId) => {
       setForcedVisibleId(null);
+      setFocusCursorId(null);
       setActiveSaga(nextSaga);
     },
     [setActiveSaga],
   );
+
+  const stepFocusPrev = useCallback(() => {
+    if (focusedIndex <= 0) return;
+    const prevItem = activeStepSequence[focusedIndex - 1];
+    if (prevItem) {
+      setFocusCursorId(prevItem.id);
+      window.requestAnimationFrame(() => scrollAndFocusElement(prevItem.id));
+    }
+  }, [focusedIndex, activeStepSequence]);
+
+  const stepFocusCompleteAndAdvance = useCallback(() => {
+    if (focusedIndex < 0) return;
+    const current = activeStepSequence[focusedIndex];
+    if (!current) return;
+    const nextItem = activeStepSequence[focusedIndex + 1];
+    if (!checked[current.id]) {
+      toggleChecked(current.id);
+    }
+    if (nextItem) {
+      setFocusCursorId(nextItem.id);
+      window.requestAnimationFrame(() => scrollAndFocusElement(nextItem.id));
+    }
+  }, [focusedIndex, activeStepSequence, checked, toggleChecked]);
 
   const handleToggleItem = useCallback(
     (id: string) => {
@@ -515,6 +772,12 @@ export function StoryCampaignsView({
         {SAGA_TABS.map((tab, index) => {
           const selected = activeSaga === tab.id;
           const sagaCleared = completedSagas.has(tab.id);
+          const optionalForPlatinum =
+            playstyle === 'platinum' &&
+            (tab.id === 'ac' ||
+              tab.id === 'doc' ||
+              tab.id === 'bc' ||
+              tab.id === 'character-quests');
           return (
             <button
               key={tab.id}
@@ -535,6 +798,11 @@ export function StoryCampaignsView({
               </span>
               <span className="hidden sm:inline">{tab.label}</span>
               <span className="sm:hidden">{tab.shortLabel}</span>
+              {optionalForPlatinum && (
+                <span className="deck-badge-violet px-1 py-0.5 font-mono text-[9px] font-semibold">
+                  OPT
+                </span>
+              )}
               {sagaCleared && (
                 <span className="deck-badge-teal px-1 py-0.5 font-mono text-[9px] font-bold tracking-wider">
                   CLEAR
@@ -544,6 +812,130 @@ export function StoryCampaignsView({
           );
         })}
       </div>
+
+      {/* Phase 5 Side-by-Side Companion Mode, Playstyle Selector & Wake Lock Bar */}
+      <section aria-label="Companion Mode & Playstyle Controls" className="ec-companion-bar space-y-3 p-4">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="space-y-0.5">
+            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-teal-strong)]">
+              Side-by-Side Companion Mode · Local-Only Device Controls
+            </p>
+            <p className="text-xs text-[var(--text-secondary)]">
+              <strong className="text-[var(--text-primary)]">{playstyleSummary.label}:</strong>{' '}
+              <span className="font-mono font-semibold text-[var(--accent-teal-strong)]">
+                {playstyleSummary.done} / {playstyleSummary.total} ({playstyleSummary.percent}%)
+              </span>
+              {playstyle === 'platinum' &&
+                !PLATINUM_CHAPTER_SET.has(sagaChapters[0]?.id ?? '') &&
+                activeSaga !== 'ff7' &&
+                activeSaga !== 'cc' &&
+                activeSaga !== 'fs1' &&
+                activeSaga !== 'fs2' && (
+                  <span> · This timeline carries 0 Steam Achievements (optional in Platinum mode; warnings stay visible).</span>
+                )}
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              aria-pressed={focusMode}
+              onClick={toggleFocusMode}
+              className={`deck-touch inline-flex items-center gap-1.5 px-3 text-xs font-semibold ${
+                focusMode ? 'deck-btn-active' : 'deck-btn-ghost'
+              }`}
+            >
+              <Focus className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>{focusMode ? 'Focus Step ON' : 'Focus / Current Step'}</span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={wakeLock.requested}
+              disabled={!wakeLock.supported}
+              onClick={() => void wakeLock.toggleWakeLock()}
+              title={
+                wakeLock.supported
+                  ? 'Keep your phone or tablet screen awake while playing side-by-side'
+                  : 'Screen Wake Lock is not supported in this browser'
+              }
+              className={`deck-touch inline-flex items-center gap-1.5 px-3 text-xs font-semibold disabled:opacity-60 ${
+                wakeLock.active ? 'deck-badge-safe' : wakeLock.requested ? 'deck-btn-active' : 'deck-btn-ghost'
+              }`}
+            >
+              <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                {!wakeLock.supported
+                  ? 'Wake Lock Unavailable'
+                  : wakeLock.active
+                    ? 'Screen Awake ON'
+                    : 'Keep Screen Awake'}
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <PlaystyleSelector playstyle={playstyle} onChange={setPlaystyle} />
+
+        {wakeLock.error && (
+          <p role="status" className="text-xs text-[var(--accent-amber-strong)]">
+            {wakeLock.error}
+          </p>
+        )}
+
+        {/* Live Next Missable Cutoff / Pre-Cutoff Gate Callout */}
+        <div
+          className={`${
+            nextUpcomingCutoff ? 'deck-callout-amber' : 'deck-callout-safe'
+          } flex flex-wrap items-center justify-between gap-2 p-3 text-xs`}
+        >
+          <div className="flex min-w-0 flex-1 items-start gap-2">
+            {nextUpcomingCutoff ? (
+              <AlertTriangle
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]"
+                aria-hidden="true"
+              />
+            ) : (
+              <ShieldCheck
+                className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-safe-strong)]"
+                aria-hidden="true"
+              />
+            )}
+            <div className="min-w-0 space-y-0.5">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                {nextUpcomingCutoff ? 'Next Archival Pre-Cutoff Gate' : 'Archival Pre-Cutoff Gates Status'}
+              </p>
+              <p className="text-[var(--text-secondary)]">
+                {nextUpcomingCutoff ? (
+                  <>
+                    <strong className="text-[var(--text-primary)]">
+                      <SpoilerText text={nextUpcomingCutoff.label} spoilerSafe={spoilerSafe} />
+                    </strong>{' '}
+                    ({nextUpcomingCutoff.remainingCount} archival {nextUpcomingCutoff.remainingCount === 1 ? 'check' : 'checks'} remaining)
+                  </>
+                ) : (
+                  'All documented Ver. 4.0.10 archival pre-cutoff & Pact-Key checklists reviewed — Safe to Advance.'
+                )}
+              </p>
+            </div>
+          </div>
+          {nextUpcomingCutoff && (
+            <button
+              type="button"
+              onClick={() => {
+                cancelFocusRef.current?.();
+                setActiveSaga(nextUpcomingCutoff.saga);
+                setForcedVisibleId(nextUpcomingCutoff.chapterId);
+                setFocusCursorId(nextUpcomingCutoff.chapterId);
+                cancelFocusRef.current = scheduleAnchorFocus(nextUpcomingCutoff.chapterId, () => {
+                  cancelFocusRef.current = null;
+                });
+              }}
+              className="deck-btn-ghost deck-touch shrink-0 px-3 text-xs font-semibold"
+            >
+              Jump to Gate
+            </button>
+          )}
+        </div>
+      </section>
 
       {/* Controls */}
       <section className="deck-card space-y-3 p-4">
@@ -593,12 +985,30 @@ export function StoryCampaignsView({
 
       {/* Active Saga Panel */}
       <div id="saga-panel" role="tabpanel" aria-labelledby={`saga-tab-${activeSaga}`} className="space-y-4">
+        {focusMode && activeStepSequence.length > 0 && focusedIndex >= 0 && (
+          <div className="deck-card flex flex-wrap items-center justify-between gap-2 p-3 text-xs">
+            <span className="font-mono font-semibold text-[var(--accent-teal-strong)]">
+              Focus Step {focusedIndex + 1} of {activeStepSequence.length} · {focusedStepLabel}
+            </span>
+            <button
+              type="button"
+              onClick={toggleFocusMode}
+              className="deck-btn-ghost deck-touch px-3 text-xs font-semibold"
+            >
+              Show Full Timeline
+            </button>
+          </div>
+        )}
+
         {activeSaga === 'character-quests' ? (
-          visibleCharQuests.length === 0 ? (
+          (focusMode ? activeStepSequence.length === 0 : visibleCharQuests.length === 0) ? (
             <p className="deck-callout-defense p-4 text-sm">All Character Quests are marked complete.</p>
           ) : (
-            <div className="grid gap-3 md:grid-cols-2">
-              {visibleCharQuests.map((q) => {
+            <div className={`grid gap-3 ${focusMode ? '' : 'md:grid-cols-2'}`}>
+              {(focusMode && focusedIndex >= 0
+                ? [activeStepSequence[focusedIndex] as (typeof CHARACTER_QUESTS)[number]]
+                : visibleCharQuests
+              ).map((q) => {
                 const isBookmarked = bookmarkedEntry?.id === q.id;
                 return (
                 <article key={q.id} id={q.id} tabIndex={-1} className="deck-card space-y-2.5 p-4">
@@ -614,6 +1024,9 @@ export function StoryCampaignsView({
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
                           <span className="deck-badge-violet rounded px-2 py-0.5 font-semibold">{q.character}</span>
+                          {q.recoveryStatus && (
+                            <RecoveryBadge status={q.recoveryStatus} compact note={q.recoveryNote} />
+                          )}
                           <span className="text-[var(--text-muted)]">{q.releaseDate}</span>
                         </div>
                         <h2 className="font-deck text-base font-bold">{q.title}</h2>
@@ -643,22 +1056,63 @@ export function StoryCampaignsView({
               })}
             </div>
           )
-        ) : visibleChapters.length === 0 ? (
+        ) : (focusMode ? activeStepSequence.length === 0 : visibleChapters.length === 0) ? (
           <p className="deck-callout-defense p-4 text-sm">
             No chapters match the current scope and completion filters in this timeline.
           </p>
         ) : (
-          visibleChapters.map((chapter) => (
+          (focusMode && focusedIndex >= 0
+            ? [activeStepSequence[focusedIndex] as StoryChapterEntry]
+            : visibleChapters
+          ).map((chapter) => (
             <ChapterCard
               key={chapter.id}
               chapter={chapter}
               checked={checked}
+              reviewedWatchpoints={reviewedWatchpoints}
               bookmarked={bookmarkedEntry?.id === chapter.id}
               spoilerSafe={spoilerSafe}
               toggleChecked={handleToggleItem}
+              onToggleWatchpoint={toggleReviewedWatchpoint}
               onToggleBookmark={handleToggleBookmark}
             />
           ))
+        )}
+
+        {focusMode && activeStepSequence.length > 0 && focusedIndex >= 0 && (
+          <div
+            aria-label="Focus Mode Step Navigation"
+            className="deck-card grid grid-cols-1 gap-2.5 p-3 sm:grid-cols-[auto_1fr]"
+          >
+            <button
+              type="button"
+              disabled={focusedIndex <= 0}
+              onClick={stepFocusPrev}
+              className="deck-btn-ghost ec-focus-nav inline-flex items-center justify-center gap-2 px-4 text-sm font-bold disabled:opacity-50"
+            >
+              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>Prev Step</span>
+            </button>
+            <button
+              type="button"
+              onClick={stepFocusCompleteAndAdvance}
+              className="deck-btn-primary ec-focus-nav inline-flex items-center justify-center gap-2 px-4 text-sm font-bold"
+            >
+              <CheckCircle2 className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>
+                {focusedStepId && checked[focusedStepId]
+                  ? focusedIndex < activeStepSequence.length - 1
+                    ? 'Advance to Next Step'
+                    : 'Current Step Completed'
+                  : focusedIndex < activeStepSequence.length - 1
+                    ? 'Complete Step & Advance'
+                    : 'Complete Final Step'}
+              </span>
+              {focusedIndex < activeStepSequence.length - 1 && (
+                <ArrowRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+            </button>
+          </div>
         )}
       </div>
 

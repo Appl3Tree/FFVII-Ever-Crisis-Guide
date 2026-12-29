@@ -1,4 +1,5 @@
 // Zero runtime imports so core entry chunk & storage.ts remain lightweight.
+import type { PlaystyleMode } from '../types/guide';
 
 function seq(prefix: string, count: number, pad = 2): readonly string[] {
   return Array.from({ length: count }, (_, i) => `${prefix}-${String(i + 1).padStart(pad, '0')}`);
@@ -165,5 +166,113 @@ export function getProgressSummary(checked: Readonly<Record<string, true>>): Pro
     chocoboTotal: ALL_CHOCOBO_REGION_IDS.length,
     achievementsDone,
     achievementsTotal: ALL_ACHIEVEMENT_IDS.length,
+  };
+}
+
+export const STORY_PLAYSTYLE_CHAPTER_IDS: readonly string[] = ALL_STORY_CHAPTER_IDS;
+
+export const PLATINUM_STORY_CHAPTER_IDS: readonly string[] = [
+  ...STORY_FF7_IDS,
+  ...STORY_CC_IDS,
+  ...STORY_FS1_IDS,
+  ...STORY_FS2_IDS,
+];
+
+export const PLATINUM_TOWER_IDS: readonly string[] = [
+  'twr-mf-50',
+  'twr-mf-70',
+  'twr-mf-90',
+  'twr-mf-100',
+  'twr-col-01',
+  'twr-col-02',
+  'twr-col-03',
+  'twr-col-04',
+  'twr-col-05',
+  'twr-col-06',
+];
+
+export const STORY_MODE_TRACKABLE_IDS: readonly string[] = [
+  ...ALL_STORY_CHAPTER_IDS,
+  ...ALL_CHARACTER_QUEST_IDS,
+];
+
+export const PLATINUM_MODE_TRACKABLE_IDS: readonly string[] = [
+  ...PLATINUM_STORY_CHAPTER_IDS,
+  ...PLATINUM_TOWER_IDS,
+  ...ALL_ACHIEVEMENT_IDS,
+];
+
+export interface PlaystyleProgressSummary {
+  readonly mode: PlaystyleMode;
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly description: string;
+  readonly done: number;
+  readonly total: number;
+  readonly percent: number;
+}
+
+export function getPlaystyleTrackableIds(mode: PlaystyleMode): readonly string[] {
+  switch (mode) {
+    case 'story':
+      return STORY_MODE_TRACKABLE_IDS;
+    case 'platinum':
+      return PLATINUM_MODE_TRACKABLE_IDS;
+    case '100%':
+      return ALL_TRACKABLE_IDS;
+  }
+}
+
+export function getPlaystyleProgressSummary(
+  checked: Readonly<Record<string, true>>,
+  mode: PlaystyleMode,
+  summary?: ProgressSummary,
+): PlaystyleProgressSummary {
+  let done: number;
+  let total: number;
+
+  if (mode === 'story') {
+    done = summary
+      ? summary.storyDone + summary.charQuestsDone
+      : countChecked(checked, STORY_MODE_TRACKABLE_IDS);
+    total = STORY_MODE_TRACKABLE_IDS.length;
+    return {
+      mode,
+      label: 'Story / Casual · Zero Missables',
+      shortLabel: 'Story / Casual',
+      description:
+        'Tracks all 42 Compilation Story Chapters + 5 Character Quests (47 narrative milestones) while keeping every permanent progression gate, exchange unlock, and account watchpoint visible.',
+      done,
+      total,
+      percent: calcProgressPercent(done, total),
+    };
+  }
+
+  if (mode === 'platinum') {
+    done = countChecked(checked, PLATINUM_MODE_TRACKABLE_IDS);
+    total = PLATINUM_MODE_TRACKABLE_IDS.length;
+    return {
+      mode,
+      label: 'Platinum / Steam (82 Archival)',
+      shortLabel: 'Steam 82',
+      description:
+        'Tracks the 35 Achievement-bearing Story Chapters (FFVII, CC, FS Ep. I & II), 10 Achievement Battle Towers, and all 82 official Steam Achievements (127 milestones; excludes non-achievement AC/DoC/BC arcs & Crisis Dungeons).',
+      done,
+      total,
+      percent: calcProgressPercent(done, total),
+    };
+  }
+
+  done = summary ? summary.overallDone : countChecked(checked, ALL_TRACKABLE_IDS);
+  total = ALL_TRACKABLE_IDS.length;
+  return {
+    mode,
+    label: 'True 100% Archive',
+    shortLabel: 'True 100%',
+    description:
+      'Tracks all 223 permanent Ver. 4.0.10 milestones across 7 Story Sagas, Character Quests, 16 Lv. 100 Roster Streams, 10 Summon Trials, 12 Battle Towers, 21 Crisis Dungeons, 14 Highwind Relics, 21 Chocobo Regions, and 82 Steam Achievements.',
+    done,
+    total,
+    percent: calcProgressPercent(done, total),
   };
 }

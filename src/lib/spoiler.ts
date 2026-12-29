@@ -101,7 +101,7 @@ const SPOILER_REPLACEMENTS: readonly [RegExp, string][] = [
   [/\bHeretic\s+Hojo\b/gi, 'Sister Ray Boss'],
   [/\bNero\s+the\s+Sable['’]s\b/gi, "Deepground Sable Commander's"],
   [/\bNero\s+the\s+Sable\b/gi, 'Deepground Sable Commander'],
-  [/\bHeartless\s+Angel\s*->\s*Supernova\b/gi, 'finale HP-drop into ultimate burst'],
+  [/\bHeartless\s+Angel\s*(?:->|→)\s*Supernova\b/gi, 'finale HP-drop into ultimate burst'],
   [/\bHeartless\s+Angel\b/gi, '1-HP Finale Burst'],
   [/\bSafer\s+Flare\b/gi, 'Finale Flare'],
   [/\brematch\s+against\s+Sephiroth\b/gi, 'climactic finale duel'],

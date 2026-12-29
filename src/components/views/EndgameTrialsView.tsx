@@ -3,9 +3,13 @@ import { ChevronDown, KeyRound } from 'lucide-react';
 import { STEAM_ACHIEVEMENTS } from '../../data/achievementsAndLabels';
 import { BESTIARY } from '../../data/bestiaryArmoryAndShops';
 import { BATTLE_TOWERS, CRISIS_DUNGEONS, SUMMON_TRIALS } from '../../data/endgameAndExpeditions';
+import { PLATINUM_TOWER_IDS } from '../../data/progressIds';
+import { useCompanionMode } from '../../hooks/useCompanionMode';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { redactSpoilers, safeTitle } from '../../lib/spoiler';
 import { foldSearch, matchesFoldedTokens, tokenizeQuery } from '../../lib/textSearch';
+import type { CrisisDungeonEntry, PreCutoffGate } from '../../types/guide';
+import { BossQuickCardList } from '../ui/BossQuickCardList';
 import { DeckCheckbox } from '../ui/DeckCheckbox';
 import {
   ArchiveTrophyIcon,
@@ -14,6 +18,8 @@ import {
   SigilClusterIcon,
   SummonPactIcon,
 } from '../ui/GameIcons';
+import { PreCutoffGateBox } from '../ui/PreCutoffGateBox';
+import { RecoveryBadge } from '../ui/RecoveryBadge';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import {
@@ -38,6 +44,35 @@ const HEADING_ID = 'endgame-heading';
 
 const BOSS_BY_ID = new Map(BESTIARY.map((b) => [b.id, b]));
 const ACH_BY_ID = new Map(STEAM_ACHIEVEMENTS.map((a) => [a.id, a]));
+const PLATINUM_TOWER_SET = new Set(PLATINUM_TOWER_IDS);
+const PACT_DUNGEONS = CRISIS_DUNGEONS.filter(
+  (dungeon): dungeon is CrisisDungeonEntry & { summonMissionLink: string } =>
+    Boolean(dungeon.summonMissionLink),
+);
+
+const PACT_KEY_PRE_CUTOFF_GATE: PreCutoffGate = {
+  gateId: 'gate-endgame-pact-keys',
+  title: 'Archival Pact-Key Gate — Dungeon Access & Key Rules',
+  cutoffSummary:
+    'Live service has ended. During service, using a key without an active Pact mission cost another run, not a permanent lockout.',
+  safeSummary:
+    'Midgar Falls B10F clear recorded and the historical Pact-Key rule reviewed. No Crisis Dungeon clears are recorded by this gate.',
+  recoveryStatus: 'weekly-recoverable',
+  requiredItems: [
+    {
+      id: 'twr-mf-10',
+      kind: 'trackable',
+      label: 'Record a Midgar Falls B10F clear',
+      detail: 'Clearing this floor unlocked Crisis Dungeons and the Crisis Medal Exchange.',
+    },
+    {
+      id: 'wp-dungeon-keys',
+      kind: 'watchpoint',
+      label: 'Review the Dungeon Key cap and active Pact mission rule',
+      detail: 'Keys replenished +3 each Monday at 05:00 JST (Sunday 20:00 UTC), up to 6 held. A clear never counted toward an inactive mission.',
+    },
+  ],
+};
 
 export function EndgameTrialsView({
   pendingNav,
@@ -46,9 +81,10 @@ export function EndgameTrialsView({
   pendingNav: NavigationRequest | null;
   onConsumeNav: () => void;
 }) {
-  const { state, toggleChecked, setHideCompleted } = useGuideProgress();
+  const { state, toggleChecked, toggleReviewedWatchpoint, setHideCompleted } = useGuideProgress();
+  const { playstyle } = useCompanionMode();
   const { checked, preferences } = state;
-  const { spoilerSafe, hideCompleted } = preferences;
+  const { spoilerSafe, hideCompleted, reviewedWatchpoints } = preferences;
 
   const [activeTab, setActiveTab] = useState<EndgameTab>('summons');
   const [query, setQuery] = useState('');
@@ -238,12 +274,41 @@ export function EndgameTrialsView({
       </div>
 
       <div id="endgame-panel" role="tabpanel" aria-labelledby={`endgame-tab-${activeTab}`} className="space-y-4">
-        {activeTab === 'summons' && (
+        {activeTab !== 'towers' && (
           <>
-            <div className="deck-callout-amber p-3 text-xs sm:text-sm">
-              <strong>Dungeon Key Saver:</strong> Activate each Summon’s Pact / 2nd-Ability Mission <strong>before</strong> clearing <strong>Mako Reactor 1 (Hard S+)</strong>, <strong>La’paina Coast (N/H S+)</strong>, <strong>Padapili Sea Cave (N/H S+)</strong>, or <strong>Mt. Nibel (N/H S+)</strong> — inactive missions never track retroactively.
-            </div>
-            <div className="grid gap-3 lg:grid-cols-2">
+            <PreCutoffGateBox
+              gate={PACT_KEY_PRE_CUTOFF_GATE}
+              checked={checked}
+              reviewedWatchpoints={reviewedWatchpoints}
+              spoilerSafe={spoilerSafe}
+              onToggleTrackable={toggleChecked}
+              onToggleWatchpoint={toggleReviewedWatchpoint}
+            />
+            <section aria-labelledby="pact-requirements-heading" className="deck-inset space-y-2 p-3.5 text-xs">
+              <h2 id="pact-requirements-heading" className="font-deck text-sm font-bold">
+                Archived Summon Pact Requirements
+              </h2>
+              <p className="text-[var(--text-secondary)]">
+                These are historical mission requirements, not a clearance checklist. Record any completed dungeons on their own cards.
+              </p>
+              <dl className="grid gap-2 sm:grid-cols-2">
+                {PACT_DUNGEONS.map((dungeon) => (
+                  <div key={dungeon.id} className="deck-card p-2.5">
+                    <dt className="font-semibold">
+                      <SpoilerText text={dungeon.name} spoilerSafe={spoilerSafe} />
+                    </dt>
+                    <dd className="text-[var(--text-secondary)]">
+                      <SpoilerText text={dungeon.summonMissionLink} spoilerSafe={spoilerSafe} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
+          </>
+        )}
+
+        {activeTab === 'summons' && (
+          <div className="grid gap-3 lg:grid-cols-2">
               {visibleSummons.map((s) => {
                 const boss = BOSS_BY_ID.get(s.linkedBossId);
                 return (
@@ -260,6 +325,7 @@ export function EndgameTrialsView({
                         <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
                           <span className="deck-badge-attack rounded px-2 py-0.5 font-semibold">{s.kind}</span>
                           <span className="deck-badge-teal rounded px-2 py-0.5">{s.element}</span>
+                          {s.recoveryStatus && <RecoveryBadge status={s.recoveryStatus} compact />}
                         </div>
                         <h2 className="inline-flex items-center gap-1.5 font-deck text-lg font-bold">
                           <SummonPactIcon className="h-4 w-4 text-[var(--accent-attack-strong)]" aria-hidden={true} />
@@ -267,6 +333,13 @@ export function EndgameTrialsView({
                         </h2>
                       </div>
                     </div>
+                    {s.bossQuickCard && (
+                      <BossQuickCardList
+                        cards={[s.bossQuickCard]}
+                        spoilerSafe={spoilerSafe}
+                        heading="Summon EX Quick-Card"
+                      />
+                    )}
                     <dl className="grid gap-2 text-xs sm:grid-cols-2">
                       <div className="deck-inset p-2.5">
                         <dt className="font-semibold">L. Abilities</dt>
@@ -311,8 +384,7 @@ export function EndgameTrialsView({
                   </article>
                 );
               })}
-            </div>
-          </>
+          </div>
         )}
 
         {activeTab === 'towers' && (
@@ -332,14 +404,25 @@ export function EndgameTrialsView({
                       ariaLabel={`Mark Battle Tower milestone complete: ${t.name}`}
                     />
                     <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
-                        <span className="deck-badge-defense rounded px-2 py-0.5 font-semibold">{t.towerGroup}</span>
-                        <span className="deck-badge-amber rounded px-2 py-0.5">{t.floorTarget}</span>
-                        {t.recommendedPower && <span className="text-[var(--text-muted)]">{t.recommendedPower}</span>}
+                        <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+                          <span className="deck-badge-defense rounded px-2 py-0.5 font-semibold">{t.towerGroup}</span>
+                          <span className="deck-badge-amber rounded px-2 py-0.5">{t.floorTarget}</span>
+                          {t.recoveryStatus && <RecoveryBadge status={t.recoveryStatus} compact />}
+                          {playstyle === 'platinum' && !PLATINUM_TOWER_SET.has(t.id) && (
+                            <span className="deck-badge-violet rounded px-2 py-0.5">Unlock Gate</span>
+                          )}
+                          {t.recommendedPower && <span className="text-[var(--text-muted)]">{t.recommendedPower}</span>}
+                        </div>
+                        <h2 className="font-deck text-lg font-bold">{t.name}</h2>
                       </div>
-                      <h2 className="font-deck text-lg font-bold">{t.name}</h2>
                     </div>
-                  </div>
+                  {t.bossQuickCards && t.bossQuickCards.length > 0 && (
+                    <BossQuickCardList
+                      cards={t.bossQuickCards}
+                      spoilerSafe={spoilerSafe}
+                      heading="Tower Wall Quick-Card"
+                    />
+                  )}
                   <p className="text-xs text-[var(--text-secondary)]">
                     <strong className="text-[var(--text-primary)]">Eligible Roster: </strong>
                     {t.restrictedRoster}
@@ -419,7 +502,7 @@ export function EndgameTrialsView({
             <div className="deck-callout-defense flex items-start gap-2.5 p-3 text-xs sm:text-sm">
               <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-defense-strong)]" aria-hidden="true" />
               <p>
-                <strong>Crisis Dungeon Key &amp; S+ Rules:</strong> Unlocks after Midgar Falls <strong>B10F</strong>. Each attempt consumes <strong>1 Dungeon Key</strong> even on defeat (max 6 held; +3 every Monday 05:00 JST / Sunday 20:00 UTC). Clearing at <strong>S+ Rank</strong> claims all F–S+ rank tiers simultaneously — pack <strong>Summon Charges</strong>, elemental <strong>Cocktails</strong>, and <strong>Tents/Elixirs</strong> to protect max HP. Dungeons <strong>#1–#11</strong> also feature key-free <strong>Another (Criterion) Dungeons</strong>; <strong>#15–#21</strong> are Hard / Very Hard only.
+                <strong>Archived Crisis Dungeon Rules:</strong> Midgar Falls <strong>B10F</strong> unlocked access. Each attempt cost <strong>1 Dungeon Key</strong> even on defeat. Clearing at <strong>S+ Rank</strong> awarded all F–S+ tiers at once. <strong>Summon Charges</strong>, elemental <strong>Cocktails</strong>, and <strong>Tents/Elixirs</strong> helped preserve max HP. Dungeons <strong>#1–#11</strong> had key-free <strong>Another (Criterion) Dungeons</strong>; <strong>#15–#21</strong> were Hard / Very Hard only.
               </p>
             </div>
             <div className="grid gap-3 lg:grid-cols-2">

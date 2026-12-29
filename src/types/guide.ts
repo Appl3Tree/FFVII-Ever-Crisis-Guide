@@ -31,6 +31,49 @@ export type CharacterRole = 'Attacker' | 'Tank' | 'Healer' | 'Supporter' | 'Unkn
 
 export type SigilSymbol = 'Circle' | 'Triangle' | 'Cross' | 'Diamond';
 
+export type PlaystyleMode = 'story' | 'platinum' | '100%';
+
+export type RecoveryStatus =
+  | 'eos-archived'
+  | 'permanent-gone'
+  | 'weekly-recoverable'
+  | 'story-replay'
+  | 'converted-seasonal';
+
+export interface BossQuickCard {
+  readonly bossId: string;
+  readonly bossName: string;
+  readonly spoilerSafeBossName?: string;
+  readonly weakness: string;
+  readonly immuneOrResist: string;
+  readonly mustBreakSigil: string;
+  readonly keyReward?: string;
+  readonly staggerOrDebuffTrigger: string;
+  readonly killMoveWarning: string;
+}
+
+export interface InlineShopUnlock {
+  readonly shopId: string;
+  readonly milestoneGate: string;
+  readonly recommendedBuys: readonly string[];
+}
+
+export interface PreCutoffGateItem {
+  readonly id: string;
+  readonly kind: 'trackable' | 'watchpoint';
+  readonly label: string;
+  readonly detail: string;
+}
+
+export interface PreCutoffGate {
+  readonly gateId: string;
+  readonly title: string;
+  readonly cutoffSummary: string;
+  readonly safeSummary: string;
+  readonly recoveryStatus?: RecoveryStatus;
+  readonly requiredItems: readonly PreCutoffGateItem[];
+}
+
 export interface StoryChapterEntry {
   id: string;
   saga: CampaignSagaId;
@@ -49,6 +92,13 @@ export interface StoryChapterEntry {
   scopes: readonly GuideScopeTag[];
   linkedBossIds?: readonly string[];
   linkedAchievementIds?: readonly string[];
+  linkedShopIds?: readonly string[];
+  inlineShopUnlocks?: readonly InlineShopUnlock[];
+  levelMilestoneCallout?: string;
+  bossQuickCards?: readonly BossQuickCard[];
+  preCutoffGate?: PreCutoffGate;
+  recoveryStatus?: RecoveryStatus;
+  recoveryNote?: string;
 }
 
 export interface CharacterQuestEntry {
@@ -59,6 +109,8 @@ export interface CharacterQuestEntry {
   summary: string;
   rewards: string;
   scopes: readonly GuideScopeTag[];
+  recoveryStatus?: RecoveryStatus;
+  recoveryNote?: string;
 }
 
 export interface PlayableCharacterEntry {
@@ -95,6 +147,9 @@ export interface SummonTrialEntry {
   streamMemories: string;
   linkedBossId: string;
   scopes: readonly GuideScopeTag[];
+  bossQuickCard?: BossQuickCard;
+  preCutoffGate?: PreCutoffGate;
+  recoveryStatus?: RecoveryStatus;
 }
 
 export interface TowerFloorBreakdown {
@@ -119,6 +174,9 @@ export interface BattleTowerEntry {
   rewards: string;
   linkedAchievementIds: readonly string[];
   scopes: readonly GuideScopeTag[];
+  bossQuickCards?: readonly BossQuickCard[];
+  preCutoffGate?: PreCutoffGate;
+  recoveryStatus?: RecoveryStatus;
 }
 
 export interface CrisisDungeonEntry {
@@ -234,6 +292,8 @@ export interface PitfallWatchpoint {
   whatToDo: string;
   targetView: ActiveView;
   targetAnchorId?: string;
+  recoveryStatus: RecoveryStatus;
+  recoveryNote?: string;
 }
 
 export interface GuidePreferences {

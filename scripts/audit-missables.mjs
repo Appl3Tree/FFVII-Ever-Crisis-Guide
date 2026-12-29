@@ -222,6 +222,12 @@ for (const ch of STORY_CHAPTERS) {
     assertNoSpoiler(ch.spoilerSafeTitle, `STORY_CHAPTERS[${ch.id}].spoilerSafeTitle(raw)`);
   }
   assertNoSpoiler(safeTitle(ch.title, ch.spoilerSafeTitle, true), `STORY_CHAPTERS[${ch.id}].safeTitle`);
+  for (const qc of ch.bossQuickCards ?? []) {
+    if (qc.spoilerSafeBossName) {
+      assertNoSpoiler(qc.spoilerSafeBossName, `STORY_CHAPTERS[${ch.id}].bossQuickCards[${qc.bossId}].spoilerSafeBossName(raw)`);
+    }
+    assertNoSpoiler(safeTitle(qc.bossName, qc.spoilerSafeBossName, true), `STORY_CHAPTERS[${ch.id}].bossQuickCards[${qc.bossId}].safeTitle`);
+  }
 }
 for (const c of PLAYABLE_CHARACTERS) {
   if (c.spoilerSafeName) {
@@ -282,6 +288,10 @@ const viewChecks = [
   {
     file: 'src/components/views/StoryCampaignsView.tsx',
     mustMatch: /<SpoilerText\s+text=\{boss\.sigils\}/,
+  },
+  {
+    file: 'src/components/ui/BossQuickCardList.tsx',
+    mustMatch: /<SpoilerText\s+text=\{card\.killMoveWarning\}/,
   },
   {
     file: 'src/components/views/ArmoryMateriaView.tsx',

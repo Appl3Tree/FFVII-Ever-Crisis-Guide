@@ -52,6 +52,10 @@
   --accent-violet-strong: #4c1d95;
   --accent-violet-soft: #ede9fe;
 
+  --accent-safe: #047857;
+  --accent-safe-strong: #065f46;
+  --accent-safe-soft: #d1fae5;
+
   --emblem-teal: #0d9488;
   --emblem-teal-bright: #0891b2;
   --emblem-violet: #6d28d9;
@@ -104,6 +108,10 @@ html.dark {
   --accent-violet: var(--signal-violet);
   --accent-violet-strong: #e9d5ff;
   --accent-violet-soft: #281940;
+
+  --accent-safe: #34d399;
+  --accent-safe-strong: #a7f3d0;
+  --accent-safe-soft: #0c2e24;
 
   --emblem-teal: #14b8a6;
   --emblem-teal-bright: #5eead4;
@@ -838,8 +846,15 @@ select.deck-control {
 .deck-badge-attack,
 .deck-badge-defense,
 .deck-badge-amber,
-.deck-badge-violet {
+.deck-badge-violet,
+.deck-badge-safe {
   border-radius: 2px;
+}
+
+.deck-badge-safe {
+  background-color: var(--accent-safe-soft);
+  color: var(--accent-safe-strong);
+  border: 1px solid var(--accent-safe);
 }
 
 .deck-badge-teal {
@@ -875,10 +890,40 @@ select.deck-control {
 /* Callouts */
 .deck-callout-attack,
 .deck-callout-defense,
-.deck-callout-amber {
+.deck-callout-amber,
+.deck-callout-safe {
   border: 1px solid;
   border-left-width: 4px;
   border-radius: 2px;
+}
+
+.deck-callout-safe {
+  background-color: var(--accent-safe-soft);
+  border-color: var(--accent-safe);
+}
+
+/* Phase 5 Companion Bar, Boss Quick-Cards & Focus Mode Controls */
+.ec-companion-bar {
+  border: 1.5px solid var(--border-strong);
+  border-left: 3px solid var(--signal-cyan);
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, var(--signal-cyan) 0 3rem, var(--signal-amber) 3rem 5rem, transparent 5rem) top left / 100% 2.5px no-repeat,
+    var(--bg-card);
+  box-shadow: inset 0 0 0 1px var(--bevel-inner);
+}
+
+.ec-quick-card {
+  border: 1px solid var(--border-control);
+  border-left: 3px solid var(--accent-attack);
+  border-radius: 2px;
+  background:
+    linear-gradient(90deg, var(--accent-attack) 0 2.5rem, var(--signal-amber) 2.5rem 5rem, transparent 5rem) top left / 100% 2px no-repeat,
+    var(--bg-card-elevated);
+}
+
+.ec-focus-nav {
+  min-height: 48px;
 }
 
 .deck-callout-attack {
