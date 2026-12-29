@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Archive, ArrowRight, Trophy } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { PLATFORM_EDITION_MATRIX, STEAM_ACHIEVEMENTS } from '../../data/achievementsAndLabels';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { redactSpoilers, safeTitle } from '../../lib/spoiler';
 import { foldSearch, matchesFoldedTokens, tokenizeQuery } from '../../lib/textSearch';
 import type { ActiveView, CampaignSagaId, GuidePlatform, SteamAchievementEntry } from '../../types/guide';
 import { DeckCheckbox } from '../ui/DeckCheckbox';
+import { ArchiveTrophyIcon, HolocronShardIcon } from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import {
@@ -118,7 +119,10 @@ export function AchievementsArchiveView({
     <div className="space-y-5">
       <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
         <p className="deck-module-line">
-          <span className="deck-badge-teal px-2 py-0.5">C6</span>
+          <span className="deck-badge-teal inline-flex items-center gap-1 px-2 py-0.5">
+            <ArchiveTrophyIcon className="h-3.5 w-3.5" aria-hidden={true} />
+            C6
+          </span>
           <span>Steam App ID 2484110 · 82 Official Achievements &amp; Platform Archive</span>
         </p>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -203,7 +207,7 @@ export function AchievementsArchiveView({
                     <span className="deck-badge-defense rounded px-1.5 py-0.5">{ach.category}</span>
                   </div>
                   <h2 className="inline-flex items-center gap-1.5 font-deck text-base font-bold">
-                    <Trophy className="h-4 w-4 text-[var(--accent-amber-strong)]" aria-hidden="true" />
+                    <ArchiveTrophyIcon className="h-4 w-4 text-[var(--accent-amber-strong)]" aria-hidden={true} />
                     {title}
                   </h2>
                   <p className="text-xs text-[var(--text-secondary)]">
@@ -254,7 +258,7 @@ export function AchievementsArchiveView({
       <section aria-labelledby="platform-matrix-heading" className="deck-card deck-module space-y-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="platform-matrix-heading" className="inline-flex items-center gap-2 font-deck text-lg font-bold">
-            <Archive className="h-5 w-5 text-[var(--accent-teal-strong)]" aria-hidden="true" />
+            <HolocronShardIcon className="h-5 w-5 text-[var(--accent-teal-strong)]" aria-hidden={true} />
             Platform Parity &amp; End-of-Service Archive Matrix
           </h2>
           <div role="group" aria-label="Highlight your primary platform" className="flex flex-wrap gap-1.5">

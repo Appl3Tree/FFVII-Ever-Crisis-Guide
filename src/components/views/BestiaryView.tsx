@@ -1,11 +1,11 @@
 import { memo, useEffect, useMemo, useRef, useState } from 'react';
-import { ShieldAlert } from 'lucide-react';
 import { BESTIARY } from '../../data/bestiaryArmoryAndShops';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { redactSpoilers, safeTitle } from '../../lib/spoiler';
 import { foldSearch, matchesFoldedTokens, tokenizeQuery } from '../../lib/textSearch';
 import type { BestiaryEntry } from '../../types/guide';
 import { CommandStanceSigilSvg } from '../svg/CommandStanceSigilSvg';
+import { SigilClusterIcon } from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
@@ -41,7 +41,7 @@ const BestiaryCard = memo(function BestiaryCard({
             </span>
           </div>
           <h2 className="inline-flex items-center gap-1.5 font-deck text-base font-bold">
-            <ShieldAlert className="h-4 w-4 text-[var(--accent-attack-strong)]" aria-hidden="true" />
+            <SigilClusterIcon className="h-4 w-4 text-[var(--accent-attack-strong)]" aria-hidden={true} />
             {title}
           </h2>
         </div>
@@ -140,7 +140,10 @@ export function BestiaryView({
     <div className="space-y-4">
       <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
         <p className="deck-module-line">
-          <span className="deck-badge-teal px-2 py-0.5">C4</span>
+          <span className="deck-badge-teal inline-flex items-center gap-1 px-2 py-0.5">
+            <SigilClusterIcon className="h-3.5 w-3.5" aria-hidden={true} />
+            C4
+          </span>
           <span>Archival Combat Reference · {BESTIARY.length} Permanent Bosses</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">

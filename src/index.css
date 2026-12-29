@@ -13,25 +13,27 @@
 
 :root {
   color-scheme: light;
-  --bg-deck: #f1f4f9;
+  --bg-deck: #edf2f7;
   --bg-card: #ffffff;
-  --bg-inset: #e7edf6;
-  --bg-ribbon: #e0e8f3;
-  --bg-grid: #dce5f0;
-  --bg-overlay: rgba(9, 15, 29, 0.72);
-  --text-primary: #0f172a;
-  --text-secondary: #334155;
-  --text-muted: #485a72;
-  --border-subtle: #657991;
-  --border-strong: #465b77;
-  --border-control: #526984;
+  --bg-card-elevated: #f8fbfe;
+  --bg-inset: #e3ebf4;
+  --bg-ribbon: #dde6f2;
+  --bg-chrome-strip: #e9f0f8;
+  --bg-overlay: rgba(10, 17, 30, 0.72);
+  --text-primary: #0c1424;
+  --text-secondary: #2b3b52;
+  --text-muted: #455770;
+  --border-subtle: #7086a0;
+  --border-strong: #3d5573;
+  --border-control: #526a87;
+  --bevel-inner: rgba(14, 116, 144, 0.16);
 
-  --signal-cyan: #0284c7;
-  --signal-violet: #7c3aed;
+  --signal-cyan: #0e7490;
+  --signal-violet: #6d28d9;
   --signal-amber: #b45309;
-  --accent-teal: #0e7490;
-  --accent-teal-strong: #155e75;
-  --accent-teal-soft: #cffafe;
+  --accent-teal: #0b6962;
+  --accent-teal-strong: #0d544f;
+  --accent-teal-soft: #d5f5f2;
   --on-command: #ffffff;
 
   --accent-attack: #be123c;
@@ -40,63 +42,83 @@
 
   --accent-defense: #0369a1;
   --accent-defense-strong: #075985;
-  --accent-defense-soft: #e0f2fe;
+  --accent-defense-soft: #dff1fd;
 
   --accent-amber: #b45309;
   --accent-amber-strong: #78350f;
   --accent-amber-soft: #fef3c7;
 
   --accent-violet: var(--signal-violet);
-  --accent-violet-strong: #5b21b6;
+  --accent-violet-strong: #4c1d95;
   --accent-violet-soft: #ede9fe;
+
+  --emblem-teal: #0d9488;
+  --emblem-teal-bright: #0891b2;
+  --emblem-violet: #6d28d9;
+  --emblem-stroke: #334e6e;
+  --title-halo: rgba(255, 255, 255, 0.92);
+  --stage-glow-teal: rgba(13, 148, 136, 0.11);
+  --stage-glow-amber: rgba(180, 83, 9, 0.08);
+  --stage-facet: rgba(51, 78, 110, 0.055);
 
   --focus-ring: #0369a1;
 }
 
 html.dark {
   color-scheme: dark;
-  --bg-deck: #0b0e17;
-  --bg-card: #121726;
-  --bg-inset: #192236;
-  --bg-ribbon: #101626;
-  --bg-grid: #151e2e;
-  --bg-overlay: rgba(3, 6, 14, 0.84);
-  --text-primary: #f1f5f9;
-  --text-secondary: #ced8e8;
-  --text-muted: #a9b7cd;
-  --border-subtle: #687d9b;
-  --border-strong: #8499bc;
-  --border-control: #738bab;
+  --bg-deck: #090d14;
+  --bg-card: #111826;
+  --bg-card-elevated: #151e30;
+  --bg-inset: #162033;
+  --bg-ribbon: #0d131f;
+  --bg-chrome-strip: #0a101b;
+  --bg-overlay: rgba(4, 7, 14, 0.86);
+  --text-primary: #f1f5fa;
+  --text-secondary: #cdd8e8;
+  --text-muted: #9eb0c9;
+  --border-subtle: #50688b;
+  --border-strong: #7390b8;
+  --border-control: #607ca3;
+  --bevel-inner: rgba(45, 212, 191, 0.18);
 
-  --signal-cyan: #22d3ee;
+  --signal-cyan: #2dd4bf;
   --signal-violet: #a855f7;
   --signal-amber: #f59e0b;
-  --accent-teal: var(--signal-cyan);
+  --accent-teal: #22d3ee;
   --accent-teal-strong: #a5f3fc;
-  --accent-teal-soft: #102f3d;
-  --on-command: #081723;
+  --accent-teal-soft: #102d3b;
+  --on-command: #061521;
 
   --accent-attack: #fb7185;
   --accent-attack-strong: #fda4af;
-  --accent-attack-soft: #3b1f32;
+  --accent-attack-soft: #3a1d2f;
 
   --accent-defense: #38bdf8;
   --accent-defense-strong: #bae6fd;
-  --accent-defense-soft: #142f48;
+  --accent-defense-soft: #122c45;
 
   --accent-amber: var(--signal-amber);
   --accent-amber-strong: #fde68a;
-  --accent-amber-soft: #3d2e19;
+  --accent-amber-soft: #382914;
 
   --accent-violet: var(--signal-violet);
   --accent-violet-strong: #e9d5ff;
-  --accent-violet-soft: #2a1b42;
+  --accent-violet-soft: #281940;
+
+  --emblem-teal: #14b8a6;
+  --emblem-teal-bright: #5eead4;
+  --emblem-violet: #a855f7;
+  --emblem-stroke: #7c97bc;
+  --title-halo: rgba(9, 13, 20, 0.84);
+  --stage-glow-teal: rgba(45, 212, 191, 0.14);
+  --stage-glow-amber: rgba(245, 158, 11, 0.1);
+  --stage-facet: rgba(94, 234, 212, 0.045);
 
   --focus-ring: #67e8f9;
 }
 
 html {
-  scroll-padding-top: 12.5rem;
+  scroll-padding-top: 15.5rem;
   background-color: var(--bg-deck);
   color: var(--text-primary);
 }
@@ -104,10 +126,16 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  background-color: var(--bg-deck);
   background-image:
-    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
-    linear-gradient(var(--bg-grid) 1px, transparent 1px);
-  background-size: 2rem 2rem;
+    radial-gradient(ellipse 68rem 34rem at 14% -6%, var(--stage-glow-teal), transparent 64%),
+    radial-gradient(ellipse 52rem 28rem at 88% 4%, var(--stage-glow-amber), transparent 62%),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 42px,
+      var(--stage-facet) 42px 43px
+    );
+  background-attachment: fixed;
   font-family: 'Inter', system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -128,9 +156,124 @@ textarea::placeholder {
   outline-offset: 2px;
 }
 
+/* ==========================================================================
+   EVER CRISIS CHAMFERED OCTAGONAL-CORNER GEOMETRY (Focus-Safe Dual Layer)
+   Placed in @layer components so utility classes (.sr-only, .focus:fixed)
+   always win cascade order cleanly.
+   ========================================================================== */
+
+@layer components {
+:is(
+  .ec-chamfer,
+  .deck-station,
+  .deck-btn-primary,
+  .deck-btn-active,
+  .deck-btn-ghost,
+  .deck-btn-danger,
+  .deck-hub-link,
+  .ec-era-chip,
+  .deck-brand-mark
+) {
+  --chamfer: 6px;
+  --chamfer-in: 5px;
+  --chamfer-border: var(--border-control);
+  --chamfer-bg: var(--bg-inset);
+  position: relative;
+  isolation: isolate;
+  z-index: 0;
+  border: 0;
+  background: transparent;
+}
+
+:is(
+  .ec-chamfer,
+  .deck-station,
+  .deck-btn-primary,
+  .deck-btn-active,
+  .deck-btn-ghost,
+  .deck-btn-danger,
+  .deck-hub-link,
+  .ec-era-chip,
+  .deck-brand-mark
+)::before,
+:is(
+  .ec-chamfer,
+  .deck-station,
+  .deck-btn-primary,
+  .deck-btn-active,
+  .deck-btn-ghost,
+  .deck-btn-danger,
+  .deck-hub-link,
+  .ec-era-chip,
+  .deck-brand-mark
+)::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+}
+
+:is(
+  .ec-chamfer,
+  .deck-station,
+  .deck-btn-primary,
+  .deck-btn-active,
+  .deck-btn-ghost,
+  .deck-btn-danger,
+  .deck-hub-link,
+  .ec-era-chip,
+  .deck-brand-mark
+)::before {
+  inset: 0;
+  z-index: -2;
+  background: var(--chamfer-border);
+  clip-path: polygon(
+    var(--chamfer) 0,
+    calc(100% - var(--chamfer)) 0,
+    100% var(--chamfer),
+    100% calc(100% - var(--chamfer)),
+    calc(100% - var(--chamfer)) 100%,
+    var(--chamfer) 100%,
+    0 calc(100% - var(--chamfer)),
+    0 var(--chamfer)
+  );
+}
+
+:is(
+  .ec-chamfer,
+  .deck-station,
+  .deck-btn-primary,
+  .deck-btn-active,
+  .deck-btn-ghost,
+  .deck-btn-danger,
+  .deck-hub-link,
+  .ec-era-chip,
+  .deck-brand-mark
+)::after {
+  inset: 1.5px;
+  z-index: -1;
+  background: var(--chamfer-bg);
+  clip-path: polygon(
+    var(--chamfer-in) 0,
+    calc(100% - var(--chamfer-in)) 0,
+    100% var(--chamfer-in),
+    100% calc(100% - var(--chamfer-in)),
+    calc(100% - var(--chamfer-in)) 100%,
+    var(--chamfer-in) 100%,
+    0 calc(100% - var(--chamfer-in)),
+    0 var(--chamfer-in)
+  );
+}
+
+/* ==========================================================================
+   STICKY TACTICAL COMMAND SHELL (Masthead + Station Deck + 6-Era Strip)
+   ========================================================================== */
+
 .deck-chrome {
-  border-bottom: 3px solid var(--border-strong);
-  background: var(--bg-ribbon);
+  border-bottom: 2px solid var(--border-strong);
+  background:
+    linear-gradient(90deg, var(--signal-cyan), var(--signal-amber) 42%, var(--signal-violet) 78%, var(--signal-cyan)) top left / 100% 2px no-repeat,
+    var(--bg-ribbon);
+  box-shadow: 0 8px 24px -14px rgba(2, 8, 20, 0.55);
 }
 
 .deck-masthead {
@@ -143,7 +286,7 @@ textarea::placeholder {
 
 @media (min-width: 1024px) {
   html {
-    scroll-padding-top: 8.75rem;
+    scroll-padding-top: 11.25rem;
   }
 
   .deck-masthead {
@@ -156,54 +299,103 @@ textarea::placeholder {
 }
 
 .deck-brand-mark {
-  background-color: var(--bg-card);
+  --chamfer: 8px;
+  --chamfer-in: 6.5px;
+  --chamfer-border: var(--accent-teal);
+  --chamfer-bg: linear-gradient(155deg, var(--bg-card-elevated), var(--bg-inset));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
   color: var(--accent-teal);
-  border: 1px solid var(--accent-teal);
-  border-radius: 3px;
-  box-shadow: inset 0 -3px var(--signal-cyan);
+}
+
+.ec-telemetry-pill {
+  --chamfer: 5px;
+  --chamfer-in: 4px;
+  --chamfer-border: var(--border-control);
+  --chamfer-bg: var(--bg-card);
+  color: var(--text-secondary);
+}
+
+.ec-diamond-pip {
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  transform: rotate(45deg);
+  background: var(--signal-amber);
+  box-shadow: 0 0 0 1.5px var(--accent-teal);
+  flex-shrink: 0;
 }
 
 .deck-hub-link {
-  border: 1px solid var(--accent-violet);
-  border-radius: 3px;
-  background: var(--accent-violet-soft);
+  --chamfer: 6px;
+  --chamfer-in: 5px;
+  --chamfer-border: var(--accent-violet);
+  --chamfer-bg: linear-gradient(90deg, var(--signal-violet) 0 3px, var(--accent-violet-soft) 3px);
   color: var(--accent-violet-strong);
-  box-shadow: inset 3px 0 var(--signal-violet);
 }
 
 .deck-hub-link:hover {
-  background: var(--bg-card);
+  --chamfer-border: var(--accent-teal);
+  --chamfer-bg: var(--bg-card);
 }
 
 .deck-hub-link:focus-visible {
   outline-width: 3px;
 }
 
+/* Primary Command Deck Station Buttons */
 .deck-station-strip {
-  scrollbar-color: var(--border-strong) var(--bg-ribbon);
+  scrollbar-color: var(--border-strong) var(--bg-card);
 }
 
 .deck-station {
+  --chamfer: 7px;
+  --chamfer-in: 5.5px;
+  --chamfer-border: var(--border-control);
+  --chamfer-bg: var(--bg-inset);
   display: grid;
-  grid-template: 'glyph code readout' auto 'glyph label readout' auto / auto 1fr auto;
+  grid-template: 'reticle glyph code readout' auto 'reticle glyph label readout' auto / auto auto 1fr auto;
   align-items: center;
-  column-gap: 0.5rem;
+  column-gap: 0.45rem;
   flex: 1 0 auto;
-  padding: 0.375rem 0.625rem;
-  border: 1px solid var(--border-control);
-  border-radius: 3px;
-  background: var(--bg-inset);
+  padding: 0.4rem 0.65rem;
   text-align: left;
+  color: var(--text-primary);
 }
 
-.deck-station:hover,
-.deck-station[aria-current='page'] {
-  border-color: var(--accent-teal);
-  background: var(--accent-teal-soft);
+.deck-station:hover {
+  --chamfer-border: var(--accent-teal);
+  --chamfer-bg: var(--bg-card-elevated);
 }
 
 .deck-station[aria-current='page'] {
-  box-shadow: inset 0 -3px var(--signal-cyan);
+  --chamfer-border: var(--accent-teal);
+  --chamfer-bg:
+    linear-gradient(90deg, var(--signal-cyan) 0%, var(--signal-amber) 100%) bottom left / 100% 3px no-repeat,
+    linear-gradient(180deg, var(--signal-cyan), var(--accent-teal)) top left / 3px 100% no-repeat,
+    var(--accent-teal-soft);
+}
+
+.deck-station-reticle {
+  grid-area: reticle;
+  color: var(--text-muted);
+  opacity: 0.32;
+  transform: scale(0.84);
+  transition: opacity 140ms ease, transform 140ms ease, color 140ms ease;
+}
+
+.deck-station:hover .deck-station-reticle {
+  opacity: 0.8;
+  color: var(--accent-teal);
+  transform: scale(0.95);
+}
+
+.deck-station[aria-current='page'] .deck-station-reticle {
+  opacity: 1;
+  color: var(--accent-teal-strong);
+  transform: scale(1.05);
 }
 
 .deck-station-icon {
@@ -222,10 +414,243 @@ textarea::placeholder {
 
 .deck-station-readout {
   grid-area: readout;
-  border-left: 1px solid var(--border-control);
+  border-left: 1px solid var(--border-subtle);
   padding-left: 0.5rem;
   color: var(--text-secondary);
 }
+
+/* Integrated 6-Era Campaign Strip (FFVII · CC · FS1 · FS2 · AC · DoC/BC) */
+.ec-era-bar {
+  border-top: 1px solid var(--border-subtle);
+  background: var(--bg-chrome-strip);
+}
+
+.ec-era-strip {
+  scrollbar-color: var(--border-strong) var(--bg-chrome-strip);
+}
+
+.ec-era-chip {
+  --chamfer: 5px;
+  --chamfer-in: 4px;
+  --chamfer-border: var(--border-subtle);
+  --chamfer-bg: var(--bg-card);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex: 0 0 auto;
+  min-height: 36px;
+  padding: 0.25rem 0.65rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+.ec-era-chip:hover {
+  --chamfer-border: var(--accent-teal);
+  --chamfer-bg: var(--bg-card-elevated);
+  color: var(--text-primary);
+}
+
+.ec-era-chip[aria-current='true'] {
+  --chamfer-border: var(--signal-amber);
+  --chamfer-bg:
+    linear-gradient(90deg, var(--signal-cyan) 0%, var(--signal-amber) 100%) bottom left / 100% 2.5px no-repeat,
+    var(--accent-teal-soft);
+  color: var(--text-primary);
+}
+
+.ec-era-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  transform: rotate(45deg);
+  border: 1.5px solid var(--accent-teal);
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.ec-era-chip[aria-current='true'] .ec-era-dot,
+.ec-era-chip[data-complete='true'] .ec-era-dot {
+  background: var(--signal-amber);
+  border-color: var(--signal-amber);
+}
+
+/* ==========================================================================
+   ASYMMETRIC TACTICAL BRIEFING STAGE & OVERLAPPING TITLE-SCREEN LOCKUP
+   ========================================================================== */
+
+.ec-briefing-stage {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 2px;
+  background:
+    radial-gradient(ellipse 36rem 20rem at 22% 46%, var(--stage-glow-teal), transparent 70%),
+    radial-gradient(ellipse 26rem 16rem at 82% 18%, var(--stage-glow-amber), transparent 68%),
+    linear-gradient(90deg, var(--signal-cyan) 0 3.5rem, var(--signal-amber) 3.5rem 6rem, transparent 6rem) top left / 100% 3px no-repeat,
+    var(--bg-card);
+  box-shadow: inset 0 0 0 1px var(--bevel-inner);
+}
+
+/* Crisp 4-point corner starlight/diamond ticks (Ever Crisis signature panel vertices) */
+.ec-briefing-stage::before,
+.ec-briefing-stage::after {
+  content: '';
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  transform: rotate(45deg);
+  border: 1.5px solid var(--signal-cyan);
+  background: var(--bg-card);
+  pointer-events: none;
+}
+
+.ec-briefing-stage::before {
+  top: 7px;
+  right: 9px;
+}
+
+.ec-briefing-stage::after {
+  bottom: 7px;
+  left: 9px;
+  border-color: var(--signal-amber);
+}
+
+.ec-briefing-grid {
+  display: grid;
+  gap: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .ec-briefing-grid {
+    grid-template-columns: minmax(0, 1.48fr) minmax(18.5rem, 0.92fr);
+    align-items: center;
+    gap: 1.5rem;
+  }
+}
+
+/* Overlapping Emblem + Wordmark Lockup (Zero Centered Copycat Box!) */
+.ec-title-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  min-height: 11.5rem;
+}
+
+.ec-title-emblem,
+.ec-title-wordmark {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+.ec-title-emblem {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  pointer-events: none;
+}
+
+.ec-title-emblem-svg {
+  width: 100%;
+  max-width: 37rem;
+  height: auto;
+  display: block;
+}
+
+.ec-title-wordmark {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.75rem 0.25rem 0.5rem 0.5rem;
+}
+
+@media (min-width: 640px) {
+  .ec-title-stage {
+    min-height: 13.75rem;
+  }
+
+  .ec-title-wordmark {
+    padding: 0.85rem 0.5rem 0.65rem 3.25rem;
+  }
+}
+
+.ec-title-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent-teal-strong);
+  text-shadow: 0 1px 10px var(--title-halo);
+}
+
+.ec-title-heading {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  gap: 0.28rem;
+}
+
+.ec-title-main {
+  font-size: clamp(1.6rem, 4.1vw, 2.8rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
+  text-shadow:
+    0 0 16px var(--title-halo),
+    0 1px 2px var(--title-halo);
+}
+
+.ec-title-slash {
+  display: flex;
+  align-items: center;
+  width: min(100%, 27rem);
+  height: 0.5rem;
+  position: relative;
+}
+
+.ec-title-slash::before {
+  content: '';
+  flex: 1 1 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--signal-cyan), var(--signal-amber) 58%, transparent);
+}
+
+.ec-title-slash-core {
+  position: absolute;
+  left: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  transform: rotate(45deg);
+  background: var(--signal-amber);
+  box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 3.5px var(--signal-cyan);
+}
+
+.ec-title-sub {
+  font-size: clamp(0.95rem, 2.1vw, 1.38rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.34em;
+  color: var(--accent-teal-strong);
+  text-shadow:
+    0 0 12px var(--title-halo),
+    0 1px 2px var(--title-halo);
+}
+
+.ec-title-deckline {
+  text-shadow: 0 1px 10px var(--title-halo);
+}
+
+.ec-briefing-rail {
+  border: 1px solid var(--border-control);
+  border-left: 3px solid var(--signal-cyan);
+  border-radius: 2px;
+  background: var(--bg-inset);
+  box-shadow: inset 0 0 0 1px var(--bevel-inner);
+}
+
+/* ==========================================================================
+   EVER CRISIS BEVELED PANELS, CARDS & MODULE CHROME
+   ========================================================================== */
 
 .deck-overlay-backdrop {
   background-color: var(--bg-overlay);
@@ -234,22 +659,23 @@ textarea::placeholder {
 .deck-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-subtle);
-  border-radius: 3px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px var(--bevel-inner);
 }
 
 article.deck-card {
   background-image:
-    linear-gradient(var(--signal-violet), var(--signal-violet)),
-    linear-gradient(var(--signal-violet), var(--signal-violet));
-  background-size: 1.25rem 2px, 2px 0.75rem;
+    linear-gradient(var(--signal-cyan), var(--signal-cyan)),
+    linear-gradient(var(--signal-cyan), var(--signal-cyan));
+  background-size: 1.15rem 2px, 2px 0.7rem;
   background-position: top right;
   background-repeat: no-repeat;
 }
 
 .deck-module {
   position: relative;
-  border: 3px solid var(--border-strong);
-  padding-top: 2.125rem;
+  border: 1.5px solid var(--border-strong);
+  padding-top: 1.65rem;
 }
 
 .deck-module::before,
@@ -261,21 +687,27 @@ article.deck-card {
 
 .deck-module::before {
   inset: 0 0 auto;
-  height: 18px;
+  height: 12px;
   border-bottom: 1px solid var(--border-subtle);
   background:
-    linear-gradient(90deg, var(--signal-cyan) 2.5rem, transparent 2.5rem 2.75rem, var(--signal-violet) 2.75rem 4.75rem, transparent 4.75rem) top left / 100% 3px no-repeat,
+    linear-gradient(
+      90deg,
+      var(--signal-cyan) 0 3.25rem,
+      transparent 3.25rem 3.5rem,
+      var(--signal-amber) 3.5rem 5.25rem,
+      transparent 5.25rem
+    ) top left / 100% 3px no-repeat,
     var(--bg-inset);
 }
 
 .deck-module::after {
-  width: 6px;
-  height: 6px;
-  top: 6px;
-  right: 20px;
-  border-radius: 50%;
-  background: var(--signal-cyan);
-  box-shadow: 10px 0 var(--signal-amber);
+  width: 7px;
+  height: 7px;
+  top: 2.5px;
+  right: 12px;
+  transform: rotate(45deg);
+  border: 1.5px solid var(--signal-cyan);
+  background: var(--signal-amber);
 }
 
 .deck-module-line {
@@ -290,13 +722,10 @@ article.deck-card {
 
 .deck-holocron {
   border: 1px solid var(--border-control);
-  border-radius: 3px;
+  border-left: 3px solid var(--signal-violet);
+  border-radius: 2px;
   background-color: var(--bg-inset);
-  background-image:
-    linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px),
-    linear-gradient(var(--bg-grid) 1px, transparent 1px);
-  background-size: 1rem 1rem;
-  box-shadow: inset 3px 0 var(--signal-violet);
+  background-image: linear-gradient(135deg, var(--stage-glow-teal), transparent 55%);
 }
 
 .deck-ledger-row {
@@ -324,11 +753,11 @@ article.deck-card {
 .deck-tab-tray {
   background-color: var(--bg-inset);
   border: 1px solid var(--border-subtle);
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 .deck-tab-tray {
-  box-shadow: inset 3px 0 var(--signal-violet);
+  border-left: 3px solid var(--signal-cyan);
 }
 
 .deck-tab {
@@ -336,7 +765,11 @@ article.deck-card {
 }
 
 .deck-tab[aria-selected='true'] {
-  box-shadow: inset 0 -3px var(--signal-cyan);
+  --chamfer-border: var(--accent-teal);
+  --chamfer-bg:
+    linear-gradient(90deg, var(--signal-cyan), var(--signal-amber)) bottom left / 100% 3px no-repeat,
+    var(--accent-teal-soft);
+  color: var(--accent-teal-strong);
 }
 
 .deck-touch {
@@ -344,21 +777,10 @@ article.deck-card {
   min-width: 44px;
 }
 
-.deck-control,
-.deck-btn-primary,
-.deck-btn-active,
-.deck-btn-ghost,
-.deck-btn-danger {
-  border: 1px solid var(--border-control);
-  border-radius: 3px;
-}
-
-.deck-control,
-.deck-btn-ghost {
-  background-color: var(--bg-inset);
-}
-
 .deck-control {
+  border: 1px solid var(--border-control);
+  border-radius: 2px;
+  background-color: var(--bg-inset);
   color: var(--text-primary);
   min-height: 44px;
 }
@@ -367,40 +789,51 @@ select.deck-control {
   max-width: 100%;
 }
 
+/* Chamfered Tactical Command Buttons */
 .deck-btn-primary {
-  background-color: var(--accent-teal);
+  --chamfer-border: var(--accent-teal);
+  --chamfer-bg: var(--accent-teal);
   color: var(--on-command);
-  border-color: var(--accent-teal);
   font-weight: 700;
 }
 
 .deck-btn-primary:hover {
-  background-color: var(--accent-teal-strong);
+  --chamfer-border: var(--signal-amber);
+  --chamfer-bg: var(--accent-teal-strong);
 }
 
 .deck-btn-active {
-  background-color: var(--accent-defense-soft);
+  --chamfer-border: var(--accent-teal);
+  --chamfer-bg:
+    linear-gradient(90deg, var(--signal-cyan), var(--signal-amber)) bottom left / 100% 2.5px no-repeat,
+    var(--accent-defense-soft);
   color: var(--accent-defense-strong);
-  border-color: var(--accent-defense);
   font-weight: 700;
 }
 
+.deck-btn-ghost {
+  --chamfer-border: var(--border-control);
+  --chamfer-bg: var(--bg-inset);
+  color: var(--text-primary);
+}
+
 .deck-btn-ghost:hover {
-  border-color: var(--accent-defense);
-  background-color: var(--bg-card);
+  --chamfer-border: var(--accent-teal);
+  --chamfer-bg: var(--bg-card-elevated);
 }
 
 .deck-btn-danger {
-  background-color: #be123c;
+  --chamfer-border: var(--accent-attack);
+  --chamfer-bg: #be123c;
   color: #ffffff;
-  border-color: var(--accent-attack);
   font-weight: 700;
 }
 
 .deck-btn-danger:hover {
-  background-color: #9f1239;
+  --chamfer-bg: #9f1239;
 }
 
+/* Badges */
 .deck-badge-teal,
 .deck-badge-attack,
 .deck-badge-defense,
@@ -439,12 +872,13 @@ select.deck-control {
   border: 1px solid var(--accent-violet);
 }
 
+/* Callouts */
 .deck-callout-attack,
 .deck-callout-defense,
 .deck-callout-amber {
   border: 1px solid;
   border-left-width: 4px;
-  border-radius: 3px;
+  border-radius: 2px;
 }
 
 .deck-callout-attack {
@@ -462,8 +896,13 @@ select.deck-control {
   border-color: var(--accent-amber);
 }
 
+/* Progress Meter & R. Ability Gauge */
 .deck-progress-bar {
-  --meter-fill: repeating-linear-gradient(110deg, var(--accent-teal) 0 7px, var(--bg-card) 7px 9px);
+  --meter-fill: repeating-linear-gradient(
+    115deg,
+    var(--signal-cyan) 0 7px,
+    var(--bg-card) 7px 9px
+  );
   display: block;
   width: 100%;
   height: 10px;
@@ -488,8 +927,8 @@ select.deck-control {
 .deck-gauge {
   background: var(--bg-deck);
   border: 1px solid var(--border-control);
-  border-left: 3px solid var(--signal-violet);
-  border-radius: 3px;
+  border-left: 3px solid var(--signal-cyan);
+  border-radius: 2px;
 }
 
 .deck-gauge-well {
@@ -501,3 +940,4 @@ select.deck-control {
 .deck-gauge-full { fill: var(--accent-teal); }
 .deck-gauge-cap { fill: var(--accent-amber); }
 .deck-gauge-lock { stroke: var(--border-strong); }
+}

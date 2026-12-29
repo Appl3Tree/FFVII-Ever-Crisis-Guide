@@ -1,5 +1,5 @@
-import { memo, useMemo } from 'react';
-import { AlertTriangle, Archive, ArrowRight, Bookmark, CheckCircle2, ShieldAlert } from 'lucide-react';
+import { memo, useMemo, type ComponentType } from 'react';
+import { AlertTriangle, ArrowRight, Bookmark, CheckCircle2 } from 'lucide-react';
 import { CHARACTER_QUESTS, PITFALL_WATCHPOINTS, STORY_CHAPTERS } from '../../data/campaignsAndRoster';
 import { calcProgressPercent, getProgressSummary } from '../../data/progressIds';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
@@ -8,6 +8,20 @@ import type { ActiveView, CampaignSagaId } from '../../types/guide';
 import { CommandStanceSigilSvg } from '../svg/CommandStanceSigilSvg';
 import { CompilationTimelineSvg } from '../svg/CompilationTimelineSvg';
 import { DeckCheckbox } from '../ui/DeckCheckbox';
+import { GameTitleLockup } from '../ui/GameEmblem';
+import {
+  ArchiveTrophyIcon,
+  BattleTowerIcon,
+  ChocoboFeatherIcon,
+  CrisisTranceIcon,
+  HighwindHullIcon,
+  HolocronShardIcon,
+  OverboostArmoryIcon,
+  RosterStreamIcon,
+  SigilClusterIcon,
+  StoryCampaignIcon,
+  SummonPactIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 
@@ -55,6 +69,7 @@ export const CommandHubView = memo(function CommandHubView({
       anchorId?: string;
       saga?: CampaignSagaId;
       note: string;
+      icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
     }[]
   >(
     () => [
@@ -65,6 +80,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'campaigns',
         saga: 'ff7',
         note: '42 chapters across all 7 Compilation sagas (0 Stamina)',
+        icon: StoryCampaignIcon,
       },
       {
         title: 'Character Quests',
@@ -73,6 +89,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'campaigns',
         saga: 'character-quests',
         note: '5 permanent solo stories (Cloud, Tifa, Aerith, Barret, Zack)',
+        icon: RosterStreamIcon,
       },
       {
         title: 'Playable Roster & Roles',
@@ -81,6 +98,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'expeditions',
         anchorId: 'char-01',
         note: '16 playable characters · Lv. 100 & Role Streams',
+        icon: RosterStreamIcon,
       },
       {
         title: 'Permanent Summon Trials',
@@ -89,6 +107,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'endgame',
         anchorId: 'sum-01',
         note: '7 Single + 3 Double Summons & EX mechanics',
+        icon: SummonPactIcon,
       },
       {
         title: 'Permanent Battle Towers',
@@ -97,6 +116,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'endgame',
         anchorId: 'twr-mf-10',
         note: 'Midgar Falls B100 + 6 Colosseum Towers B50',
+        icon: BattleTowerIcon,
       },
       {
         title: 'Permanent Crisis Dungeons',
@@ -105,6 +125,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'endgame',
         anchorId: 'cd-01',
         note: '21 Crisis Dungeons (14 N/H/VH + 7 H/VH) & 11 Criterion',
+        icon: CrisisTranceIcon,
       },
       {
         title: 'Highwind Collection Relics',
@@ -113,6 +134,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'expeditions',
         anchorId: 'hw-01',
         note: '14 roster-wide passive relic categories (Hull Lv. 120)',
+        icon: HighwindHullIcon,
       },
       {
         title: 'Chocobo Expeditions',
@@ -121,6 +143,7 @@ export const CommandHubView = memo(function CommandHubView({
         view: 'expeditions',
         anchorId: 'cho-01',
         note: '21 permanent regions (75% unlock / 100% discoveries)',
+        icon: ChocoboFeatherIcon,
       },
       {
         title: 'Steam Achievements',
@@ -128,6 +151,7 @@ export const CommandHubView = memo(function CommandHubView({
         total: summary.achievementsTotal,
         view: 'achievements',
         note: '82 official Steam achievements (66 Story + 16 Tower)',
+        icon: ArchiveTrophyIcon,
       },
     ],
     [summary],
@@ -135,30 +159,25 @@ export const CommandHubView = memo(function CommandHubView({
 
   return (
     <div className="space-y-5">
-      <header className="deck-card deck-module space-y-4 p-5 sm:p-6">
-        <div className="deck-module-line flex-wrap justify-between">
-          <p className="inline-flex items-center gap-2">
-            <span className="deck-badge-teal px-2 py-0.5">C0</span>
-            <span>Shinra Temporal Holocron · Ver. 4.0.10 Complete Archive</span>
-          </p>
-          <span className="deck-badge-amber inline-flex items-center gap-1.5 px-2.5 py-1 text-xs normal-case tracking-normal">
-            <Archive className="h-3.5 w-3.5" aria-hidden="true" />
-            Service Ended Oct 6, 2026 (PDT)
-          </span>
-        </div>
+      <header className="ec-briefing-stage space-y-4 p-4 sm:p-6">
+        <div className="ec-briefing-grid">
+          <GameTitleLockup />
 
-        <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_17rem] lg:items-center">
-          <div className="space-y-4">
-            <h1 className="font-deck text-3xl font-bold leading-tight tracking-tight sm:text-4xl">
-              <span className="block font-mono text-xs font-medium uppercase tracking-[0.2em] text-[var(--accent-teal-strong)]">
-                Final Fantasy VII: Ever Crisis
+          <aside aria-label="Archival Briefing Status" className="ec-briefing-rail space-y-3.5 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
+              <span className="deck-badge-teal inline-flex items-center gap-1.5 px-2 py-0.5 font-mono text-[11px] font-semibold">
+                <HolocronShardIcon className="h-3.5 w-3.5" aria-hidden={true} />
+                C0 · VER 4.0.10
               </span>
-              Campaign &amp; Loadout Command Deck
-            </h1>
+              <span className="deck-badge-amber inline-flex items-center gap-1.5 px-2 py-0.5 font-mono text-[10px] font-semibold">
+                <span className="ec-diamond-pip" aria-hidden="true" />
+                Archive · Oct 6, 2026
+              </span>
+            </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
-                <span>Overall Permanent Archive Checklist</span>
+                <span>Permanent Archive Sync</span>
                 <span className="font-mono text-[var(--accent-teal-strong)]">
                   {summary.overallDone} / {summary.overallTotal} ({summary.overallPercent}%)
                 </span>
@@ -171,7 +190,7 @@ export const CommandHubView = memo(function CommandHubView({
               />
             </div>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-col gap-2">
               <button
                 type="button"
                 onClick={() =>
@@ -179,48 +198,37 @@ export const CommandHubView = memo(function CommandHubView({
                     ? onNavigate('campaigns', bookmarkedEntry.id, bookmarkedEntry.saga)
                     : onNavigate('campaigns', undefined, 'ff7')
                 }
-                className="deck-btn-primary deck-touch inline-flex items-center gap-2 px-4 text-xs"
+                className="deck-btn-primary deck-touch inline-flex items-center justify-between gap-2 px-3.5 text-xs"
               >
-                <Bookmark className="h-4 w-4" aria-hidden="true" />
-                {bookmarkedEntry ? `Resume Bookmark · ${bookmarkedEntry.label}` : 'Open Story Campaigns (C1)'}
+                <span className="inline-flex min-w-0 items-center gap-2 truncate">
+                  <Bookmark className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span className="truncate">
+                    {bookmarkedEntry ? `Resume · ${bookmarkedEntry.label}` : 'Open Story Campaigns (C1)'}
+                  </span>
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('armory')}
-                className="deck-btn-ghost deck-touch inline-flex items-center gap-2 px-4 text-xs font-semibold"
-              >
-                Open R. Ability 50% Calculator &amp; Armory (C5)
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                onClick={() => onNavigate('bestiary')}
-                className="deck-btn-ghost deck-touch inline-flex items-center gap-2 px-4 text-xs font-semibold"
-              >
-                Open Bestiary &amp; Boss Matrix (C4)
-                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
 
-          <figure aria-hidden="true" className="deck-holocron hidden p-3 lg:block">
-            <svg focusable="false" viewBox="0 0 240 152" fill="none" className="h-auto w-full">
-              <path d="M120 8L176 64L120 120L64 64Z" stroke="var(--signal-cyan)" strokeWidth="2" />
-              <path d="M120 22L162 64L120 106L78 64Z" stroke="var(--signal-violet)" strokeDasharray="5 3" />
-              <path d="M12 64H64M176 64H228" stroke="var(--border-strong)" />
-              <circle cx="120" cy="39" r="6" stroke="var(--signal-amber)" strokeWidth="2.2" />
-              <path d="M94 58L101 70H87Z" stroke="var(--signal-cyan)" strokeWidth="2.2" />
-              <path d="M141 59L151 69M151 59L141 69" stroke="var(--accent-violet-strong)" strokeWidth="2.2" />
-              <path d="M120 55L129 64L120 73L111 64Z" stroke="var(--signal-cyan)" strokeWidth="2.2" />
-              <text x="120" y="142" textAnchor="middle" fill="var(--text-primary)" fontSize="11" className="font-mono">
-                7 SAGAS · 223 IDS
-              </text>
-            </svg>
-            <figcaption className="mt-2 flex items-center justify-between border-t border-[var(--border-subtle)] pt-2 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-              <span>◯ △ ✕ ◇ SIGIL ARRAY</span>
-              <span>VER 4.0.10</span>
-            </figcaption>
-          </figure>
+              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('armory')}
+                  className="deck-btn-ghost deck-touch inline-flex items-center justify-center gap-1.5 px-3 text-xs font-semibold"
+                >
+                  <OverboostArmoryIcon className="h-4 w-4 shrink-0 text-[var(--accent-teal-strong)]" aria-hidden={true} />
+                  <span>R. Ability &amp; Armory</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('bestiary')}
+                  className="deck-btn-ghost deck-touch inline-flex items-center justify-center gap-1.5 px-3 text-xs font-semibold"
+                >
+                  <SigilClusterIcon className="h-4 w-4 shrink-0 text-[var(--accent-teal-strong)]" aria-hidden={true} />
+                  <span>Boss Sigil Matrix</span>
+                </button>
+              </div>
+            </div>
+          </aside>
         </div>
 
         <div className="deck-callout-amber space-y-1.5 p-3.5 text-sm">
@@ -231,12 +239,14 @@ export const CommandHubView = memo(function CommandHubView({
             Square Enix permanently closed <em>Final Fantasy VII: Ever Crisis</em> servers across iOS, Android, and PC (Steam) on <strong>October 6, 2026 (11:00 PM PDT) / October 7, 2026 (15:00 JST)</strong> at Ver. 4.0.10 with no offline mode. This Command Deck preserves the complete final permanent game — all <strong>7 Compilation story campaigns (42 chapters + 5 Character Quests)</strong>, <strong>16 playable characters</strong>, <strong>10 Summon Trials</strong>, <strong>7 Battle Towers</strong>, <strong>21 Crisis Dungeons</strong>, <strong>Highwind &amp; Chocobo Expeditions</strong>, <strong>Bestiary</strong>, <strong>Permanent Armory &amp; 59 Materia Synthesis Recipes</strong>, and <strong>82 Steam Achievements</strong> — while keeping retired limited-time events separate from permanent completion.
           </p>
         </div>
-
       </header>
 
       <section aria-labelledby="hub-buckets-heading" className="deck-card deck-module space-y-3 p-4 sm:p-5">
         <div className="deck-module-line justify-between">
-          <span>Archive Telemetry Ledger</span>
+          <span className="inline-flex items-center gap-1.5">
+            <HolocronShardIcon className="h-3.5 w-3.5" aria-hidden={true} />
+            Archive Telemetry Ledger
+          </span>
           <span>9 Permanent Channels</span>
         </div>
         <h2 id="hub-buckets-heading" className="font-deck text-lg font-bold">
@@ -245,9 +255,11 @@ export const CommandHubView = memo(function CommandHubView({
         <ol className="space-y-2">
           {buckets.map((bucket, index) => {
             const pct = calcProgressPercent(bucket.done, bucket.total);
+            const BucketIcon = bucket.icon;
             return (
               <li key={bucket.title} className="deck-ledger-row deck-inset">
-                <span className="deck-ledger-address deck-badge-violet px-2 py-1 font-mono text-[11px] font-medium">
+                <span className="deck-ledger-address deck-badge-violet inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[11px] font-medium">
+                  <BucketIcon className="h-3.5 w-3.5" aria-hidden={true} />
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <div className="deck-ledger-details min-w-0">
@@ -286,7 +298,7 @@ export const CommandHubView = memo(function CommandHubView({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 id="hub-watchpoints-heading" className="inline-flex items-center gap-2 font-deck text-lg font-bold">
-              <ShieldAlert className="h-5 w-5 text-[var(--accent-attack-strong)]" aria-hidden="true" />
+              <SigilClusterIcon className="h-5 w-5 text-[var(--accent-attack-strong)]" aria-hidden={true} />
               Critical Account, Key &amp; Resource Watchpoints
             </h2>
             <p className="text-xs text-[var(--text-secondary)]">

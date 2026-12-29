@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { AlertTriangle, Bookmark, ChevronDown, ShieldAlert, Trophy } from 'lucide-react';
+import { AlertTriangle, Bookmark, ChevronDown } from 'lucide-react';
 import { STEAM_ACHIEVEMENTS } from '../../data/achievementsAndLabels';
 import { BESTIARY } from '../../data/bestiaryArmoryAndShops';
 import { CHARACTER_QUESTS, STORY_CHAPTERS } from '../../data/campaignsAndRoster';
@@ -8,6 +8,7 @@ import { cleanSpoilerText, safeTitle } from '../../lib/spoiler';
 import { ALL_SCOPES, parseRouteBookmark } from '../../lib/storage';
 import type { CampaignSagaId, StoryChapterEntry } from '../../types/guide';
 import { DeckCheckbox } from '../ui/DeckCheckbox';
+import { ArchiveTrophyIcon, SigilClusterIcon, StoryCampaignIcon } from '../ui/GameIcons';
 import { ScopeFilterBar } from '../ui/ScopeFilterBar';
 import { matchesScope } from '../ui/scopeUtils';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
@@ -213,7 +214,7 @@ const ChapterCard = memo(function ChapterCard({
                     <li key={boss.id} className="deck-card space-y-2 p-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 font-deck text-sm font-bold">
-                          <ShieldAlert className="h-4 w-4 text-[var(--accent-attack-strong)]" aria-hidden="true" />
+                          <SigilClusterIcon className="h-4 w-4 text-[var(--accent-attack-strong)]" aria-hidden={true} />
                           {bossTitle}
                         </span>
                         <span className="deck-badge-amber rounded px-2 py-0.5 font-mono">
@@ -268,7 +269,7 @@ const ChapterCard = memo(function ChapterCard({
                       />
                       <div className="min-w-0 space-y-0.5">
                         <p className="inline-flex items-center gap-1.5 font-deck text-sm font-bold">
-                          <Trophy className="h-3.5 w-3.5 text-[var(--accent-amber-strong)]" aria-hidden="true" />
+                          <ArchiveTrophyIcon className="h-3.5 w-3.5 text-[var(--accent-amber-strong)]" aria-hidden={true} />
                           {title}
                         </p>
                         <p className="text-[var(--text-secondary)]">
@@ -344,6 +345,36 @@ export function StoryCampaignsView({
     () => STORY_CHAPTERS.filter((c) => c.saga === activeSaga),
     [activeSaga],
   );
+
+  const completedSagas = useMemo(() => {
+    const done = new Set<CampaignSagaId>();
+    for (const tab of SAGA_TABS) {
+      if (tab.id === 'character-quests') {
+        if (CHARACTER_QUESTS.every((q) => Boolean(checked[q.id]))) done.add(tab.id);
+      } else {
+        const list = STORY_CHAPTERS.filter((c) => c.saga === tab.id);
+        if (list.length > 0 && list.every((c) => Boolean(checked[c.id]))) done.add(tab.id);
+      }
+    }
+    return done;
+  }, [checked]);
+
+  const nextActiveChapter = useMemo(() => {
+    if (activeSaga === 'character-quests') {
+      const nextQ = CHARACTER_QUESTS.find((q) => !checked[q.id]);
+      return nextQ
+        ? { id: nextQ.id, eyebrow: nextQ.character, title: nextQ.title }
+        : null;
+    }
+    const nextCh = sagaChapters.find((c) => !checked[c.id]);
+    return nextCh
+      ? {
+          id: nextCh.id,
+          eyebrow: `${nextCh.sagaLabel} · Ch. ${nextCh.chapterNumber}`,
+          title: safeTitle(nextCh.title, nextCh.spoilerSafeTitle, spoilerSafe),
+        }
+      : null;
+  }, [activeSaga, sagaChapters, checked, spoilerSafe]);
 
   const checkedForHide = hideCompleted ? checked : null;
 
@@ -421,15 +452,58 @@ export function StoryCampaignsView({
     <div className="space-y-4">
       <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
         <p className="deck-module-line">
-          <span className="deck-badge-teal px-2 py-0.5">C1</span>
+          <span className="deck-badge-teal inline-flex items-center gap-1 px-2 py-0.5">
+            <StoryCampaignIcon className="h-3.5 w-3.5" aria-hidden={true} />
+            C1
+          </span>
           <span>Multi-Timeline Story Archive · 7 Sagas (42 Chapters) + 5 Character Quests</span>
         </p>
-        <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
-          Compilation Story Campaigns
-        </h1>
-        <p className="text-sm text-[var(--text-secondary)]">
-          Story Quests cost <strong>0 Stamina</strong>. Use <strong>Story Party</strong> on first clear for bonus Blue Crystals, or switch to <strong>Free Party</strong> to bypass tough forced-character walls and re-clear later. Every chapter embeds its bosses and mapped Steam Achievements right inside the card.
-        </p>
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-center">
+          <div className="min-w-0 space-y-2">
+            <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
+              Compilation Story Campaigns
+            </h1>
+            <p className="text-sm text-[var(--text-secondary)]">
+              Story Quests cost <strong>0 Stamina</strong>. Use <strong>Story Party</strong> on first clear for bonus Blue Crystals, or switch to <strong>Free Party</strong> to bypass tough forced-character walls and re-clear later. Every chapter embeds its bosses and mapped Steam Achievements right inside the card.
+            </p>
+          </div>
+          <div className="ec-briefing-rail flex min-w-0 items-center justify-between gap-3 p-3">
+            <div className="min-w-0 space-y-0.5">
+              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-amber-strong)]">
+                {nextActiveChapter ? 'NEXT' : 'CLEAR'}
+              </p>
+              {nextActiveChapter ? (
+                <>
+                  <p className="truncate font-mono text-[11px] text-[var(--accent-teal-strong)]">
+                    {nextActiveChapter.eyebrow}
+                  </p>
+                  <p className="truncate font-deck text-sm font-bold text-[var(--text-primary)]">
+                    {nextActiveChapter.title}
+                  </p>
+                </>
+              ) : (
+                <p className="font-deck text-sm font-bold text-[var(--accent-teal-strong)]">
+                  Timeline Complete
+                </p>
+              )}
+            </div>
+            {nextActiveChapter && (
+              <button
+                type="button"
+                onClick={() => {
+                  cancelFocusRef.current?.();
+                  setForcedVisibleId(nextActiveChapter.id);
+                  cancelFocusRef.current = scheduleAnchorFocus(nextActiveChapter.id, () => {
+                    cancelFocusRef.current = null;
+                  });
+                }}
+                className="deck-btn-primary deck-touch shrink-0 px-3 text-xs"
+              >
+                Select
+              </button>
+            )}
+          </div>
+        </div>
       </header>
 
       {/* Multi-Timeline Saga Switcher */}
@@ -440,6 +514,7 @@ export function StoryCampaignsView({
       >
         {SAGA_TABS.map((tab, index) => {
           const selected = activeSaga === tab.id;
+          const sagaCleared = completedSagas.has(tab.id);
           return (
             <button
               key={tab.id}
@@ -460,6 +535,11 @@ export function StoryCampaignsView({
               </span>
               <span className="hidden sm:inline">{tab.label}</span>
               <span className="sm:hidden">{tab.shortLabel}</span>
+              {sagaCleared && (
+                <span className="deck-badge-teal px-1 py-0.5 font-mono text-[9px] font-bold tracking-wider">
+                  CLEAR
+                </span>
+              )}
             </button>
           );
         })}

@@ -1,10 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <path d="M8 1H63V56L56 63H1V8Z" fill="#121726" stroke="#22d3ee" stroke-width="2"/>
-  <path d="M32 8L56 32L32 56L8 32Z" fill="none" stroke="#a855f7" stroke-width="2"/>
-  <g fill="none" stroke-width="2.5">
-    <path d="M32 26L38 32L32 38L26 32Z" stroke="#22d3ee"/>
-    <circle cx="32" cy="18" r="4" stroke="#f59e0b"/>
-    <path d="M19 28L23 35H15Z" stroke="#22d3ee"/>
-    <path d="M42 28L48 34M48 28L42 34" stroke="#e9d5ff"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="ec-teal" x1="8" y1="8" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#67e8f9"/>
+      <stop offset="55%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="ec-amber" x1="24" y1="10" x2="58" y2="38" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#22d3ee"/>
+    </linearGradient>
+  </defs>
+  <!-- Dark-graphite chamfered octagonal command frame -->
+  <path d="M12 2H52L62 12V52L52 62H12L2 52V12L12 2Z" fill="#0d131f" stroke="#22d3ee" stroke-width="2.2"/>
+  <path d="M14 5H50L59 14V50L50 59H14L5 50V14L14 5Z" stroke="#334b6b" stroke-width="1"/>
+  <!-- Fractured Mako-Crystal Meteor body -->
+  <path d="M27 11L39 16L44 28L37 44L23 50L13 40L12 24L27 11Z" fill="url(#ec-teal)" fill-opacity="0.28" stroke="url(#ec-teal)" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Splitting luminous teal & amber glass shards -->
+  <path d="M39 16L57 10L47 23L39 16Z" fill="url(#ec-amber)" fill-opacity="0.85"/>
+  <path d="M44 28L59 25L49 36L44 28Z" fill="#22d3ee" fill-opacity="0.72"/>
+  <path d="M37 44L53 45L41 53L37 44Z" fill="#f59e0b" fill-opacity="0.65"/>
+  <!-- Razor Mako horizon slash -->
+  <path d="M8 34.5L56 30.5" stroke="#67e8f9" stroke-width="2" stroke-linecap="round"/>
+  <!-- Central geometric diamond core -->
+  <path d="M28 19L38 30L28 41L18 30L28 19Z" fill="#0d131f" fill-opacity="0.9" stroke="#67e8f9" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M28 24L33.2 30L28 36L22.8 30L28 24Z" fill="#f59e0b"/>
 </svg>

@@ -9,26 +9,39 @@ import {
   type ComponentType,
 } from 'react';
 import {
-  Archive,
-  BookOpen,
   Cloud,
-  Compass,
   Download,
   Eye,
   EyeOff,
-  Flame,
-  LayoutDashboard,
   Moon,
   Search,
-  ShieldAlert,
   Sun,
-  Swords,
-  Trophy,
 } from 'lucide-react';
-import { getProgressSummary } from './data/progressIds';
+import {
+  STORY_AC_IDS,
+  STORY_BC_IDS,
+  STORY_CC_IDS,
+  STORY_DOC_IDS,
+  STORY_FF7_IDS,
+  STORY_FS1_IDS,
+  STORY_FS2_IDS,
+  countChecked,
+  getProgressSummary,
+} from './data/progressIds';
 import { useGuideProgress } from './hooks/useGuideProgress';
 import type { SearchRecord } from './lib/search';
 import type { ActiveView, CampaignSagaId, SyncStatus } from './types/guide';
+import { GameEmblemMark } from './components/ui/GameEmblem';
+import {
+  ArchiveTrophyIcon,
+  BattleTowerIcon,
+  ChocoboFeatherIcon,
+  HolocronShardIcon,
+  OverboostArmoryIcon,
+  SigilClusterIcon,
+  StoryCampaignIcon,
+  TacticalReticleIcon,
+} from './components/ui/GameIcons';
 import type { NavigationRequest } from './components/ui/tabListNav';
 
 const SyncConflictModal = lazy(() =>
@@ -75,13 +88,66 @@ interface StationItem {
 }
 
 const STATIONS: readonly StationItem[] = [
-  { id: 'hub', code: 'C0', label: 'Command Hub', shortLabel: 'Hub', icon: LayoutDashboard },
-  { id: 'campaigns', code: 'C1', label: 'Story Campaigns', shortLabel: 'Story', icon: BookOpen },
-  { id: 'endgame', code: 'C2', label: 'Summons, Towers & Dungeons', shortLabel: 'Endgame', icon: Flame },
-  { id: 'expeditions', code: 'C3', label: 'Expeditions & Roster', shortLabel: 'Roster', icon: Compass },
-  { id: 'bestiary', code: 'C4', label: 'Bestiary & Boss Matrix', shortLabel: 'Bestiary', icon: ShieldAlert },
-  { id: 'armory', code: 'C5', label: 'Armory, Materia & Exchanges', shortLabel: 'Armory', icon: Swords },
-  { id: 'achievements', code: 'C6', label: 'Steam Achievements & Archive', shortLabel: 'Steam', icon: Trophy },
+  { id: 'hub', code: 'C0', label: 'Command Hub', shortLabel: 'Hub', icon: HolocronShardIcon },
+  { id: 'campaigns', code: 'C1', label: 'Story Campaigns', shortLabel: 'Story', icon: StoryCampaignIcon },
+  { id: 'endgame', code: 'C2', label: 'Summons, Towers & Dungeons', shortLabel: 'Endgame', icon: BattleTowerIcon },
+  { id: 'expeditions', code: 'C3', label: 'Expeditions & Roster', shortLabel: 'Roster', icon: ChocoboFeatherIcon },
+  { id: 'bestiary', code: 'C4', label: 'Bestiary & Boss Matrix', shortLabel: 'Bestiary', icon: SigilClusterIcon },
+  { id: 'armory', code: 'C5', label: 'Armory, Materia & Exchanges', shortLabel: 'Armory', icon: OverboostArmoryIcon },
+  { id: 'achievements', code: 'C6', label: 'Steam Achievements & Archive', shortLabel: 'Steam', icon: ArchiveTrophyIcon },
+];
+
+interface EraStripItem {
+  readonly code: string;
+  readonly title: string;
+  readonly primarySaga: CampaignSagaId;
+  readonly matchedSagas: readonly CampaignSagaId[];
+  readonly ids: readonly string[];
+}
+
+const ERA_CAMPAIGNS: readonly EraStripItem[] = [
+  {
+    code: 'FFVII',
+    title: 'Final Fantasy VII (13 Chapters)',
+    primarySaga: 'ff7',
+    matchedSagas: ['ff7'],
+    ids: STORY_FF7_IDS,
+  },
+  {
+    code: 'CC',
+    title: 'Crisis Core -FFVII- (8 Chapters)',
+    primarySaga: 'cc',
+    matchedSagas: ['cc'],
+    ids: STORY_CC_IDS,
+  },
+  {
+    code: 'FS1',
+    title: 'The First Soldier Ep. I (8 Chapters)',
+    primarySaga: 'fs1',
+    matchedSagas: ['fs1'],
+    ids: STORY_FS1_IDS,
+  },
+  {
+    code: 'FS2',
+    title: 'The First Soldier Ep. II (6 Chapters)',
+    primarySaga: 'fs2',
+    matchedSagas: ['fs2'],
+    ids: STORY_FS2_IDS,
+  },
+  {
+    code: 'AC',
+    title: 'Advent Children (1 Chapter)',
+    primarySaga: 'ac',
+    matchedSagas: ['ac'],
+    ids: STORY_AC_IDS,
+  },
+  {
+    code: 'DoC/BC',
+    title: 'Dirge of Cerberus (3) & Before Crisis (3) — click again to alternate DoC / BC',
+    primarySaga: 'doc',
+    matchedSagas: ['doc', 'bc'],
+    ids: [...STORY_DOC_IDS, ...STORY_BC_IDS],
+  },
 ];
 
 type OverlayKind = 'none' | 'search' | 'backup' | 'auth';
@@ -109,7 +175,16 @@ export function App() {
   const prevModalOpenRef = useRef(false);
 
   const summary = useMemo(() => getProgressSummary(state.checked), [state.checked]);
-  const { theme, spoilerSafe } = state.preferences;
+  const eraProgress = useMemo(
+    () =>
+      ERA_CAMPAIGNS.map((era) => ({
+        ...era,
+        done: countChecked(state.checked, era.ids),
+        total: era.ids.length,
+      })),
+    [state.checked],
+  );
+  const { theme, spoilerSafe, activeSaga } = state.preferences;
 
   const effectiveOverlay: OverlayKind = conflict ? 'none' : overlay;
   const isModalOpen = effectiveOverlay !== 'none' || Boolean(conflict);
@@ -161,7 +236,7 @@ export function App() {
       const viewChanged = view !== activeView;
       if (saga) setActiveSaga(saga);
       setActiveView(view);
-      if (anchorId) {
+      if (anchorId || (view === 'campaigns' && saga)) {
         setPendingNav({ view, anchorId, saga, nonce: Date.now() });
       } else {
         setPendingNav(null);
@@ -216,29 +291,24 @@ export function App() {
       <header aria-label="Ever Crisis Command Deck Header" className="deck-chrome sticky top-0 z-30">
         <div className="deck-masthead mx-auto grid max-w-7xl items-center gap-2 px-3 py-2.5 sm:px-5 lg:gap-3">
           <div className="flex min-w-0 items-center gap-2.5">
-            <svg
-              aria-hidden="true"
-              focusable="false"
-              viewBox="0 0 44 44"
-              fill="none"
-              className="deck-brand-mark h-11 w-11 shrink-0"
-            >
-              <path d="M22 4L40 22L22 40L4 22Z" stroke="var(--signal-violet)" />
-              <g strokeWidth="1.8">
-                <circle cx="22" cy="12" r="2.75" stroke="var(--signal-amber)" />
-                <path d="M12 18L15.5 24H8.5Z" stroke="currentColor" />
-                <path d="M29 18L35 24M35 18L29 24" stroke="var(--accent-violet-strong)" />
-                <path d="M22 18L26 22L22 26L18 22Z" stroke="currentColor" />
-              </g>
-              <path d="M18 31H26M20 34H24" stroke="currentColor" />
-            </svg>
+            <span className="deck-brand-mark h-11 w-11 shrink-0">
+              <GameEmblemMark className="h-10 w-10" />
+            </span>
             <div className="min-w-0">
-              <p className="font-deck text-base font-bold leading-tight sm:text-lg sm:leading-tight">FFVII: Ever Crisis</p>
+              <p className="font-deck text-base font-bold leading-tight tracking-wide sm:text-lg sm:leading-tight">
+                FFVII: EVER CRISIS
+              </p>
               <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="hidden font-mono text-[11px] uppercase tracking-wider text-[var(--text-muted)] min-[420px]:inline">Command Deck</span>
-                <span className="deck-badge-amber inline-flex items-center gap-1 px-1.5 py-0.5 font-mono text-[10px] font-medium">
-                  <Archive className="h-3 w-3" aria-hidden="true" />
+                <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)] min-[420px]:inline">
+                  Tactical Deck
+                </span>
+                <span className="deck-badge-amber inline-flex items-center gap-1 px-1.5 py-0.5 font-mono text-[10px] font-semibold">
+                  <span className="ec-diamond-pip" aria-hidden="true" />
                   VER 4.0.10
+                </span>
+                <span className="ec-chamfer ec-telemetry-pill hidden items-center gap-1.5 px-2 py-0.5 font-mono text-[10px] font-semibold sm:inline-flex">
+                  <span className="text-[var(--accent-teal-strong)]">{summary.overallDone}/{summary.overallTotal}</span>
+                  <span>({summary.overallPercent}%)</span>
                 </span>
               </div>
             </div>
@@ -322,7 +392,7 @@ export function App() {
           </div>
         </div>
 
-        <nav aria-label="Command Deck Stations" className="border-t border-[var(--border-control)] bg-[var(--bg-card)]">
+        <nav aria-label="Command Deck Stations" className="border-t border-[var(--border-subtle)] bg-[var(--bg-card)]">
           <div className="deck-station-strip mx-auto flex max-w-7xl items-stretch gap-1.5 overflow-x-auto px-3 py-2 sm:px-5">
             {STATIONS.map((station) => {
               const Icon = station.icon;
@@ -336,10 +406,51 @@ export function App() {
                   onClick={() => navigateTo(station.id)}
                   className="deck-station deck-touch"
                 >
+                  <TacticalReticleIcon className="deck-station-reticle h-3 w-3" aria-hidden={true} />
                   <Icon className="deck-station-icon h-4 w-4" aria-hidden={true} />
                   <span className="deck-station-code font-mono text-[10px] leading-none">{station.code}</span>
                   <span className="deck-station-label font-deck text-sm font-bold leading-tight">{station.shortLabel}</span>
                   <span className="deck-station-readout font-mono text-[11px]">{stationBadge(station.id)}</span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+
+        <nav aria-label="6-Era Compilation Campaign Strip" className="ec-era-bar">
+          <div className="ec-era-strip mx-auto flex max-w-7xl items-center gap-1.5 overflow-x-auto px-3 py-1.5 sm:px-5">
+            <span className="hidden shrink-0 items-center gap-1.5 pr-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)] md:inline-flex">
+              <TacticalReticleIcon className="h-3 w-3 text-[var(--accent-teal)]" aria-hidden={true} />
+              6-ERA TIMELINE
+            </span>
+            {eraProgress.map((era) => {
+              const isEraActive = activeView === 'campaigns' && era.matchedSagas.includes(activeSaga);
+              const isComplete = era.done === era.total;
+              const nextSaga: CampaignSagaId =
+                era.matchedSagas.length > 1 && isEraActive && activeSaga === era.matchedSagas[0]
+                  ? era.matchedSagas[1]!
+                  : era.primarySaga;
+              return (
+                <button
+                  key={era.code}
+                  type="button"
+                  title={era.title}
+                  aria-current={isEraActive ? 'true' : undefined}
+                  data-complete={isComplete ? 'true' : undefined}
+                  onClick={() => navigateTo('campaigns', undefined, nextSaga)}
+                  className="ec-era-chip"
+                >
+                  <span className="ec-era-dot" aria-hidden="true" />
+                  <span className="font-deck text-xs font-bold tracking-wider">{era.code}</span>
+                  {isComplete ? (
+                    <span className="font-mono text-[10px] font-semibold tracking-wider text-[var(--accent-teal-strong)]">
+                      CLEAR
+                    </span>
+                  ) : (
+                    <span className="font-mono text-[10px] text-[var(--text-muted)]">
+                      {era.done}/{era.total}
+                    </span>
+                  )}
                 </button>
               );
             })}

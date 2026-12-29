@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ChevronDown, Compass, Flame, KeyRound, ShieldAlert, Trophy } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
+import { ChevronDown, KeyRound } from 'lucide-react';
 import { STEAM_ACHIEVEMENTS } from '../../data/achievementsAndLabels';
 import { BESTIARY } from '../../data/bestiaryArmoryAndShops';
 import { BATTLE_TOWERS, CRISIS_DUNGEONS, SUMMON_TRIALS } from '../../data/endgameAndExpeditions';
@@ -7,6 +7,13 @@ import { useGuideProgress } from '../../hooks/useGuideProgress';
 import { redactSpoilers, safeTitle } from '../../lib/spoiler';
 import { foldSearch, matchesFoldedTokens, tokenizeQuery } from '../../lib/textSearch';
 import { DeckCheckbox } from '../ui/DeckCheckbox';
+import {
+  ArchiveTrophyIcon,
+  BattleTowerIcon,
+  CrisisTranceIcon,
+  SigilClusterIcon,
+  SummonPactIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import {
@@ -17,10 +24,14 @@ import {
 } from '../ui/tabListNav';
 
 type EndgameTab = 'summons' | 'towers' | 'dungeons';
-const ENDGAME_TABS: readonly { id: EndgameTab; label: string }[] = [
-  { id: 'summons', label: 'Summon Trials (10)' },
-  { id: 'towers', label: 'Battle Towers (12)' },
-  { id: 'dungeons', label: 'Crisis Dungeons (21)' },
+const ENDGAME_TABS: readonly {
+  id: EndgameTab;
+  label: string;
+  icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
+}[] = [
+  { id: 'summons', label: 'Summon Trials (10)', icon: SummonPactIcon },
+  { id: 'towers', label: 'Battle Towers (12)', icon: BattleTowerIcon },
+  { id: 'dungeons', label: 'Crisis Dungeons (21)', icon: CrisisTranceIcon },
 ];
 const ENDGAME_TAB_IDS: readonly EndgameTab[] = ENDGAME_TABS.map((t) => t.id);
 const HEADING_ID = 'endgame-heading';
@@ -165,7 +176,10 @@ export function EndgameTrialsView({
     <div className="space-y-4">
       <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
         <p className="deck-module-line">
-          <span className="deck-badge-teal px-2 py-0.5">C2</span>
+          <span className="deck-badge-teal inline-flex items-center gap-1 px-2 py-0.5">
+            <BattleTowerIcon className="h-3.5 w-3.5" aria-hidden={true} />
+            C2
+          </span>
           <span>Permanent Solo Endgame · Summons, Towers &amp; Crisis Dungeons</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
@@ -179,6 +193,7 @@ export function EndgameTrialsView({
       <div role="tablist" aria-label="Endgame sections" className="deck-tab-tray flex flex-wrap gap-1.5 p-2.5">
         {ENDGAME_TABS.map((tab) => {
           const selected = activeTab === tab.id;
+          const TabIcon = tab.icon;
           return (
             <button
               key={tab.id}
@@ -190,8 +205,9 @@ export function EndgameTrialsView({
               tabIndex={selected ? 0 : -1}
               onClick={() => selectTab(tab.id)}
               onKeyDown={(e) => handleTabListKeyDown(e, ENDGAME_TAB_IDS, activeTab, selectTab, 'endgame')}
-              className={`deck-tab deck-touch px-3.5 ${selected ? 'deck-btn-active' : 'deck-btn-ghost'}`}
+              className={`deck-tab deck-touch inline-flex items-center gap-1.5 px-3.5 ${selected ? 'deck-btn-active' : 'deck-btn-ghost'}`}
             >
+              <TabIcon className="h-4 w-4 shrink-0" aria-hidden={true} />
               {tab.label}
             </button>
           );
@@ -246,7 +262,7 @@ export function EndgameTrialsView({
                           <span className="deck-badge-teal rounded px-2 py-0.5">{s.element}</span>
                         </div>
                         <h2 className="inline-flex items-center gap-1.5 font-deck text-lg font-bold">
-                          <Flame className="h-4 w-4 text-[var(--accent-attack-strong)]" aria-hidden="true" />
+                          <SummonPactIcon className="h-4 w-4 text-[var(--accent-attack-strong)]" aria-hidden={true} />
                           {s.name}
                         </h2>
                       </div>
@@ -377,7 +393,7 @@ export function EndgameTrialsView({
                   {achs.length > 0 && (
                     <div className="deck-inset space-y-1.5 p-2.5">
                       <p className="inline-flex items-center gap-1.5 font-deck text-xs font-bold text-[var(--accent-amber-strong)]">
-                        <Trophy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArchiveTrophyIcon className="h-3.5 w-3.5" aria-hidden={true} />
                         Steam Achievements
                       </p>
                       {achs.map((ach) => (
@@ -428,7 +444,7 @@ export function EndgameTrialsView({
                   </div>
                   {d.summonMissionLink && (
                     <p className="deck-badge-amber inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-semibold">
-                      <ShieldAlert className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                      <SigilClusterIcon className="h-3.5 w-3.5 shrink-0" aria-hidden={true} />
                       {d.summonMissionLink}
                     </p>
                   )}
@@ -449,7 +465,7 @@ export function EndgameTrialsView({
                   <details className="deck-holocron group text-xs">
                     <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-deck font-bold text-[var(--accent-violet-strong)] [&::-webkit-details-marker]:hidden">
                       <span className="inline-flex items-center gap-1.5">
-                        <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        <CrisisTranceIcon className="h-3.5 w-3.5 shrink-0" aria-hidden={true} />
                         Optimal VH S+ Route &amp; Trance Picks ({d.optimalVhRoute.length} steps)
                       </span>
                       <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-secondary)] group-open:rotate-180" aria-hidden="true" />

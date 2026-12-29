@@ -1,5 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { FlaskConical, Package, Store, Swords } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import {
   MATERIA_RECIPES,
   MATERIA_SYNTH_RULES,
@@ -12,17 +11,27 @@ import { redactSpoilers } from '../../lib/spoiler';
 import { foldSearch, matchesFoldedTokens, tokenizeQuery } from '../../lib/textSearch';
 import type { MateriaRecipeEntry, WeaponReferenceEntry } from '../../types/guide';
 import { LoadoutAndOverboostSvg } from '../svg/LoadoutAndOverboostSvg';
+import {
+  ExchangeChipIcon,
+  MateriaOrbIcon,
+  MaterialPrismIcon,
+  OverboostArmoryIcon,
+} from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import { handleTabListKeyDown, scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
 import { RAbilityCalculator } from './RAbilityCalculator';
 
 type ArmoryTab = 'weapons' | 'materia' | 'shops' | 'materials';
-const ARMORY_TABS: readonly { id: ArmoryTab; label: string }[] = [
-  { id: 'weapons', label: `Permanent Weapons (${WEAPONS_REFERENCE.length})` },
-  { id: 'materia', label: `Materia Synthesis (${MATERIA_RECIPES.length})` },
-  { id: 'shops', label: `Exchanges & Idle (${SHOPS_AND_EXCHANGES.length})` },
-  { id: 'materials', label: `Upgrade Materials (${UPGRADE_MATERIALS.length})` },
+const ARMORY_TABS: readonly {
+  id: ArmoryTab;
+  label: string;
+  icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
+}[] = [
+  { id: 'weapons', label: `Permanent Weapons (${WEAPONS_REFERENCE.length})`, icon: OverboostArmoryIcon },
+  { id: 'materia', label: `Materia Synthesis (${MATERIA_RECIPES.length})`, icon: MateriaOrbIcon },
+  { id: 'shops', label: `Exchanges & Idle (${SHOPS_AND_EXCHANGES.length})`, icon: ExchangeChipIcon },
+  { id: 'materials', label: `Upgrade Materials (${UPGRADE_MATERIALS.length})`, icon: MaterialPrismIcon },
 ];
 const ARMORY_TAB_IDS: readonly ArmoryTab[] = ARMORY_TABS.map((t) => t.id);
 const HEADING_ID = 'armory-heading';
@@ -190,7 +199,10 @@ export function ArmoryMateriaView({
     <div className="space-y-4">
       <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
         <p className="deck-module-line">
-          <span className="deck-badge-teal px-2 py-0.5">C5</span>
+          <span className="deck-badge-teal inline-flex items-center gap-1 px-2 py-0.5">
+            <OverboostArmoryIcon className="h-3.5 w-3.5" aria-hidden={true} />
+            C5
+          </span>
           <span>Loadout Architecture · Permanent Weapons, Materia Forge &amp; Exchanges</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
@@ -215,6 +227,7 @@ export function ArmoryMateriaView({
       <div role="tablist" aria-label="Armory reference directories" className="deck-tab-tray flex flex-wrap gap-1.5 p-2.5">
         {ARMORY_TABS.map((tab) => {
           const selected = activeTab === tab.id;
+          const TabIcon = tab.icon;
           return (
             <button
               key={tab.id}
@@ -226,8 +239,9 @@ export function ArmoryMateriaView({
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveTab(tab.id)}
               onKeyDown={(e) => handleTabListKeyDown(e, ARMORY_TAB_IDS, activeTab, setActiveTab, 'armory')}
-              className={`deck-tab deck-touch px-3.5 ${selected ? 'deck-btn-active' : 'deck-btn-ghost'}`}
+              className={`deck-tab deck-touch inline-flex items-center gap-1.5 px-3.5 ${selected ? 'deck-btn-active' : 'deck-btn-ghost'}`}
             >
+              <TabIcon className="h-4 w-4 shrink-0" aria-hidden={true} />
               {tab.label}
             </button>
           );
@@ -316,7 +330,7 @@ export function ArmoryMateriaView({
                         {w.sigilNote && <span className="deck-badge-teal rounded px-2 py-0.5 font-bold">{w.sigilNote}</span>}
                       </div>
                       <h2 className="inline-flex items-center gap-1.5 font-deck text-base font-bold">
-                        <Swords className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden="true" />
+                        <OverboostArmoryIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
                         {w.name}
                       </h2>
                     </div>
@@ -362,7 +376,7 @@ export function ArmoryMateriaView({
           <>
             <section className="deck-card deck-module space-y-3 p-4 text-xs">
               <h2 className="inline-flex items-center gap-2 font-deck text-base font-bold text-[var(--accent-teal-strong)]">
-                <FlaskConical className="h-4 w-4" aria-hidden="true" />
+                <MateriaOrbIcon className="h-4 w-4" aria-hidden={true} />
                 Materia Synthesis Rules, Catalysts &amp; Sub-Stat Roll Ranges
               </h2>
               <p className="text-[var(--text-secondary)]">
@@ -443,7 +457,7 @@ export function ArmoryMateriaView({
               <article key={s.id} id={s.id} aria-label={s.name} tabIndex={-1} className="deck-card space-y-2 p-4 text-xs">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h2 className="inline-flex items-center gap-1.5 font-deck text-base font-bold">
-                    <Store className="h-4 w-4 text-[var(--accent-amber-strong)]" aria-hidden="true" />
+                    <ExchangeChipIcon className="h-4 w-4 text-[var(--accent-amber-strong)]" aria-hidden={true} />
                     {s.name}
                   </h2>
                   <span className="deck-badge-amber rounded px-2 py-0.5 font-mono">{s.currency}</span>
@@ -471,7 +485,7 @@ export function ArmoryMateriaView({
               <article key={u.id} id={u.id} aria-label={u.name} tabIndex={-1} className="deck-card space-y-2 p-4 text-xs">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <h2 className="inline-flex items-center gap-1.5 font-deck text-base font-bold">
-                    <Package className="h-4 w-4 text-[var(--accent-defense-strong)]" aria-hidden="true" />
+                    <MaterialPrismIcon className="h-4 w-4 text-[var(--accent-defense-strong)]" aria-hidden={true} />
                     {u.name}
                   </h2>
                   <span className="deck-badge-defense rounded px-2 py-0.5 font-mono">

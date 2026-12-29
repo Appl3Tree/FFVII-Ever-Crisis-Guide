@@ -1,5 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Compass, Plane, Users } from 'lucide-react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType } from 'react';
 import { PLAYABLE_CHARACTERS } from '../../data/campaignsAndRoster';
 import { CHOCOBO_REGIONS, HIGHWIND_OVERVIEW, HIGHWIND_RELICS } from '../../data/endgameAndExpeditions';
 import { useGuideProgress } from '../../hooks/useGuideProgress';
@@ -7,6 +6,7 @@ import { redactSpoilers, safeTitle } from '../../lib/spoiler';
 import { foldSearch, matchesFoldedTokens, tokenizeQuery } from '../../lib/textSearch';
 import type { CharacterRole } from '../../types/guide';
 import { DeckCheckbox } from '../ui/DeckCheckbox';
+import { ChocoboFeatherIcon, HighwindHullIcon, RosterStreamIcon } from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
 import {
@@ -17,10 +17,14 @@ import {
 } from '../ui/tabListNav';
 
 type ExpTab = 'roster' | 'highwind' | 'chocobo';
-const EXP_TABS: readonly { id: ExpTab; label: string }[] = [
-  { id: 'roster', label: 'Playable Roster & Roles (16)' },
-  { id: 'highwind', label: 'Highwind Relics (14)' },
-  { id: 'chocobo', label: 'Chocobo Expeditions (21)' },
+const EXP_TABS: readonly {
+  id: ExpTab;
+  label: string;
+  icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
+}[] = [
+  { id: 'roster', label: 'Playable Roster & Roles (16)', icon: RosterStreamIcon },
+  { id: 'highwind', label: 'Highwind Relics (14)', icon: HighwindHullIcon },
+  { id: 'chocobo', label: 'Chocobo Expeditions (21)', icon: ChocoboFeatherIcon },
 ];
 const EXP_TAB_IDS: readonly ExpTab[] = EXP_TABS.map((t) => t.id);
 const HEADING_ID = 'expeditions-heading';
@@ -152,7 +156,10 @@ export function ExpeditionsRosterView({
     <div className="space-y-4">
       <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
         <p className="deck-module-line">
-          <span className="deck-badge-teal px-2 py-0.5">C3</span>
+          <span className="deck-badge-teal inline-flex items-center gap-1 px-2 py-0.5">
+            <ChocoboFeatherIcon className="h-3.5 w-3.5" aria-hidden={true} />
+            C3
+          </span>
           <span>Account Growth · 16 Heroes (Lv. 100), Highwind (Lv. 120) &amp; Chocobo Farms</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
@@ -166,6 +173,7 @@ export function ExpeditionsRosterView({
       <div role="tablist" aria-label="Growth sections" className="deck-tab-tray flex flex-wrap gap-1.5 p-2.5">
         {EXP_TABS.map((tab) => {
           const selected = activeTab === tab.id;
+          const TabIcon = tab.icon;
           return (
             <button
               key={tab.id}
@@ -177,8 +185,9 @@ export function ExpeditionsRosterView({
               tabIndex={selected ? 0 : -1}
               onClick={() => selectTab(tab.id)}
               onKeyDown={(e) => handleTabListKeyDown(e, EXP_TAB_IDS, activeTab, selectTab, 'exp')}
-              className={`deck-tab deck-touch px-3.5 ${selected ? 'deck-btn-active' : 'deck-btn-ghost'}`}
+              className={`deck-tab deck-touch inline-flex items-center gap-1.5 px-3.5 ${selected ? 'deck-btn-active' : 'deck-btn-ghost'}`}
             >
+              <TabIcon className="h-4 w-4 shrink-0" aria-hidden={true} />
               {tab.label}
             </button>
           );
@@ -261,7 +270,7 @@ export function ExpeditionsRosterView({
                         <span className="text-[var(--text-muted)]">{c.streamNodes} nodes</span>
                       </div>
                       <h2 className="inline-flex items-center gap-1.5 font-deck text-lg font-bold">
-                        <Users className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden="true" />
+                        <RosterStreamIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
                         {title}
                       </h2>
                     </div>
@@ -310,7 +319,7 @@ export function ExpeditionsRosterView({
           <>
             <section className="deck-card space-y-3 p-4">
               <h2 className="inline-flex items-center gap-2 font-deck text-base font-bold text-[var(--accent-defense-strong)]">
-                <Plane className="h-4 w-4" aria-hidden="true" />
+                <HighwindHullIcon className="h-4 w-4" aria-hidden={true} />
                 Highwind Ship Upgrade Priority &amp; Rare Enemies (Max {HIGHWIND_OVERVIEW.maxShipLevel})
               </h2>
               <p className="text-xs text-[var(--text-secondary)]">{HIGHWIND_OVERVIEW.passiveLoop}</p>
@@ -386,7 +395,7 @@ export function ExpeditionsRosterView({
                         {r.terrain}
                       </span>
                       <h2 className="inline-flex items-center gap-1.5 font-deck text-base font-bold">
-                        <Compass className="h-4 w-4 text-[var(--accent-amber-strong)]" aria-hidden="true" />
+                        <ChocoboFeatherIcon className="h-4 w-4 text-[var(--accent-amber-strong)]" aria-hidden={true} />
                         {r.name}
                       </h2>
                     </div>
