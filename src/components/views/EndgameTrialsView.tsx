@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Flame, KeyRound, ShieldAlert, Trophy } from 'lucide-react';
+import { ChevronDown, Compass, Flame, KeyRound, ShieldAlert, Trophy } from 'lucide-react';
 import { STEAM_ACHIEVEMENTS } from '../../data/achievementsAndLabels';
 import { BESTIARY } from '../../data/bestiaryArmoryAndShops';
 import { BATTLE_TOWERS, CRISIS_DUNGEONS, SUMMON_TRIALS } from '../../data/endgameAndExpeditions';
@@ -76,7 +76,12 @@ export function EndgameTrialsView({
       BATTLE_TOWERS.map((t) => ({
         entry: t,
         haystack: foldSearch(
-          redactSpoilers(`${t.name} ${t.towerGroup} ${t.floorTarget} ${t.restrictedRoster} ${t.keyBossAndMechanics}`, spoilerSafe),
+          redactSpoilers(
+            `${t.name} ${t.towerGroup} ${t.floorTarget} ${t.restrictedRoster} ${t.keyBossAndMechanics} ${t.milestoneFloors
+              .map((f) => `${f.floor} ${f.boss} ${f.affinityAndSigil} ${f.battleEffect} ${f.counterStrategy}`)
+              .join(' ')}`,
+            spoilerSafe,
+          ),
         ),
       })),
     [spoilerSafe],
@@ -87,7 +92,10 @@ export function EndgameTrialsView({
       CRISIS_DUNGEONS.map((d) => ({
         entry: d,
         haystack: foldSearch(
-          redactSpoilers(`${d.name} ${d.difficulties} ${d.summonMissionLink ?? ''} ${d.keyBossesAndSigils} ${d.notableRewards}`, spoilerSafe),
+          redactSpoilers(
+            `${d.name} ${d.difficulties} ${d.summonMissionLink ?? ''} ${d.initialTrance} ${d.elementAndSigilPriority} ${d.optimalVhRoute.join(' ')} ${d.sPlusTactics} ${d.keyBossesAndSigils} ${d.notableRewards}`,
+            spoilerSafe,
+          ),
         ),
       })),
     [spoilerSafe],
@@ -328,6 +336,40 @@ export function EndgameTrialsView({
                     <strong className="text-[var(--text-primary)]">Key Boss &amp; Mechanics: </strong>
                     <SpoilerText text={t.keyBossAndMechanics} spoilerSafe={spoilerSafe} allowReveal />
                   </p>
+                  <details className="deck-inset group text-xs" open={t.milestoneFloors.length > 1}>
+                    <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-deck font-bold text-[var(--accent-defense-strong)] [&::-webkit-details-marker]:hidden">
+                      <span>
+                        Floor-by-Floor Wall Telemetry ({t.milestoneFloors.map((f) => f.floor).join(' · ')})
+                      </span>
+                      <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-secondary)] group-open:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <ul className="space-y-2 border-t border-[var(--border-subtle)] p-2.5" role="list">
+                      {t.milestoneFloors.map((fl) => (
+                        <li key={fl.floor} className="deck-card space-y-1.5 p-2.5">
+                          <div className="flex flex-wrap items-center justify-between gap-1.5">
+                            <span className="inline-flex flex-wrap items-center gap-1.5 font-deck font-bold">
+                              <span className="deck-badge-amber rounded px-1.5 py-0.5 font-mono text-[11px]">{fl.floor}</span>
+                              <SpoilerText text={fl.boss} spoilerSafe={spoilerSafe} />
+                            </span>
+                            {fl.recommendedPower && (
+                              <span className="font-mono text-[11px] text-[var(--text-muted)]">{fl.recommendedPower}</span>
+                            )}
+                          </div>
+                          <p className="font-mono text-[11px] text-[var(--accent-teal-strong)]">
+                            <SpoilerText text={fl.affinityAndSigil} spoilerSafe={spoilerSafe} />
+                          </p>
+                          <p className="text-[var(--text-secondary)]">
+                            <strong className="text-[var(--text-primary)]">Battle Effect: </strong>
+                            <SpoilerText text={fl.battleEffect} spoilerSafe={spoilerSafe} />
+                          </p>
+                          <p className="text-[var(--text-secondary)]">
+                            <strong className="text-[var(--text-primary)]">Counter: </strong>
+                            <SpoilerText text={fl.counterStrategy} spoilerSafe={spoilerSafe} allowReveal />
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </details>
                   <p className="text-xs text-[var(--text-secondary)]">
                     <strong className="text-[var(--text-primary)]">Rewards: </strong>
                     {t.rewards}
@@ -361,12 +403,12 @@ export function EndgameTrialsView({
             <div className="deck-callout-defense flex items-start gap-2.5 p-3 text-xs sm:text-sm">
               <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-defense-strong)]" aria-hidden="true" />
               <p>
-                <strong>Crisis Dungeon Key Rules:</strong> Unlocks after Midgar Falls <strong>B10F</strong>. Each run uses <strong>1 Dungeon Key</strong> (max 6 held; 3 replenished every Monday 05:00 JST / Sunday 20:00 UTC). Clearing at <strong>S+ Rank</strong> claims all lower rank rewards (F–S+) at once. Dungeons #1–#11 also have free-entry <strong>Another Dungeons</strong> awarding Draw Tickets.
+                <strong>Crisis Dungeon Key &amp; S+ Rules:</strong> Unlocks after Midgar Falls <strong>B10F</strong>. Each attempt consumes <strong>1 Dungeon Key</strong> even on defeat (max 6 held; +3 every Monday 05:00 JST / Sunday 20:00 UTC). Clearing at <strong>S+ Rank</strong> claims all F–S+ rank tiers simultaneously — pack <strong>Summon Charges</strong>, elemental <strong>Cocktails</strong>, and <strong>Tents/Elixirs</strong> to protect max HP. Dungeons <strong>#1–#11</strong> also feature key-free <strong>Another (Criterion) Dungeons</strong>; <strong>#15–#21</strong> are Hard / Very Hard only.
               </p>
             </div>
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-3 lg:grid-cols-2">
               {visibleDungeons.map((d) => (
-                <article key={d.id} id={d.id} tabIndex={-1} className="deck-card space-y-2.5 p-4">
+                <article key={d.id} id={d.id} tabIndex={-1} className="deck-card space-y-3 p-4">
                   <div className="flex items-start gap-2">
                     <DeckCheckbox
                       id={`${d.id}-check`}
@@ -390,9 +432,46 @@ export function EndgameTrialsView({
                       {d.summonMissionLink}
                     </p>
                   )}
+
+                  <dl className="grid gap-2 text-xs sm:grid-cols-2">
+                    <div className="deck-inset p-2.5">
+                      <dt className="font-semibold text-[var(--text-primary)]">Initial Trance (VH)</dt>
+                      <dd className="mt-0.5 font-mono text-[var(--accent-violet-strong)]">{d.initialTrance}</dd>
+                    </div>
+                    <div className="deck-inset p-2.5">
+                      <dt className="font-semibold text-[var(--text-primary)]">Element &amp; Sigil Priority</dt>
+                      <dd className="mt-0.5 font-mono text-[var(--accent-teal-strong)]">
+                        <SpoilerText text={d.elementAndSigilPriority} spoilerSafe={spoilerSafe} />
+                      </dd>
+                    </div>
+                  </dl>
+
+                  <details className="deck-holocron group text-xs">
+                    <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-deck font-bold text-[var(--accent-violet-strong)] [&::-webkit-details-marker]:hidden">
+                      <span className="inline-flex items-center gap-1.5">
+                        <Compass className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                        Optimal VH S+ Route &amp; Trance Picks ({d.optimalVhRoute.length} steps)
+                      </span>
+                      <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-secondary)] group-open:rotate-180" aria-hidden="true" />
+                    </summary>
+                    <div className="space-y-2 border-t border-[var(--border-subtle)] p-3">
+                      <ol className="space-y-1 text-[var(--text-primary)]">
+                        {d.optimalVhRoute.map((step) => (
+                          <li key={step}>
+                            <SpoilerText text={step} spoilerSafe={spoilerSafe} allowReveal />
+                          </li>
+                        ))}
+                      </ol>
+                      <p className="border-t border-[var(--border-subtle)] pt-2 text-[var(--text-secondary)]">
+                        <strong className="text-[var(--text-primary)]">S+ Loadout &amp; Tactics: </strong>
+                        <SpoilerText text={d.sPlusTactics} spoilerSafe={spoilerSafe} allowReveal />
+                      </p>
+                    </div>
+                  </details>
+
                   <p className="text-xs text-[var(--text-secondary)]">
                     <strong className="text-[var(--text-primary)]">Bosses &amp; Sigils: </strong>
-                    {d.keyBossesAndSigils}
+                    <SpoilerText text={d.keyBossesAndSigils} spoilerSafe={spoilerSafe} allowReveal />
                   </p>
                   <p className="text-xs text-[var(--text-secondary)]">
                     <strong className="text-[var(--text-primary)]">Key Rewards: </strong>

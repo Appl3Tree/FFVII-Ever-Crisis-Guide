@@ -162,6 +162,25 @@ const ChapterCard = memo(function ChapterCard({
         ))}
       </ol>
 
+      {/* Inline Boss Sigil Priority & Tactical Checklist */}
+      <div className="deck-holocron space-y-2.5 p-3 text-xs">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="font-deck text-sm font-bold text-[var(--accent-violet-strong)]">
+            Boss Sigil Priority &amp; Tactical Checklist
+          </p>
+          <span className="deck-badge-amber rounded px-2 py-0.5 font-mono text-[11px] font-semibold">
+            <SpoilerText text={chapter.sigilPriority} spoilerSafe={spoilerSafe} />
+          </span>
+        </div>
+        <ul className="list-disc space-y-1 pl-4 text-[var(--text-secondary)]">
+          {chapter.tacticalChecklist.map((step) => (
+            <li key={step}>
+              <SpoilerText text={step} spoilerSafe={spoilerSafe} allowReveal />
+            </li>
+          ))}
+        </ul>
+      </div>
+
       <div className="grid gap-2.5 sm:grid-cols-2">
         <div className="deck-inset space-y-1 p-3 text-xs">
           <p className="font-deck font-bold text-[var(--accent-defense-strong)]">Story Party vs. Free Party Tip</p>

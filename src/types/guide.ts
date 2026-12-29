@@ -41,6 +41,8 @@ export interface StoryChapterEntry {
   releaseDate: string;
   summary: string;
   objectives: readonly string[];
+  sigilPriority: string;
+  tacticalChecklist: readonly string[];
   storyPartyTip: string;
   warningBanner?: string;
   unlocks?: string;
@@ -95,6 +97,15 @@ export interface SummonTrialEntry {
   scopes: readonly GuideScopeTag[];
 }
 
+export interface TowerFloorBreakdown {
+  readonly floor: string;
+  readonly boss: string;
+  readonly recommendedPower?: string;
+  readonly affinityAndSigil: string;
+  readonly battleEffect: string;
+  readonly counterStrategy: string;
+}
+
 export interface BattleTowerEntry {
   id: string;
   towerGroup: 'Sealed Tower of Cetra' | 'Weapon Colosseum';
@@ -104,6 +115,7 @@ export interface BattleTowerEntry {
   unlockRequirement: string;
   recommendedPower?: string;
   keyBossAndMechanics: string;
+  milestoneFloors: readonly TowerFloorBreakdown[];
   rewards: string;
   linkedAchievementIds: readonly string[];
   scopes: readonly GuideScopeTag[];
@@ -116,6 +128,10 @@ export interface CrisisDungeonEntry {
   difficulties: 'Normal / Hard / Very Hard' | 'Hard / Very Hard';
   hasAnotherDungeon: boolean;
   summonMissionLink?: string;
+  initialTrance: string;
+  elementAndSigilPriority: string;
+  optimalVhRoute: readonly string[];
+  sPlusTactics: string;
   keyBossesAndSigils: string;
   notableRewards: string;
   scopes: readonly GuideScopeTag[];

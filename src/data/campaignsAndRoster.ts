@@ -106,6 +106,12 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Advance through Main Section 3 EP. 4 to unlock Character Statstreams for the entire roster.',
       'Battle Airbuster on the Sector 5 Reactor bridge and fend off Reno at the Sector 5 church.',
     ],
+    sigilPriority: 'Scorpion: ✕ Cross / △ Triangle · Airbuster: ✕ Cross / ◇ Diamond · Reno: △ Triangle / ✕ Cross',
+    tacticalChecklist: [
+      'Scorpion Sentinel & Airbuster: weak Lightning (+100%) & Ice (+100% on Scorpion); resist Fire (80%) — Airbuster also negates Earth (100%).',
+      'Break Scorpion Sentinel\'s Counter / Target Search quickly and shift to Defense Stance before Tail Laser.',
+      'Reno: weak Ice (+100%), resists Lightning (80%) — save Blizzard Materia for Sector 5 church and shatter Pyramid immediately.',
+    ],
     storyPartyTip:
       'Story Quests cost 0 Stamina. Cloud and Barret handle Mako Reactor 1 cleanly; slot Thunder or Blizzard Materia on Cloud for 2x weakness damage against Scorpion Sentinel and Airbuster.',
     warningBanner:
@@ -128,6 +134,12 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Complete Wall Market and defeat Abzu (Weak: Fire +100%; Resists Ice 100%) in the Midgar Sewers.',
       'Clear the Train Graveyard encounter against Eligor (Weak: Ice +100%; Resists Lightning 100%).',
       'Clear Main Section 4-2 at the Sector 7 Pillar against Reno and Rude to unlock Materia Synthesis, then clear the Chapter 2 Extra Section.',
+    ],
+    sigilPriority: 'Reno: △ Triangle / ✕ Cross · Rude: ◯ Circle (dungeon scaling) · Pack ◯ / △ / ✕ Ruin coverage',
+    tacticalChecklist: [
+      'Swap elemental Materia between zones: Fire (+100%, Ice 100% resist) for Abzu -> Ice (+100%, Lightning 100% resist) for Eligor and Reno -> Wind (+150%, Fire 80% resist) for Rude.',
+      'Anchor Aerith on AoE Cure / Healing Wind across the consecutive Sewer -> Train Graveyard -> Sector 7 Pillar boss stretch.',
+      'Apply PDEF/MDEF Down on Abzu and PATK Down + PDEF Up against Reno & Rude\'s physical pressure.',
     ],
     storyPartyTip:
       'Keep Aerith equipped with AoE Cure / Healing Wind for the multi-boss stretch from Abzu through the Sector 7 Pillar; bring Fire for Abzu, Ice for Eligor and Reno, and Wind for Rude.',
@@ -152,6 +164,12 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Face Rufus Shinra and Dark Nation on the Shinra Building rooftop after the top-floor crisis.',
       'Defeat Motor Ball on the Midgar Highway and clear the Chapter 3 Extra Section.',
     ],
+    sigilPriority: 'Specimen H0512: △ Triangle / ◯ Circle · Rufus: △ Triangle · Motor Ball: △ Triangle / ✕ Cross / ◇ Diamond',
+    tacticalChecklist: [
+      'Specimen H0512 resists Lightning (80%) — pack AoE Physical sweeps for H0512-OPT adds plus Healing Esuna (Poison) for Mako Expulsion.',
+      'Against Rufus & Darkstar, burn Darkstar first with Ice (+100%) to shut down Curaga, then focus Physical DPS + PATK Down on Rufus.',
+      'Motor Ball is weak Lightning (+100%, resists Fire 80%) and completely immune to all 4 ATK/DEF debuffs — stack party DEF buffs and Lightning carries.',
+    ],
     storyPartyTip:
       'Motor Ball resists Fire and is completely immune to all four ATK and DEF debuffs — stack Lightning damage and party defensive buffs instead of wasting ATB on Breach or Debrave.',
     unlocks: 'Midgar Escape & Early Enhancement Progression (Materia Synthesis already unlocked at Ch. 2 Main 4-2)',
@@ -173,6 +191,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Defeat the Mt. Nibel Dragon and Materia Keeper using Fire-focused builds.',
       'Complete the Chapter 4 Extra Section for the paired Steam Achievement.',
     ],
+    sigilPriority: 'Dragon: △ Triangle / ◯ Circle (dungeon & tower scaling) · Materia Guardian: pack ◯ / △ / ✕ Ruin coverage',
+    tacticalChecklist: [
+      'Mt. Nibel Dragon is neutral with 500 PDEF / 500 MDEF and inflicts Poison + PDEF Down — pack Healing Esuna (Poison), PDEF/MDEF Down, and party PDEF Up.',
+      'Materia Guardian (Materia Keeper) is weak Fire (+100%) and resists Lightning (80%) with heavy PATK — bring Fire Blow / Fire Magic and PATK Down.',
+    ],
     storyPartyTip:
       'Materia Keeper is weak to Fire (+100%) and resists Lightning (80%). Pack Fire Blow or Fire Magic and bring Poison Esuna or party PDEF Up for the Mt. Nibel Dragon.',
     scopes: ['story-campaign', 'steam-achievement'],
@@ -192,6 +215,12 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Defeat the Mysterious Ninja (Yuffie — Weak: Fire +200%) in the wilds to unlock Yuffie as a permanent playable character.',
       'Clear the Mythril Mine clash against Rude (Weak: Wind +150%) and Elena (Weak: Fire +100%), then complete the Junon sequence.',
       'Defeat Bottomswell off Under Junon and finish the Chapter 5 Extra Section (Yuffie and Rude & Elena).',
+    ],
+    sigilPriority: 'Rude: ◯ Circle / ◇ Diamond (dungeon variant) · Ninja / Elena / Bottomswell: pack ◯ / △ / ✕ Ruin coverage',
+    tacticalChecklist: [
+      'Mysterious Ninja takes 3x Fire (+200%) with lower PDEF (100 vs. 200 MDEF) — physical Fire closes the recruitment duel rapidly.',
+      'Mythril Mine duo: target Elena with Fire (+100%, resists Ice 80%) and Rude with Wind (+150%, resists Fire 80%) while maintaining PATK Down + PDEF Up.',
+      'Bottomswell lacks an archived enemy-stat master table — use Neutral or Wind DPS, ATK Down, AoE healing, and manual Defense Stance.',
     ],
     storyPartyTip:
       'Pair Wind damage for Rude (+150% weak, Fire 80% resist) with Fire damage for Elena (+100% weak, Ice 80% resist) and Mysterious Ninja (+200% weak). Against Bottomswell off Under Junon (master-data stat table unarchived), bring sustained AoE healing, MATK/PATK Down, and neutral or Wind/Lightning burst.',
@@ -214,6 +243,12 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Reach Costa del Sol, Mt. Corel, and the Gold Saucer to recruit Cait Sith.',
       'Resolve Barret\'s duel against Dyne in Corel Prison and clear the Chapter 6 Extra Section.',
     ],
+    sigilPriority: 'Jenova-BIRTH: ◯ Circle (pack both Ruin & Ruin Blow for Fog/Fatigue) · Dyne: △ Triangle (dungeon variant)',
+    tacticalChecklist: [
+      'Both bosses are elementally Neutral: Jenova-BIRTH hits 4x harder with Magic (stack MATK Down + AoE MDEF Up), while Dyne hits 4x harder with Physical (PATK Down + PDEF Up).',
+      'Build Barret\'s defensive sub-weapons and self-healing before locking the Corel Prison Story Party duel.',
+      'In dungeon scaling, Dyne triggers Molotov Cocktail as a Final Attack at 0 HP — finish him with a Summon or Limit Break to bypass it.',
+    ],
     storyPartyTip:
       'Both Jenova-BIRTH and Dyne have neutral elemental profiles. Build Barret\'s defensive weapons before entering the Corel Prison Story Party duel so he can self-sustain.',
     unlocks: 'Cait Sith Playable Debut',
@@ -235,6 +270,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Investigate the Shinra Mansion basement in Nibelheim, defeat Lost Number, and recruit Vincent.',
       'Clear the Chapter 7 Extra Section.',
     ],
+    sigilPriority: 'Gi Nattak: ◯ Circle (dungeon scaling) · Lost Number: no fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Gi Nattak is weak Wind (+100%) and resists Earth (100%), Fire (80%), and Water (80%) — pack Wind DPS plus Fire/status cleanses for Cave of the Gi adds.',
+      'Lost Number is weak Water (+100%) and immune to Lightning (100%) with balanced 100 PDEF / 100 MDEF — either Water Physical or Water Magic shreds it.',
+    ],
     storyPartyTip:
       'Lost Number is weak to Water (+100%) and immune to Lightning (100% resist) with balanced 100 PDEF / 100 MDEF, letting either Water physical or Water magic carries shine.',
     unlocks: 'Vincent Playable Debut',
@@ -255,6 +295,12 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Defeat Palmer in Rocket Town to recruit Cid as a Supporter with Cross Sigil Overspeed.',
       'Clear the Wutai arc against Rapps and survive the Gold Saucer Battle Square gauntlet.',
       'Complete the Keystone climax and the Chapter 8 Extra Section.',
+    ],
+    sigilPriority: 'Rapps: ◯ Circle (dungeon scaling) · Palmer: unarchived story encounter (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Palmer lacks an archived numeric enemy-stat table — bring reliable Neutral DPS, DEF Down, and standard party heals.',
+      'Rapps is weak Wind (+100%) and resists Water (80%) with 100 PDEF / 100 MDEF — slot Aero / Aero Blow on Yuffie and Cloud (watch for Cloak of Wind physical counters in dungeon scaling).',
+      'Multiple Story Party lineups rotate through this chapter; equip universal Boost HP and Boost PATK/MATK sub-weapons.',
     ],
     storyPartyTip:
       'Rapps is weak to Wind (+100%) and resists Water (80%). For Palmer in Rocket Town (master-data stat table unarchived), bring steady neutral DPS and basic DEF Down; because this chapter spreads across multiple Story Party lineups including Cid and Yuffie, carry universal Boost HP and Boost PATK/MATK sub-weapons.',
@@ -278,6 +324,12 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Bring non-elemental DPS against Demon\'s Gate, which resists all six elements by 80%.',
       'Defeat Jenova-LIFE at the Forgotten Capital and clear the Chapter 9 Extra Section.',
     ],
+    sigilPriority: 'Red Dragon: △ Triangle · Demon Gate & Jenova-LIFE: non-elemental burst + ◯ / △ / ✕ Ruin coverage',
+    tacticalChecklist: [
+      'Red Dragon takes 3x Ice (+200%, resists Fire 80%) and casts Fog Breath — carry Healing Esuna (Fog) and MATK Down + MDEF Up.',
+      'Demon Gate resists all 6 elements by 80% with 4x higher PATK than MATK — switch to Non-Elemental Physical DPS + PATK Down + PDEF Up.',
+      'Jenova-LIFE is Neutral with 75 PDEF vs. 200 MDEF and 4x higher MATK — keep Physical Non-Elemental attackers paired with MATK Down + AoE MDEF Up.',
+    ],
     storyPartyTip:
       'Demon\'s Gate resists every element by 80%, and Jenova-LIFE carries much higher MDEF (200) than PDEF (75) — swap to physical non-elemental attackers and pack Healing Esuna (Fog) for Red Dragon.',
     scopes: ['story-campaign', 'steam-achievement'],
@@ -298,6 +350,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Scale Gaea\'s Cliff and defeat the twin-headed dragon Schizo.',
       'Overcome Jenova-DEATH in Main Section 2 EP2 (Whirlwind Maze, 157,100 recommended Power) using physical-leaning neutral DPS.',
       'Survive the Junon aftermath and finish the Chapter 10 Extra Section.',
+    ],
+    sigilPriority: 'Schizo & Jenova-DEATH: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Schizo\'s master-data stat table was never archived — run Neutral DPS with AoE MDEF Up and MATK Down to weather dual-element breaths safely.',
+      'Jenova-DEATH (157,100 Power) is Neutral with 75 PDEF vs. 200 MDEF and heavy Magic damage — deploy Physical attackers, PDEF Down, MATK Down, and AoE MDEF Up.',
     ],
     storyPartyTip:
       'Against Schizo on Gaea\'s Cliff (unarchived in enemy-stat), bring neutral non-elemental DPS and AoE MDEF Up so dual-element breaths never wipe Story Party. Jenova-DEATH carries zero elemental weakness and splits defenses heavily toward MDEF (200 MDEF vs. 75 PDEF), making physical attackers with PDEF Down far faster than casters.',
@@ -320,6 +377,12 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Repel Ultimate Weapon during the Mideel assault.',
       'Restore Cloud\'s identity in the Lifestream sequence and clear the Chapter 11 Extra Section.',
     ],
+    sigilPriority: 'Ultima Weapon: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin + manual Defense Stance)',
+    tacticalChecklist: [
+      'Master-data Ultima Weapon is Neutral (Lightning +100% only on Vigor Great Hunt variants) with extreme 5,000 PDEF / 5,000 MDEF.',
+      'Stack high-tier PDEF/MDEF Down + MATK Down (4x higher MATK than PATK) and maintain steady AoE heals.',
+      'Swap manually into Defense Stance ahead of telegraphed flares so Story Party survives burst turns.',
+    ],
     storyPartyTip:
       'Ultima Weapon variants carry extreme defensive walls (up to 5,000 PDEF/MDEF in endgame variants), so stack PDEF/MDEF Down debuffs, Lightning on Vigor phases, and sustained party healing.',
     scopes: ['story-campaign', 'steam-achievement'],
@@ -341,6 +404,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Defeat Heidegger and Scarlet\'s Proud Clod inside the Midgar raid.',
       'Confront Heretic Hojo at the Sister Ray and clear the Chapter 12 Extra Section.',
     ],
+    sigilPriority: 'Diamond Weapon / Proud Clod / Heretic Hojo: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Diamond Weapon and Proud Clod lack archived enemy-stat tables — bring high-OB Neutral DPS, PDEF/MDEF Down, ATK Down, and manual Defense Stance on big bursts.',
+      'Heretic Hojo is Neutral with balanced 200 PDEF / 200 MDEF and equal PATK/MATK — anchor with Aerith or Matt carrying status cleanses and AoE DEF Up.',
+    ],
     storyPartyTip:
       'For Diamond Weapon and Proud Clod (master-data stat tables unarchived), run high-OB neutral DPS with PDEF/MDEF Down, AoE defensive buffs, and manual Defense Stance on big bursts. Heretic Hojo has neutral affinities with balanced 200 PDEF / 200 MDEF; bring a dedicated Healer (Aerith or Matt) with party DEF buffs and status cleanses.',
     scopes: ['story-campaign', 'steam-achievement'],
@@ -361,6 +429,12 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Descend the Northern Cave and defeat Jenova-SYNTHESIS.',
       'Overcome Bizarro-Sephiroth and Safer-Sephiroth in Main Section 3 - EP3.',
       'Unlock Cloud\'s 4th Limit Break (Omnislash) and finish the Chapter 13 Extra Section.',
+    ],
+    sigilPriority: 'Safer-Sephiroth: ◇ Diamond (Exceed Lv. 25 ref: Dispel ×15, Heartless Angel ×30 + Dmg ×15, Safer Flare ×40 + Dmg ×15)',
+    tacticalChecklist: [
+      'Jenova-SYNTHESIS and Bizarro-Sephiroth story stat tables were not archived — run high-OB Neutral DPS, DEF/ATK Down, and AoE defensive buffs.',
+      'Safer-Sephiroth demands ◇ Diamond Sigil coverage and immediate AoE Heal + Veil / AoE MDEF Up + Defense Stance for Heartless Angel -> Supernova.',
+      'Clearing Main Section 3 - EP3 permanently unlocks Cloud\'s LB4 (Omnislash, Charge Speed 7000).',
     ],
     storyPartyTip:
       'For the opening Northern Cave gauntlet against Jenova-SYNTHESIS and Bizarro-Sephiroth (story master-data unarchived), layer PDEF/MDEF Down, ATK Down, and AoE heals with high-OB neutral DPS. Pack Diamond Sigil coverage and AoE MDEF/PDEF mitigation for Safer-Sephiroth\'s Heartless Angel -> Supernova sequence and manual Defense Stance timing.',
@@ -389,6 +463,12 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Storm Fort Tamblin, defeat Vajradhara Wu & Tai, and survive Ifrit\'s ambush.',
       'Finish the Chapter 1 Extra Section.',
     ],
+    sigilPriority: 'Behemoth: ✕ Cross · Wu: △ Triangle / ◯ Circle · Tai: △ Triangle · Ifrit: ◇ Diamond',
+    tacticalChecklist: [
+      'Behemoth is Neutral and counters magic during Counter Stance — bring physical ✕ Cross Ruin Blow.',
+      'Vajradhara Wu & Tai are weak Earth (+100%, resist Wind 80%) and ignore ATK/DEF debuffs in dungeon scaling — slot Quake / Quake Blow and party PDEF Up.',
+      'Ifrit is weak Ice (+100%, negates Fire 100%) — equip Blizzard / Blizzard Blow on Zack before the ambush.',
+    ],
     storyPartyTip:
       'Bring Earth attacks against Vajradhara Wu & Tai (who resist ATK/DEF debuffs in dungeon variants) and Ice attacks against Ifrit.',
     unlocks: 'Co-op Content (Sub 1-3) & First Soldier Story (Main 3-6)',
@@ -409,6 +489,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Investigate Banora Village alongside Tseng and locate Genesis\'s trail.',
       'Defeat Bahamut during the Banora confrontation to complete Chapter 2.',
     ],
+    sigilPriority: 'Bahamut: ◇ Diamond (EX variants ×13 / ×15)',
+    tacticalChecklist: [
+      'Bahamut has zero elemental weakness or resistance — run Zack\'s strongest Neutral weapon plus MATK Down and AoE MDEF Up.',
+      'Shift manually into Defense Stance right before Megaflare; Chapter 2 has no Extra Section Steam Achievement.',
+    ],
     storyPartyTip:
       'Note that Crisis Core Chapter 2 has no Extra Section Steam Achievement — clearing the main chapter unlocks A SOLDIER\'s Honor. Shift into Defense Stance before Megaflare.',
     scopes: ['story-campaign', 'steam-achievement'],
@@ -428,6 +513,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Defend the Shinra Building from Genesis Copies and A-Rejector units.',
       'Uncover Hollander\'s Project G records and clear the Chapter 3 Extra Section (A-Rejector).',
     ],
+    sigilPriority: 'A-Rejector: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'A-Rejector is weak Wind (+100%) and completely immune to Earth (100% resist) with Magic-leaning pressure — bring Aero / Aero Blow and MATK Down.',
+      'Give Zack Cure Materia plus Boost HP / PDEF sub-weapons to stabilize solo and duo Shinra Building stretches.',
+    ],
     storyPartyTip:
       'A-Rejector is weak to Wind (+100%) and immune to Earth (100% resist). Zack\'s solo/duo Story Party stretches benefit from equipping a secondary weapon with Cure or Boost HP / PDEF sub-weapons.',
     scopes: ['story-campaign', 'steam-achievement'],
@@ -446,6 +536,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     objectives: [
       'Complete the Sector 5 church meeting with Aerith and the Slums market chase.',
       'Defeat Bahamut Fury in the main arc and Bahamut in the Chapter 4 Extra Section.',
+    ],
+    sigilPriority: 'Bahamut family: ◇ Diamond',
+    tacticalChecklist: [
+      'Bahamut Fury\'s story stat table was not archived (Bahamut is Neutral) — rely on high-OB Neutral DPS with Manaward / MDEF-All Guild sub-weapons.',
+      'Layer MATK Down and shift manually into Defense Stance before Megaflare-class bursts on Zack and Aerith.',
     ],
     storyPartyTip:
       'For both Bahamut Fury in the main arc (story master-data unarchived) and Bahamut in the Extra Section, slot Manaward or an MDEF-All Guild sub-weapon on Zack and Aerith, layer MATK Down, and shift to Defense Stance before Megaflare-tier magic bursts.',
@@ -468,6 +563,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Defeat Angeal Penance using Fire or Ice builds (avoiding Lightning, Earth, Water, and Wind).',
       'Complete the Chapter 5 Extra Section.',
     ],
+    sigilPriority: 'Angeal Penance: ✕ Cross (Modeoheim VH variant) · Genesis: pack ◯ / △ / ✕ Ruin coverage',
+    tacticalChecklist: [
+      'Genesis is Neutral (100 PDEF / 100 MDEF) — keep steady DEF Down and Defense Stance on heavy magic casts.',
+      'Angeal Penance is strictly weak Fire (+100%) & Ice (+100%) while resisting Lightning, Earth, Water, and Wind by 80% — lock Fire or Ice Materia before entering Story Party.',
+    ],
     storyPartyTip:
       'Angeal Penance takes 2x damage from Fire and Ice (+100%) while resisting Lightning, Earth, Water, and Wind by 80% — check your Materia slots before locking Story Party.',
     scopes: ['story-campaign', 'steam-achievement'],
@@ -489,6 +589,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Investigate the Nibelheim Reactor and confront Sephiroth inside the reactor core.',
       'Clear the Chapter 6 Extra Section.',
     ],
+    sigilPriority: 'Sephiroth: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Sephiroth is a Neutral duel (100 PDEF / 100 MDEF, equal PATK and MATK).',
+      'Equip Zack\'s Twinkling Star or Cutlass for PATK/MATK/PDEF control and switch to Defense Stance on multi-hit slashes.',
+    ],
     storyPartyTip:
       'Sephiroth is a neutral physical/magical duel; bring Zack\'s Twinkling Star or Cutlass for PATK/MATK/PDEF control and shift to Defense Stance for his heavy multi-hit slashes.',
     scopes: ['story-campaign', 'steam-achievement'],
@@ -508,6 +613,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Escape Shinra Mansion with Cloud and fend off Genesis Copies.',
       'Defeat Hollander in Gongaga before heading toward Banora.',
       'Complete the Chapter 7 Extra Section.',
+    ],
+    sigilPriority: 'Hollander: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Hollander is Neutral with 4x higher PATK than MATK (100 PDEF / 100 MDEF) — bring PATK Down and party/self PDEF Up.',
+      'Slot Poison/status Esuna and self-heal Cure Materia on Zack for solo Story Party segments.',
     ],
     storyPartyTip:
       'Pack Poison/status cleanses and a self-heal Materia on Zack for solo Story Party fights against Hollander.',
@@ -529,6 +639,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Defeat Genesis Avatar (resists Earth, Water, and Wind by 100%) and Genesis in Banora Underground.',
       'Endure the Shinra Army climax on the Midgar outskirts.',
       'Finish the Chapter 8 Extra Section to complete all 15 Crisis Core Steam Achievements.',
+    ],
+    sigilPriority: 'Genesis Avatar & Genesis: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Genesis Avatar negates Earth, Water, and Wind by 100% (200 PDEF / 200 MDEF) — equip Zack with Non-Elemental (Surfer Blade) or Ice (Pressure Ridge).',
+      'Carry steady healing and ATK/DEF debuffs through the multi-encounter Banora Underground -> Shinra Army climax.',
     ],
     storyPartyTip:
       'Genesis Avatar completely negates Earth, Water, and Wind (100% resist) — equip Zack with non-elemental (Surfer Blade) or Ice (Pressure Ridge) setups.',
@@ -554,6 +669,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Finish Main Section 4 EP. 1 (A Quiet Struggle) to unlock Role Statstreams (Overspeed) and the Sealed Tower of Cetra.',
       'Complete the Chapter 1 Extra Section.',
     ],
+    sigilPriority: 'Baloir King: ◯ Circle (dungeon variant)',
+    tacticalChecklist: [
+      'Baloir King is weak Earth (+150% / 2.5x; 200 PDEF vs. 100 MDEF) and resists Water & Wind (80%) — slot Quake or Quake Blow.',
+      'Rush Main 1-3 ("Ribbit") for Guilds and Main 4-1 ("A Quiet Struggle") for Role Statstreams (Overspeed) & Midgar Falls right after FFVII Ch. 1.',
+    ],
     storyPartyTip:
       'Matt\'s healing weapons carry Team Glenn comfortably through every First Soldier Episode I Story Party fight; slot Quake or Quake Blow for Baloir King.',
     warningBanner:
@@ -576,6 +696,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Follow Team Glenn\'s survey across the archipelago alongside Rosen.',
       'Defeat Gallonbaloir (weak to Fire, Triangle Sigil) and clear the Chapter 2 Extra Section.',
     ],
+    sigilPriority: 'Gallonbaloir: △ Triangle (some VH dungeon variants use ◯ Circle or ✕ Cross)',
+    tacticalChecklist: [
+      'Gallonbaloir is weak Fire (+100%) and resists Lightning & Water (80%) — bring Fire DPS to rapidly drain its CHARGE Force Gauge.',
+      'Slot △ Triangle Ruin on Team Glenn to interrupt its Mend healing Stream Phase immediately.',
+    ],
     storyPartyTip:
       'Pack Fire attacks and Triangle Ruin Materia to break Gallonbaloir\'s Stream Phase smoothly.',
     scopes: ['story-campaign', 'steam-achievement'],
@@ -595,6 +720,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Push through Logues Ruins while fending off Rhadoran ambush squads.',
       'Defeat Spooky Balloon and finish the Chapter 3 Extra Section.',
     ],
+    sigilPriority: 'Spooky Balloon: None (adapts elemental resistance via Threat Assessment I)',
+    tacticalChecklist: [
+      'Spooky Balloon is weak Lightning (+150%) & Wind (+150%) and immune to Earth (100%).',
+      'Threat Assessment shifts resistance against your strongest element — bring both Lightning and Wind so Team Glenn pivots without losing DPS.',
+    ],
     storyPartyTip:
       'Bring Lucia\'s defensive debuffs (Mad Minute) and Matt\'s AoE heal to keep Team Glenn healthy through multi-wave ruin fights.',
     scopes: ['story-campaign', 'steam-achievement'],
@@ -613,6 +743,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     objectives: [
       'Hold off the Rhadoran Army assault and rematch Gallonbaloir.',
       'Complete the Chapter 4 Extra Section.',
+    ],
+    sigilPriority: 'Gallonbaloir: △ Triangle',
+    tacticalChecklist: [
+      'Repeat Fire DPS (+100% weak, avoids Lightning/Water 80% resists) to keep CHARGE depleted.',
+      'Pack △ Triangle Ruin to break Mend fast while Matt anchors Team Glenn\'s heals.',
     ],
     storyPartyTip:
       'Bring Fire weapons (Lucia\'s Marine Shooter / Rose Musket or Glenn\'s Crewkicker) plus Triangle Sigil Ruin for Gallonbaloir.',
@@ -634,6 +769,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Clear Cawpine Caverns and defeat Mole Crawler (weak to Lightning & Earth).',
       'Finish the Chapter 5 Extra Section.',
     ],
+    sigilPriority: 'Mole Crawler: None (focus elemental burst & MDEF mitigation)',
+    tacticalChecklist: [
+      'Mole Crawler is weak Lightning (+100%) & Earth (+100%) and resists Wind (80%), with slightly lower MDEF (200 vs. 250 PDEF).',
+      'In Very Hard scaling, Mole Crawler resists PATK/MATK/PDEF Down — lean on Magic carries and party AoE MDEF Up against Tear Gas Bomb -> Blazing Ray.',
+    ],
     storyPartyTip:
       'Mole Crawler is immune to all four ATK and DEF debuffs in dungeon scaling — prioritize Lightning or Earth damage and party DEF buffs.',
     unlocks: 'Young Sephiroth Playable Debut',
@@ -652,10 +792,15 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'After completing the survey and losing his locket, Sephiroth and Team Glenn defy Shinra evacuation orders to warn Rosen as a destabilized mana torrent threatens the archipelago.',
     objectives: [
       'Push back into the destabilizing island to warn Rosen.',
-      'Defeat Gallonbaloir Akena (weak to Fire, Circle Sigil) and clear the Chapter 6 Extra Section.',
+      'Defeat Gallonbaloir Acana (weak to Fire, Circle Sigil) and clear the Chapter 6 Extra Section.',
+    ],
+    sigilPriority: 'Gallonbaloir Acana: ◯ Circle (✕ Cross in Emerald & Golden Tower B40F)',
+    tacticalChecklist: [
+      'Gallonbaloir Acana is weak Fire (+100%) and resists Lightning (100%) & Water (80%) — pack Fire Magic and ◯ Circle Ruin.',
+      'Pause attacks during its Thunderbolt / Lightning Explosion counter window and apply PATK/MATK Down.',
     ],
     storyPartyTip:
-      'Equip Fire Magic (Sephiroth\'s Withering Blaze or Fire Materia) and Circle Ruin to clear Gallonbaloir Akena\'s Stream Phase.',
+      'Equip Fire Magic (Sephiroth\'s Withering Blaze or Fire Materia) and ◯ Circle Ruin to clear Gallonbaloir Acana\'s Stream Phase.',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-gallonbaloir-akena'],
     linkedAchievementIds: ['ach-51', 'ach-52'],
@@ -673,6 +818,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     objectives: [
       'Navigate the collapsing archipelago and defeat Buno D\'rhad.',
       'Complete the Chapter 7 Extra Section.',
+    ],
+    sigilPriority: 'Buno D\'rhad: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Buno D\'rhad is Neutral with 300 PDEF / 300 MDEF and balanced PATK/MATK.',
+      'Anchor Team Glenn with Matt\'s Centipede (AoE heal + party PDEF Up) alongside Lucia/Glenn DEF Down and high-OB Non-Elemental weapons.',
     ],
     storyPartyTip:
       'Bring Matt\'s Centipede (AoE heal + party PDEF Up) alongside Lucia and Glenn for steady Story Party survivability.',
@@ -693,6 +843,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     objectives: [
       'Clear the Year 2000 Fort Tamblin finale and defeat Behemoth.',
       'Complete Episode I to unlock The Hero Sephiroth Steam Achievement (no Ch. 8 Extra achievement).',
+    ],
+    sigilPriority: 'Behemoth: ✕ Cross (physical ✕ Ruin Blow mandatory)',
+    tacticalChecklist: [
+      'Behemoth is Neutral and counters magic attacks during Counter Stance — bring physical ✕ Cross Ruin Blow and PATK Down.',
+      'Clearing the main chapter finishes all Episode I Steam Achievements (no Chapter 8 Extra achievement exists).',
     ],
     storyPartyTip:
       'Behemoth counters magic during Counter Stance and uses Cross Sigils; slot Cross Ruin Blow for clean breaks.',
@@ -718,6 +873,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Infiltrate Robio and defeat Swordsmith Masamune.',
       'Clear the Episode II Chapter 1 Extra Section.',
     ],
+    sigilPriority: 'Swordsmith Masamune: ✕ Cross (Modeoheim VH variant)',
+    tacticalChecklist: [
+      'Weak Ice (+100%) & Water (+100%), resists Fire (80%), with 4x higher PATK than MATK — avoid Fire and build Young Sephiroth on Ice/Water.',
+      'In dungeon VH scaling, Dark Blade inflicts Pain/Great Pain and buffs Ice/Water resist — bring PATK Down and Young Angeal\'s party PDEF Up.',
+    ],
     storyPartyTip:
       'Angeal excels as a physical Tank with Stalwart Integrity (party PDEF + PATK Up) — invest early in his Statstream because Episode II Story Parties revolve around Sephiroth and Angeal.',
     unlocks: 'Young Angeal Playable Debut',
@@ -738,6 +898,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Uncover Robio and Da-Chao\'s historical records with Russ Bachman.',
       'Defeat Cursed Demon Masamune and clear the Episode II Chapter 2 Extra Section.',
     ],
+    sigilPriority: 'Cursed Demon Masamune: △ Triangle (Igara Forbidden Zone VH variant)',
+    tacticalChecklist: [
+      'Weak Ice (+100%) & Water (+100%), resists Fire (80%), with heavy PATK (and up to 5,000 PDEF/MDEF in top scaling).',
+      'In dungeon VH scaling, Fire / Flame Forging stacks Ice/Water Resist Up — Ice or Water Resist Down (weapon or Breach Materia) is mandatory to deal weakness damage.',
+    ],
     storyPartyTip:
       'Pair Angeal\'s defensive buffs with Sephiroth\'s high-potency elemental or neutral C. Abilities and keep Cure Materia on both if tackling Story Party without a dedicated Healer.',
     scopes: ['story-campaign', 'steam-achievement'],
@@ -756,6 +921,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     objectives: [
       'Advance through Hodono Temple and defeat Spirit Demon Masamune.',
       'Finish the Episode II Chapter 3 Extra Section.',
+    ],
+    sigilPriority: 'Spirit Demon Masamune: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Weak Ice (+100%) & Water (+100%), resists Fire (80%), with 4x higher PATK than MATK (100 PDEF / 100 MDEF).',
+      'Keep Angeal\'s party PDEF Up active, pack status Esuna for Hodono Temple spectral debuffs, and time Defense Stance manually.',
     ],
     storyPartyTip:
       'Carry status Esuna and Defense Stance timing for Hodono Temple\'s spectral debuffs.',
@@ -776,6 +946,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Clear the Umbral Void trials and defeat Blighted Spirit.',
       'Complete the Episode II Chapter 4 Extra Section.',
     ],
+    sigilPriority: 'Blighted Spirit: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Blighted Spirit is Neutral with balanced 300 PDEF / 300 MDEF and equal PATK/MATK.',
+      'Prioritize reliable PDEF/MDEF Down and your highest-OB Non-Elemental weapons over elemental Materia.',
+    ],
     storyPartyTip:
       'Blighted Spirit has a neutral affinity profile; bring reliable DEF Down and high-OB weapons rather than chasing an elemental weakness.',
     scopes: ['story-campaign', 'steam-achievement'],
@@ -794,6 +969,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     objectives: [
       'Battle through the Igara Sei Palace spirit encounters.',
       'Complete Episode II Chapter 5 (no Chapter 5 Extra Steam Achievement).',
+    ],
+    sigilPriority: 'Igara Sei Palace Waves: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Neutral multi-wave spirit gauntlet — sustain HP across consecutive waves with Cure Materia / AoE healing on Angeal and Sephiroth.',
+      'No Chapter 5 Extra Steam Achievement exists; clearing the main arc completes the chapter milestone.',
     ],
     storyPartyTip:
       'Stock AoE healing or strong self-sustain on Sephiroth and Angeal so consecutive palace waves never drain your HP before the final wave.',
@@ -815,6 +995,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Defeat Shadow Sephiroth and the illusory Angeal inside the sanctum.',
       'Overcome Revenant Mother Alissa to conclude Episode II.',
       'Clear the Episode II Chapter 6 Extra Section to complete all 11 Episode II Steam Achievements.',
+    ],
+    sigilPriority: 'Finale Gauntlet: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin + manual Defense Stance)',
+    tacticalChecklist: [
+      'Stage 1 (Shadow Sephiroth & Shadow Angeal): Neutral duo — burn Shadow Sephiroth (100 PDEF/MDEF) before Shadow Angeal (200 PDEF/MDEF).',
+      'Stage 2 (Revenant Mother Alissa): Neutral finale with 500 PDEF / 500 MDEF — layer Angeal PDEF Up, PATK/MATK Down, DEF Down, and manual Defense Stance.',
     ],
     storyPartyTip:
       'Bring a full DEF-mitigation setup (Angeal PDEF Up + MATK/PATK Down) and manual Defense Stance for the two-stage finale gauntlet.',
@@ -842,6 +1027,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Battle Bahamut SIN in Edge and complete the climactic showdown against Sephiroth.',
       'Clear Remembrance of Joy and Pain to unlock Sephiroth (Original) as a playable character.',
     ],
+    sigilPriority: 'Bahamut SIN & Sephiroth: no archived fixed story sigil (pack ◇ Diamond / ◯ / △ / ✕ coverage)',
+    tacticalChecklist: [
+      'Bahamut SIN (up to 2,000 PDEF/MDEF) and Sephiroth (100 PDEF/MDEF) are both Neutral DPS checks — layer PDEF/MDEF Down + AoE MDEF/PDEF Up.',
+      'Clearing Remembrance of Joy and Pain unlocks Sephiroth (Original), who cannot share gear, weapons, or Solo party slots with Young Sephiroth.',
+    ],
     storyPartyTip:
       'Both Bahamut SIN and Sephiroth are neutral DPS checks; prioritize AoE MDEF/PDEF mitigation and strong non-elemental carries.',
     warningBanner:
@@ -868,6 +1058,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Repel Deepground forces in Kalm and follow Vincent\'s alliance with the WRO.',
       'Defeat Azul the Cerulean / Arch Azul and confront Rosso over the Protomateria.',
     ],
+    sigilPriority: 'Arch Azul & Rosso: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Arch Azul is weak Wind (+100%, 100 PDEF / 100 MDEF) — Vincent\'s Shortbarrel or Aero/Aero Blow clears Part 1 quickly.',
+      'Rosso\'s master-data stat table was never archived — bring Vincent\'s Galian Roar / S1976C (PATK/MATK Down), party PDEF Up, and manual Defense Stance.',
+    ],
     storyPartyTip:
       'Invest in Vincent\'s Galian Roar or S1976C (AoE MATK Down) before tackling Story Party sections so his solo/duo segments stay smooth; against Rosso (master-data stat table unarchived), bring PATK Down, PDEF Up, and manual Defense Stance.',
     warningBanner:
@@ -889,6 +1084,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Breach Deepground headquarters alongside Reeve\'s WRO assault.',
       'Defeat Rosso the Crimson and Nero the Sable to reach the final sanctum.',
     ],
+    sigilPriority: 'Rosso & Nero the Sable: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Rosso the Crimson\'s numeric stats are unarchived — pair high-OB Neutral DPS with PATK Down and party PDEF Up.',
+      'Nero the Sable is Neutral with heavy 2,000 PDEF / 2,000 MDEF and 4x higher PATK — stack PDEF/MDEF Down, PATK Down, and sustained AoE healing.',
+    ],
     storyPartyTip:
       'Against Rosso the Crimson (master-data stat table unarchived), layer PATK Down and party PDEF Up with neutral high-OB DPS. Nero the Sable has neutral elemental affinities and high 2,000 PDEF / 2,000 MDEF — bring DEF Down debuffs and sustained party healing.',
     scopes: ['story-campaign', 'archival-note'],
@@ -908,6 +1108,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     objectives: [
       'Defeat Weiss the Immaculate inside the Mako Reactor 0 core.',
       'Overcome Omega Weapon to complete the Dirge of Cerberus EC Edition arc.',
+    ],
+    sigilPriority: 'Weiss the Immaculate & Omega Weapon: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    tacticalChecklist: [
+      'Weiss the Immaculate is Neutral with 1,000 PDEF / 1,000 MDEF and 4x higher PATK — pair PDEF/PATK Down + party PDEF Up with Vincent\'s Chaos Rampage (LB3).',
+      'Omega Weapon\'s story stat table was not archived — keep the same DEF Down + AoE defensive buff shell and manual Defense Stance on big bursts.',
     ],
     storyPartyTip:
       'Weiss the Immaculate is neutral with 1,000 PDEF / 1,000 MDEF and high PATK — pair PDEF/PATK Down with Vincent\'s Chaos Rampage (LB3, Charge Speed 4000) and an AoE Healer; maintain the same DEF Down + AoE defensive buff shell against Omega Weapon (story master-data unarchived) with manual Defense Stance before big bursts.',
@@ -932,6 +1137,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Follow Aphromia and Rodd through the early Shinra vs. Avalanche operations.',
       'Confront Fuhito\'s Raven forces and complete Chapter 1.',
     ],
+    sigilPriority: 'Post-snapshot Jul 2026 release — enemy stat & sigil tables unarchived (pack ◯ / △ / ✕ Ruin)',
+    tacticalChecklist: [
+      'No numeric master-data stats were archived for Before Crisis Ch. 1 (Fuhito\'s Raven forces).',
+      'Use Free Party with a high-OB Neutral Attacker, dedicated AoE Healer, and ATK/DEF debuffer, shifting manually to Defense Stance on telegraphed hits.',
+    ],
     storyPartyTip:
       'Before Crisis story bosses (including Fuhito\'s Raven forces) released in Jul–Aug 2026 after master-data enemy-stat snapshots ended, so exact numeric affinities are not archived. Use Free Party with your top balanced trio (high-OB neutral Attacker + AoE Healer + DEF/ATK debuffer) and manual Defense Stance on telegraphed bursts.',
     warningBanner:
@@ -954,6 +1164,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Complete the Turks defense operations across Nibelheim, Wutai, Rocket Town, and Corel.',
       'Clash with Fuhito and witness Tseng succeed Verdot as Director.',
     ],
+    sigilPriority: 'Post-snapshot Aug 2026 release — enemy stat & sigil tables unarchived (pack ◯ / △ / ✕ Ruin)',
+    tacticalChecklist: [
+      'No numeric master-data stats were archived for Before Crisis Ch. 2 (multi-location Fuhito & Raven skirmishes).',
+      'Carry high-OB Non-Elemental DPS, PDEF/MDEF Down, PATK/MATK Down, and steady AoE healing across back-to-back waves.',
+    ],
     storyPartyTip:
       'Exact numeric affinities for Before Crisis Ch. 2 (Fuhito & Raven skirmishes, Aug 2026) were never captured in community master-data tables; pack versatile non-elemental high-OB DPS, PDEF/MDEF Down, ATK Down, and AoE healing for back-to-back multi-location waves.',
     scopes: ['story-campaign', 'archival-note'],
@@ -973,6 +1188,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     objectives: [
       'Break Shinra\'s encirclement and defeat Fuhito.',
       'Overcome Zirconiade to conclude Before Crisis EC Edition.',
+    ],
+    sigilPriority: 'Post-snapshot Aug 2026 finale — enemy stat & sigil tables unarchived (pack ◇ / ◯ / △ / ✕ Ruin)',
+    tacticalChecklist: [
+      'No numeric master-data stats were archived for Fuhito or Zirconiade.',
+      'Deploy your strongest Free Party shell (high-OB Neutral DPS + AoE Healer + PDEF/MDEF & ATK Down + AoE defensive buffs) and time manual Defense Stance before Zirconiade\'s ultimate bursts.',
     ],
     storyPartyTip:
       'Exact numeric affinities for Before Crisis Ch. 3 (Fuhito and Zirconiade, Aug 2026) were not archived in master-data tables; run high-OB neutral DPS, PDEF/MDEF Down, AoE MDEF/PDEF Up, reliable ATK Down, and manual Defense Stance before Zirconiade\'s ultimate bursts.',
