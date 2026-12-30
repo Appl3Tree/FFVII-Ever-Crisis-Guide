@@ -522,6 +522,22 @@ function buildIndexedEntries(spoilerSafe: boolean): readonly IndexedSearchEntry[
     );
   }
 
+  // 15b. Offline Preservation Server (DelistedCloud/NeverCrisis)
+  pushSanitized(
+    out,
+    spoilerSafe,
+    {
+      id: 'nevercrisis-server',
+      kind: 'Watchpoint',
+      title: 'NeverCrisis — Self-Hosted Offline Preservation Server (Post-EoS)',
+      subtitle: 'DelistedCloud/NeverCrisis · Windows 10/11 x64 · Requires existing ~47 GB PC files (incl. octo/)',
+      targetView: 'hub',
+      targetAnchorId: 'nevercrisis-server',
+    },
+    'nevercrisis never crisis delistedcloud offline server eos october 2026 shutdown ff7ecserver.exe octo config.ini reopen_events solo_counts_as_coop',
+  );
+
+  // 16. Official Steam Achievements (82)
   // 16. Official Steam Achievements (82)
   for (const ach of STEAM_ACHIEVEMENTS) {
     const name = safeTitle(ach.name, ach.spoilerSafeName, spoilerSafe);

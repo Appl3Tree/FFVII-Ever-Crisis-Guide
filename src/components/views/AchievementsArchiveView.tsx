@@ -282,7 +282,20 @@ export function AchievementsArchiveView({
           </div>
         </div>
 
-        <p className="deck-callout-amber p-3 text-xs sm:text-sm">{PLATFORM_EDITION_MATRIX.eosSummary}</p>
+        <div className="deck-callout-amber space-y-1.5 p-3 text-xs sm:text-sm">
+          <p>{PLATFORM_EDITION_MATRIX.eosSummary}</p>
+          <p>
+            <strong>Offline Self-Hosted Server Repository:</strong>{' '}
+            <a
+              href="https://github.com/DelistedCloud/NeverCrisis"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--accent-teal-strong)] underline underline-offset-2 hover:opacity-85"
+            >
+              https://github.com/DelistedCloud/NeverCrisis
+            </a>
+          </p>
+        </div>
 
         <div className="grid gap-3 lg:grid-cols-3">
           {PLATFORM_EDITION_MATRIX.platforms.map((row) => (

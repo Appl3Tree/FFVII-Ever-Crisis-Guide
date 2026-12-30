@@ -94,8 +94,11 @@ describe('FFVII Ever Crisis search index, ranking & spoiler protection', () => {
     expect(kindCounts.get('Materia Recipe')).toBe(59);
     expect(kindCounts.get('Shop & Exchange')).toBe(13);
     expect(kindCounts.get('Upgrade Material')).toBe(10);
-    expect(kindCounts.get('Watchpoint')).toBe(8);
+    expect(kindCounts.get('Watchpoint')).toBe(9);
     expect(kindCounts.get('Steam Achievement')).toBe(82);
+
+    const ncHits = runSearch('NeverCrisis', true, 5);
+    expect(ncHits.some((h) => h.id === 'nevercrisis-server')).toBe(true);
   });
 
   it('returns the 8 Saga Quick Jumps targeting campaigns on empty or punctuation-only queries', () => {

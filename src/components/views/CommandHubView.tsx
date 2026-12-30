@@ -270,14 +270,88 @@ export const CommandHubView = memo(function CommandHubView({
           </aside>
         </div>
 
-        <div className="deck-callout-amber space-y-1.5 p-3.5 text-sm">
+        <div className="deck-callout-amber space-y-2 p-3.5 text-sm">
           <p className="font-deck font-bold text-[var(--accent-amber-strong)]">
-            Archival Edition Notice (Verified Final Game State)
+            Official Service Offline (October 2026 EoS) — Preservation &amp; NeverCrisis Alternative
           </p>
           <p className="text-[var(--text-secondary)]">
-            Square Enix permanently closed <em>Final Fantasy VII: Ever Crisis</em> servers across iOS, Android, and PC (Steam) on <strong>October 6, 2026 (11:00 PM PDT) / October 7, 2026 (15:00 JST)</strong> at Ver. 4.0.10 with no offline mode. This Command Deck preserves the complete final permanent game — all <strong>7 Compilation story campaigns (42 chapters + 5 Character Quests)</strong>, <strong>16 playable characters</strong>, <strong>10 Summon Trials</strong>, <strong>7 Battle Towers</strong>, <strong>21 Crisis Dungeons</strong>, <strong>Highwind &amp; Chocobo Expeditions</strong>, <strong>Bestiary</strong>, <strong>Permanent Armory &amp; 59 Materia Synthesis Recipes</strong>, and <strong>82 Steam Achievements</strong> — while keeping retired limited-time events separate from permanent completion.
+            Square Enix permanently shut down official <em>Final Fantasy VII: Ever Crisis</em> servers across iOS, Android, and PC (Steam) on <strong>October 6, 2026 (11:00 PM PDT) / October 7, 2026 (15:00 JST)</strong> at Ver. 4.0.10 with no official offline mode. This Command Deck preserves the complete final permanent game — all <strong>7 Compilation story campaigns (42 chapters + 5 Character Quests)</strong>, <strong>16 playable characters</strong>, <strong>10 Summon Trials</strong>, <strong>7 Battle Towers</strong>, <strong>21 Crisis Dungeons</strong>, <strong>Highwind &amp; Chocobo Expeditions</strong>, <strong>Bestiary</strong>, <strong>Permanent Armory &amp; 59 Materia Synthesis Recipes</strong>, and <strong>82 Steam Achievements</strong>.
+          </p>
+          <p className="text-[var(--text-secondary)]">
+            <strong>Only playable alternative today (if you still have your PC game files):</strong>{' '}
+            <a
+              href="https://github.com/DelistedCloud/NeverCrisis"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--accent-teal-strong)] underline underline-offset-2 hover:opacity-85"
+            >
+              DelistedCloud/NeverCrisis
+            </a>{' '}
+            — a free, fan-made self-hosted local server for Windows 10/11 x64 that keeps the single-player stories, dungeons, Battle Towers, solo events, Chocobos, Highwind, and crafting playable offline on your own machine.
           </p>
         </div>
+
+        <section
+          id="nevercrisis-server"
+          aria-labelledby="nevercrisis-heading"
+          className="deck-inset space-y-3 p-4 text-xs sm:text-sm"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-teal-strong)]">
+                Community Offline Preservation Server (Windows 10/11 x64)
+              </p>
+              <h2 id="nevercrisis-heading" className="font-deck text-base font-bold">
+                Playing Offline with NeverCrisis (Requires Existing ~47 GB Steam/PC Files)
+              </h2>
+            </div>
+            <a
+              href="https://github.com/DelistedCloud/NeverCrisis"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="deck-btn-ghost deck-touch inline-flex items-center gap-1.5 px-3 text-xs font-semibold"
+            >
+              <span>GitHub: DelistedCloud/NeverCrisis</span>
+              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+
+          <div className="grid gap-3 md:grid-cols-3 text-xs">
+            <div className="space-y-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3">
+              <h3 className="font-deck text-sm font-bold text-[var(--accent-amber-strong)]">
+                1. Required Existing Files &amp; Setup
+              </h3>
+              <ul className="list-disc space-y-1 pl-4 text-[var(--text-secondary)]">
+                <li><strong>Windows 10/11 x64</strong> with <strong>port 443 free</strong> (no Steam client or internet needed).</li>
+                <li>Your own complete <strong>~47 GB PC install</strong>: <code>FF7EC.exe</code>, <code>GameAssembly.dll</code>, <code>FF7EC_Data\</code> (387 MB), and critically <strong><code>octo\</code> (46.5 GB / ~235,000 files)</strong> downloaded while servers were live — without <code>octo\</code>, battles cannot load.</li>
+                <li>Unzip NeverCrisis into the game folder and run <strong><code>FF7ECServer.exe</code></strong> (accept one-time per-launch Windows <code>hosts</code> admin prompt; cleaned up on exit).</li>
+              </ul>
+            </div>
+
+            <div className="space-y-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3">
+              <h3 className="font-deck text-sm font-bold text-[var(--accent-teal-strong)]">
+                2. What Works vs. Permanently Gone
+              </h3>
+              <p className="text-[var(--text-secondary)]">
+                <strong className="text-[var(--text-primary)]">Works:</strong> All story campaigns, side &amp; character stories, dungeons, Battle Towers, daily quests, solo events (incl. Clash &amp; Crisis Battle; reopen ended events via <code>events.ini</code> or <code>--reopen-events</code>), banners open through Oct 7, 2026, shops, crafting, Chocobos, Highwind, season pass, and a solo personal guild (<code>solo_counts_as_coop</code> is ON by default so solo clears count for co-op missions).
+              </p>
+              <p className="text-[var(--text-secondary)]">
+                <strong className="text-[var(--accent-amber-strong)]">Does Not Work:</strong> Online Co-op matchmaking/private rooms, Guild Battles, joining other guilds, Friends, Rankings, Damage Challenge, Featured/Crossover draw tabs (odds deleted by service), real-money shop, and account transfer.
+              </p>
+            </div>
+
+            <div className="space-y-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3">
+              <h3 className="font-deck text-sm font-bold text-[var(--accent-violet-strong)]">
+                3. Useful Config, CLI &amp; Save Backups
+              </h3>
+              <ul className="list-disc space-y-1 pl-4 text-[var(--text-secondary)]">
+                <li><strong><code>config.ini</code>:</strong> <code>reopen_events</code>, <code>keep_expired_items</code>, <code>infinite_crystals</code>, <code>infinite_stamina</code>, <code>infinite_gil</code>, <code>unlock_season_pass</code>, and <code>solo_counts_as_coop</code>.</li>
+                <li><strong>CLI flags:</strong> <code>FF7ECServer.exe --give crystals=3000</code> (see <code>items.txt</code>), <code>--reopen-events</code>, <code>--reset-account</code>, <code>--restore-account</code>.</li>
+                <li><strong>Back up saves together:</strong> copy <code>data\</code>, <code>save\GameSave\</code>, and <code>ff7ec_account_id.txt</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
       </header>
 
       <section aria-labelledby="hub-buckets-heading" className="deck-card deck-module space-y-3 p-4 sm:p-5">

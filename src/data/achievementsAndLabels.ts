@@ -32,7 +32,7 @@ export interface PlatformEditionMatrix {
 
 export const PLATFORM_EDITION_MATRIX: PlatformEditionMatrix = {
   eosSummary:
-    'Service permanently closed across PC (Steam), iOS, and Android on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST) at Ver. 4.0.10 following the July 7–8, 2026 End of Service notice. Red Crystal sales halted on July 7–8, 2026, Steam installs were delisted, no offline or story-viewer app was released, and account data was scheduled for deletion. Statutory refunds for unused paid Red Crystals applied solely in Japan (Oct 8, 2026 – Mar 15, 2027 23:59 JST via Square Enix Japan Support) and Taiwan (Aug 31 – Oct 6, 2026 23:00 PDT at NT$0.24/Red Crystal; closed).',
+    'Official service permanently closed across PC (Steam), iOS, and Android on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST) at Ver. 4.0.10 with no official offline mode or story viewer. Red Crystal sales halted July 7–8, 2026 and Steam installs were delisted. The sole way to keep playing single-player today is the fan-made self-hosted local server NeverCrisis (github.com/DelistedCloud/NeverCrisis) on Windows 10/11 x64 — provided you still retain your own complete ~47 GB PC installation including the 46.5 GB octo/ asset folder (online Co-op, Guild Battles, Damage Challenge, Rankings, and Featured/Crossover draws remain permanently unavailable).',
   platforms: [
     {
       platform: 'PC (Steam)',
@@ -44,7 +44,7 @@ export const PLATFORM_EDITION_MATRIX: PlatformEditionMatrix = {
         'No Steam Cloud sync. Required Square Enix Bridge (Title Screen Menu -> Link Data) with Steam Overlay enabled so the login browser could open; simultaneous logins blocked and VPNs banned.',
       currencyAndAdsNote:
         'Paid Red Crystals locked to Steam storefront (free Blue Crystals transferred). Supported up to 120 FPS, but lacked mobile daily ad rewards (missing ~3,000+ free Blue Crystals/month if Steam-only).',
-      statusAtEoS: 'New installs disabled at Jul 2026 announcement; servers permanently shut down Oct 6/7, 2026.',
+      statusAtEoS: 'Official servers permanently shut down Oct 6/7, 2026. Single-player remains playable offline ONLY via DelistedCloud/NeverCrisis if you kept your complete ~47 GB Steam install (incl. octo/ folder).',
     },
     {
       platform: 'iOS (App Store)',
