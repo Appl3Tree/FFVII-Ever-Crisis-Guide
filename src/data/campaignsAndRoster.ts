@@ -12,7 +12,7 @@ export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
     severity: 'Critical',
     whenItHappens: 'Permanent service shutdown on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST)',
     whatToDo:
-      'Official service ended across iOS, Android, and PC (Steam) with no official offline mode or story-viewer app, and Steam downloads were delisted after Red Crystal sales halted on July 7–8, 2026. All 82 Steam Achievements are now permanently unobtainable. Unused paid Red Crystal refund claims remained open only in Japan through March 15, 2027 (23:59 JST; Taiwan closed October 6, 2026). Community preservation options: watch Faz Faz\'s 44-video full-story archive (~35 hours via NiaMeowDB covering FFVII, Crisis Core, First Soldier Ep. I & II, Dirge of Cerberus, all 5 Character Quests, and 23 events), or run the self-hosted Ver. 4.0.10 PC single-player server NeverCrisis (https://github.com/DelistedCloud/NeverCrisis — Windows 10/11 x64, requires your own complete ~47 GB Steam install including octo/; solo_counts_as_coop enabled by default, while Co-op, Guild Battles, Damage Challenge, Rankings, and Featured/Crossover draws remain offline).',
+      'Official service ended across iOS, Android, and PC (Steam) with no official offline mode or story-viewer app, and Steam downloads were removed after Red Crystal sales halted on July 7–8, 2026. All 82 Steam Achievements are now permanently unobtainable. Unused paid Red Crystal refund claims remained open only in Japan through March 15, 2027 (23:59 JST; Taiwan closed October 6, 2026). Community preservation options: watch Faz Faz\'s 44-video full-story archive (~35 hours via NiaMeowDB covering FFVII, Crisis Core, First Soldier Ep. I & II, Dirge of Cerberus, all 5 Character Quests, and 23 events), or play single-player offline on Windows 10/11 x64 using the fan-made Ver. 4.0.10 local server NeverCrisis (https://github.com/DelistedCloud/NeverCrisis — requires your own complete ~47 GB Steam installation including the octo/ folder; solo clears count toward co-op missions by default, while live accounts, online Co-op, Guild Battles, Damage Challenge, Rankings, and Featured/Crossover draws remain permanently unavailable).',
     targetView: 'achievements',
     targetAnchorId: 'ach-01',
     recoveryStatus: 'eos-archived',
@@ -124,21 +124,22 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     sigilPriority: 'Scorpion: ✕ Cross / △ Triangle · Airbuster: ✕ Cross / ◇ Diamond · Reno: △ Triangle / ✕ Cross',
     tacticalChecklist: [
-      'Scorpion Sentinel & Airbuster: weak Lightning (+100%) & Ice (+100% on Scorpion); resist Fire (80%) — Airbuster also negates Earth (100%).',
-      'Break Scorpion Sentinel\'s Counter / Target Search quickly and shift to Defense Stance before Tail Laser.',
+      'New System — ATB Command Stances (Attack / Defense): Tap the stance button in battle to switch your whole party between Attack Stance (boosts damage and lets every ability chip boss Sigils) and Defense Stance (cuts incoming damage and boosts healing right before a big boss attack).',
+      'New System — Sigil Breaks: When a boss enters a Stream Phase, hit it in Attack Stance with abilities matching the shape above its bar (◯, △, ✕, or ◇) to stun it and cancel its big attack.',
+      'Scorpion Sentinel & Airbuster: weak Lightning (+100%) & Ice (+100% on Scorpion); resist Fire (80%) — Airbuster also negates Earth (100%). Shift to Defense Stance before Tail Laser.',
       'Reno: weak Ice (+100%), resists Lightning (80%) — save Blizzard Materia for Sector 5 church and shatter Pyramid immediately.',
     ],
     storyPartyTip:
       'Story Quests cost 0 Stamina. Cloud and Barret handle Mako Reactor 1 cleanly; slot Thunder or Blizzard Materia on Cloud for 2x weakness damage against Scorpion Sentinel and Airbuster.',
     warningBanner:
-      'Ver. 4.0.10 End of Service Archive: Official servers closed permanently on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST) with no official offline mode. Community preservation: watch Faz Faz\'s 44-video full-story archive (~35 hours via NiaMeowDB) or replay single-player locally with NeverCrisis (https://github.com/DelistedCloud/NeverCrisis, requiring an existing ~47 GB PC install incl. octo/). Clearing chapters with the Story Party awarded bonus First Clear Blue Crystals, while Free Party let players bypass character-level walls.',
-    unlocks: 'Character Statstreams, Crisis Core Story & Another Dungeons (Main 3-4); Solo Content & Core Exchanges (Sub 1-3); Chocobo Expeditions at Player Lv. 5',
+      'Ver. 4.0.10 End of Service Archive: Official servers closed permanently on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST) with no official offline mode. This guide works as a full archival reference; to watch the story, see Faz Faz\'s 44-video archive (~35 hours via NiaMeowDB), or to play single-player offline on Windows PC using your own existing ~47 GB Steam files (including octo/), see NeverCrisis (https://github.com/DelistedCloud/NeverCrisis). Clearing chapters with the Story Party awarded bonus First Clear Blue Crystals, while Free Party let players bypass character-level walls.',
+    unlocks: 'Character Streams (Statstreams), Crisis Core Story & Another Dungeons (Main 3-4); Solo Content & Core Exchanges (Sub 1-3); Chocobo Expeditions at Player Lv. 5',
     scopes: ['story-campaign', 'steam-achievement', 'archival-note'],
     linkedBossIds: ['boss-scorpion-sentinel', 'boss-airbuster', 'boss-reno'],
     linkedAchievementIds: ['ach-01'],
     linkedShopIds: ['shop-03', 'shop-07', 'shop-08', 'shop-09', 'shop-10', 'shop-11', 'shop-12', 'shop-13'],
     levelMilestoneCallout:
-      'Player Lv. 5 (Chocobo Expeditions) & Zero-Stamina Character Quests: Reaching Player Lv. 5 during FFVII Ch. 1 unlocks Chocobo Expeditions & the Chocobo Exchange — open Expedition Slots 2 (500 Crystals) and 3 (1,500 Crystals) immediately and push each region to 75% to unlock the next zone. All 5 Character Quests (Cloud, Tifa, Aerith, Barret, Zack) cost 0 Stamina and feed the Swordsman\'s Shield Highwind Collection Relic milestone.',
+      'New Systems — Character Streams, R. Abilities & Player Lv. 5 Chocobo Expeditions: Main 3-4 opens Character Streams (each hero\'s upgrade board where Memories and Pieces raise HP, attack, defense, and Limit Breaks). As you level weapons, R. Abilities (Reinforcement Abilities) grant passive stat boosts — Main Weapon, Ultimate Weapon, and Main Gear give 100% of their points, while offhand, sub-weapons, and sub-gear give half (rounded down per slot). Reaching Player Lv. 5 unlocks Chocobo Expeditions & the Chocobo Exchange — open Slots 2 (500 Crystals) and 3 (1,500 Crystals) early and push each region to 75% to unlock the next zone. All 5 Character Quests cost 0 Stamina and feed the Swordsman\'s Shield Highwind Collection Relic milestone.',
     inlineShopUnlocks: [
       {
         shopId: 'shop-03',
@@ -283,13 +284,13 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     linkedAchievementIds: ['ach-02', 'ach-03'],
     linkedShopIds: ['shop-06', 'shop-07'],
     levelMilestoneCallout:
-      'Player Lv. 20 Milestone (Highwind Airship) & Main 4-2 Materia Synthesis: Expand Materia Synthesis to 5 slots early (100 / 300 / 500 Crystals). Upon hitting Player Lv. 20 right after FFVII Ch. 2 / First Soldier Ch. 1, upgrade Highwind Hull Lv. 6 -> Engine Lv. 6 on Day 1 to secure an 8-hour overnight idle cap!',
+      'New System — Materia Synthesis (Main 4-2) & Player Lv. 20 Highwind Airship: Materia Synthesis lets you craft spells and ◯/△/✕ Ruin sigil-breaking materia over time, adding Catalysts to raise star rarity and bonus stats — expand to 5 slots early (100 / 300 / 500 Crystals). Upon hitting Player Lv. 20 right after FFVII Ch. 2 / First Soldier Ch. 1, upgrade Highwind Hull Lv. 6 -> Engine Lv. 6 on Day 1 to secure an 8-hour overnight idle cap!',
     inlineShopUnlocks: [
       {
         shopId: 'shop-06',
         milestoneGate: 'Player Lv. 20 Unlock — Highwind Airship (30-Min Idle Ticks)',
         recommendedBuys: [
-          'Day-1 priority (Kamigame): Highwind Hull Lv. 6 -> Engine Lv. 6 (8-hour overnight storage cap vs. 5h base) -> Stabilizer (Paint Cans) -> Propeller (Rare discovery).',
+          'Day-1 priority: Highwind Hull Lv. 6 -> Engine Lv. 6 (8-hour overnight storage cap vs. 5h base) -> Stabilizer (Paint Cans) -> Propeller (Rare discovery).',
           'Always carry ◯ / △ / ✕ / ◇ Sigils into Highwind Rare Enemy fights (1-hour expiry!) because enemy identity stays hidden until a Golden Bomb appears.',
           'Feed Astrowind into the 14 Highwind Collection Relics for permanent roster-wide stats and potency passives.',
         ],
@@ -357,7 +358,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     },
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-ff7-03',
@@ -407,7 +408,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-ff7-04',
@@ -446,7 +447,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-ff7-05',
@@ -466,10 +467,10 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     tacticalChecklist: [
       'Mysterious Ninja takes 3x Fire (+200%) with lower PDEF (100 vs. 200 MDEF) — physical Fire closes the recruitment duel rapidly.',
       'Mythril Mine duo: target Elena with Fire (+100%, resists Ice 80%) and Rude with Wind (+150%, resists Fire 80%) while maintaining PATK Down + PDEF Up.',
-      'Bottomswell lacks an archived enemy-stat master table — use Neutral or Wind DPS, ATK Down, AoE healing, and manual Defense Stance.',
+      'Against Bottomswell off Under Junon, use Neutral or Wind DPS, ATK Down, AoE healing, and manual Defense Stance.',
     ],
     storyPartyTip:
-      'Pair Wind damage for Rude (+150% weak, Fire 80% resist) with Fire damage for Elena (+100% weak, Ice 80% resist) and Mysterious Ninja (+200% weak). Against Bottomswell off Under Junon (master-data stat table unarchived), bring sustained AoE healing, MATK/PATK Down, and neutral or Wind/Lightning burst.',
+      'Pair Wind damage for Rude (+150% weak, Fire 80% resist) with Fire damage for Elena (+100% weak, Ice 80% resist) and Mysterious Ninja (+200% weak). Against Bottomswell off Under Junon, bring sustained AoE healing, MATK/PATK Down, and neutral or Wind/Lightning burst.',
     unlocks: 'Yuffie Playable Debut',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-mysterious-ninja', 'boss-rude', 'boss-elena'],
@@ -497,7 +498,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-ff7-06',
@@ -509,7 +510,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     summary:
       'Crossing the ocean on the Shinra Cargo Ship triggers a battle against Jenova-BIRTH. After passing Costa del Sol and Corel, Cait Sith joins at the Gold Saucer before Barret confronts Dyne in Corel Prison.',
     objectives: [
-      'Defeat Jenova-BIRTH aboard the Cargo Ship using sustained neutral DPS and MDEF mitigation.',
+      'Defeat Jenova-BIRTH aboard the Cargo Ship using sustained neutral DPS and strong magic defense.',
       'Reach Costa del Sol, Mt. Corel, and the Gold Saucer to recruit Cait Sith.',
       'Resolve Barret\'s duel against Dyne in Corel Prison and clear the Chapter 6 Extra Section.',
     ],
@@ -547,7 +548,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-ff7-07',
@@ -597,7 +598,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-ff7-08',
@@ -613,14 +614,14 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Clear the Wutai arc against Rapps and survive the Gold Saucer Battle Square gauntlet.',
       'Complete the Keystone climax and the Chapter 8 Extra Section.',
     ],
-    sigilPriority: 'Rapps: ◯ Circle (dungeon scaling) · Palmer: unarchived story encounter (pack ◯ / △ / ✕ Ruin coverage)',
+    sigilPriority: 'Rapps: ◯ Circle (dungeon scaling) · Palmer: pack ◯ / △ / ✕ Ruin coverage',
     tacticalChecklist: [
-      'Palmer lacks an archived numeric enemy-stat table — bring reliable Neutral DPS, DEF Down, and standard party heals.',
+      'For Palmer in Rocket Town, bring reliable Neutral DPS, DEF Down, and standard party heals.',
       'Rapps is weak Wind (+100%) and resists Water (80%) with 100 PDEF / 100 MDEF — slot Aero / Aero Blow on Yuffie and Cloud (watch for Cloak of Wind physical counters in dungeon scaling).',
       'Multiple Story Party lineups rotate through this chapter; equip universal Boost HP and Boost PATK/MATK sub-weapons.',
     ],
     storyPartyTip:
-      'Rapps is weak to Wind (+100%) and resists Water (80%). For Palmer in Rocket Town (master-data stat table unarchived), bring steady neutral DPS and basic DEF Down; because this chapter spreads across multiple Story Party lineups including Cid and Yuffie, carry universal Boost HP and Boost PATK/MATK sub-weapons.',
+      'Rapps is weak to Wind (+100%) and resists Water (80%). For Palmer in Rocket Town, bring steady neutral DPS and basic DEF Down; because this chapter spreads across multiple Story Party lineups including Cid and Yuffie, carry universal Boost HP and Boost PATK/MATK sub-weapons.',
     unlocks: 'Cid Playable Debut',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-rapps'],
@@ -638,7 +639,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-ff7-09',
@@ -688,7 +689,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-ff7-10',
@@ -705,13 +706,13 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Overcome Jenova-DEATH in Main Section 2 EP2 (Whirlwind Maze, 157,100 recommended Power) using physical-leaning neutral DPS.',
       'Survive the Junon aftermath and finish the Chapter 10 Extra Section.',
     ],
-    sigilPriority: 'Schizo & Jenova-DEATH: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    sigilPriority: 'Schizo & Jenova-DEATH: pack ◯ / △ / ✕ Ruin coverage',
     tacticalChecklist: [
-      'Schizo\'s master-data stat table was never archived — run Neutral DPS with AoE MDEF Up and MATK Down to weather dual-element breaths safely.',
+      'Against Schizo on Gaea\'s Cliff, run Neutral DPS with AoE MDEF Up and MATK Down to weather dual-element breaths safely.',
       'Jenova-DEATH (157,100 Power) is Neutral with 75 PDEF vs. 200 MDEF and heavy Magic damage — deploy Physical attackers, PDEF Down, MATK Down, and AoE MDEF Up.',
     ],
     storyPartyTip:
-      'Against Schizo on Gaea\'s Cliff (unarchived in enemy-stat), bring neutral non-elemental DPS and AoE MDEF Up so dual-element breaths never wipe Story Party. Jenova-DEATH carries zero elemental weakness and splits defenses heavily toward MDEF (200 MDEF vs. 75 PDEF), making physical attackers with PDEF Down far faster than casters.',
+      'Against Schizo on Gaea\'s Cliff, bring neutral non-elemental DPS and AoE MDEF Up so dual-element breaths never wipe Story Party. Jenova-DEATH carries zero elemental weakness and splits defenses heavily toward MDEF (200 MDEF vs. 75 PDEF), making physical attackers with PDEF Down far faster than casters.',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-jenova-death'],
     linkedAchievementIds: ['ach-18', 'ach-19'],
@@ -729,7 +730,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-ff7-11',
@@ -770,7 +771,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-ff7-12',
@@ -787,13 +788,13 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Defeat Heidegger and Scarlet\'s Proud Clod inside the Midgar raid.',
       'Confront Heretic Hojo at the Sister Ray and clear the Chapter 12 Extra Section.',
     ],
-    sigilPriority: 'Diamond Weapon / Proud Clod / Heretic Hojo: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    sigilPriority: 'Diamond Weapon / Proud Clod / Heretic Hojo: pack ◯ / △ / ✕ Ruin coverage',
     tacticalChecklist: [
-      'Diamond Weapon and Proud Clod lack archived enemy-stat tables — bring high-OB Neutral DPS, PDEF/MDEF Down, ATK Down, and manual Defense Stance on big bursts.',
+      'For Diamond Weapon and Proud Clod, bring high-OB Neutral DPS, PDEF/MDEF Down, ATK Down, and manual Defense Stance on big bursts.',
       'Heretic Hojo is Neutral with balanced 200 PDEF / 200 MDEF and equal PATK/MATK — anchor with Aerith or Matt carrying status cleanses and AoE DEF Up.',
     ],
     storyPartyTip:
-      'For Diamond Weapon and Proud Clod (master-data stat tables unarchived), run high-OB neutral DPS with PDEF/MDEF Down, AoE defensive buffs, and manual Defense Stance on big bursts. Heretic Hojo has neutral affinities with balanced 200 PDEF / 200 MDEF; bring a dedicated Healer (Aerith or Matt) with party DEF buffs and status cleanses.',
+      'For Diamond Weapon and Proud Clod, run high-OB neutral DPS with PDEF/MDEF Down, AoE defensive buffs, and manual Defense Stance on big bursts. Heretic Hojo has neutral affinities with balanced 200 PDEF / 200 MDEF; bring a dedicated Healer (Aerith or Matt) with party DEF buffs and status cleanses.',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-hojo'],
     linkedAchievementIds: ['ach-22', 'ach-23'],
@@ -811,7 +812,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-ff7-13',
@@ -830,14 +831,14 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     sigilPriority: 'Safer-Sephiroth: ◇ Diamond (Exceed Lv. 25 ref: Dispel ×15, Heartless Angel ×30 + Dmg ×15, Safer Flare ×40 + Dmg ×15)',
     tacticalChecklist: [
-      'Jenova-SYNTHESIS and Bizarro-Sephiroth story stat tables were not archived — run high-OB Neutral DPS, DEF/ATK Down, and AoE defensive buffs.',
+      'For Jenova-SYNTHESIS and Bizarro-Sephiroth, run high-OB Neutral DPS, DEF/ATK Down, and AoE defensive buffs.',
       'Safer-Sephiroth demands ◇ Diamond Sigil coverage and immediate AoE Heal + Veil / AoE MDEF Up + Defense Stance for Heartless Angel -> Supernova.',
       'Clearing Main Section 3 - EP3 permanently unlocks Cloud\'s LB4 (Omnislash, Charge Speed 7000).',
     ],
     storyPartyTip:
-      'For the opening Northern Cave gauntlet against Jenova-SYNTHESIS and Bizarro-Sephiroth (story master-data unarchived), layer PDEF/MDEF Down, ATK Down, and AoE heals with high-OB neutral DPS. Pack Diamond Sigil coverage and AoE MDEF/PDEF mitigation for Safer-Sephiroth\'s Heartless Angel -> Supernova sequence and manual Defense Stance timing.',
+      'For the opening Northern Cave gauntlet against Jenova-SYNTHESIS and Bizarro-Sephiroth, layer PDEF/MDEF Down, ATK Down, and AoE heals with high-OB neutral DPS. Pack Diamond Sigil coverage and AoE MDEF/PDEF buffs for Safer-Sephiroth\'s Heartless Angel -> Supernova sequence and time Defense Stance manually.',
     warningBanner:
-      'Finale Unlock & EoS Milestone: Clearing Main Section 3 - EP3 permanently unlocks Cloud\'s Lv. 1 Omnislash (Charge Speed 7000). Released September 6, 2026, this chapter completed the main FFVII campaign one month prior to End of Service.',
+      'Finale Unlock & Shutdown Milestone: Clearing Main Section 3 - EP3 permanently unlocks Cloud\'s Lv. 1 Omnislash (Charge Speed 7000). Released September 6, 2026, this chapter completed the main FFVII campaign one month before End of Service.',
     unlocks: 'Cloud\'s 4th Limit Break: Omnislash (Main Section 3 - EP3)',
     scopes: ['story-campaign', 'steam-achievement', 'archival-note'],
     linkedBossIds: ['boss-safer-sephiroth'],
@@ -847,7 +848,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
         bossId: 'boss-safer-sephiroth',
         bossName: 'Safer-Sephiroth',
         spoilerSafeBossName: 'Final Northern Cave Boss',
-        weakness: 'Base story stat table unarchived · Exceed Lv. 25 favored Lightning Magic',
+        weakness: 'Exceed Lv. 25 favored Lightning Magic (bring neutral or Lightning bursts)',
         immuneOrResist: 'Wall self-buffs PDEF/MDEF Up + Veil',
         mustBreakSigil: '◇ Diamond (×15–×40 in Exceed)',
         keyReward: 'Unlocks Cloud LB4: Omnislash (Main Section 3 - EP3)',
@@ -859,7 +860,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       gateId: 'gate-ff7-13-finale',
       title: 'Archival Pre-Cutoff Gate — Northern Cave Finale & Ver. 4.0.10 Closure Checklist',
       cutoffSummary:
-        'Historical Ver. 4.0.10 finale checklist (live servers closed Oct 6, 2026 with no offline mode) — confirm Ch. 12 completion, Limit Break mission tracking rules, and EoS archive status:',
+        'Historical Ver. 4.0.10 finale checklist (live servers closed Oct 6, 2026 with no offline mode) — confirm Ch. 12 completion, Limit Break mission tracking rules, and End-of-Service archive status:',
       safeSummary:
         'Safe to Advance (Archive Checklist Clear) — Pre-finale FFVII chapter and Ver. 4.0.10 archival rules reviewed.',
       recoveryStatus: 'eos-archived',
@@ -953,7 +954,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-cc-02',
@@ -991,7 +992,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-cc-03',
@@ -1029,7 +1030,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-cc-04',
@@ -1046,11 +1047,11 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     sigilPriority: 'Bahamut family: ◇ Diamond',
     tacticalChecklist: [
-      'Bahamut Fury\'s story stat table was not archived (Bahamut is Neutral) — rely on high-OB Neutral DPS with Manaward / MDEF-All Guild sub-weapons.',
+      'Against Bahamut Fury and Bahamut, rely on high-OB Neutral DPS with Manaward / MDEF-All Guild sub-weapons.',
       'Layer MATK Down and shift manually into Defense Stance before Megaflare-class bursts on Zack and Aerith.',
     ],
     storyPartyTip:
-      'For both Bahamut Fury in the main arc (story master-data unarchived) and Bahamut in the Extra Section, slot Manaward or an MDEF-All Guild sub-weapon on Zack and Aerith, layer MATK Down, and shift to Defense Stance before Megaflare-tier magic bursts.',
+      'For both Bahamut Fury in the main arc and Bahamut in the Extra Section, slot Manaward or an MDEF-All Guild sub-weapon on Zack and Aerith, layer MATK Down, and shift to Defense Stance before Megaflare-tier magic bursts.',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-bahamut'],
     linkedAchievementIds: ['ach-31', 'ach-32'],
@@ -1058,7 +1059,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       {
         bossId: 'boss-bahamut',
         bossName: 'Bahamut Fury & Bahamut (Extra)',
-        weakness: 'Neutral (Bahamut Fury stats unarchived; Bahamut Neutral)',
+        weakness: 'Neutral (Non-Elemental)',
         immuneOrResist: 'Zero elemental weakness',
         mustBreakSigil: '◇ Diamond',
         staggerOrDebuffTrigger: 'Manaward / MDEF-All Guild sub-weapons + MATK Down',
@@ -1067,7 +1068,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-cc-05',
@@ -1108,7 +1109,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-cc-06',
@@ -1148,7 +1149,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-cc-07',
@@ -1187,7 +1188,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-cc-08',
@@ -1228,7 +1229,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
 
   // =========================================================================
@@ -1263,7 +1264,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     linkedAchievementIds: ['ach-41', 'ach-42'],
     linkedShopIds: ['shop-04', 'shop-05', 'shop-02', 'shop-06'],
     levelMilestoneCallout:
-      'Guilds (Main 1-3), Crisis Materia Recipes (B10F -> Crisis Dungeons), & Player Lv. 20 Highwind: Join an active Guild immediately after Main 1-3 ("Ribbit") for Guild Materia Catalyst bonuses and passive Guild Low Medals. Clearing Main 4-1 -> Midgar Falls B10F unlocks Crisis Dungeons — Normal Rank C/A clears in early dungeons (cd-01..cd-09) unlock Elemental Blow, Breach/Mana Breach, Debrave/Defaith, and Esuna recipes, while Hard Rank C clears in cd-15..cd-20 unlock all 6 Elemental Breach recipes (and cd-21 unlocks Bravery)! At Player Lv. 20, pair Highwind Hull Lv. 6 + Engine Lv. 6 with your Guild Highwind Bonus.',
+      'New System — Crisis Dungeons (B10F), Guilds (Main 1-3) & Player Lv. 20 Highwind: Join a Guild right after Main 1-3 ("Ribbit") for Materia Catalyst bonuses and passive Guild Low Medals. Clearing Main 4-1 -> Midgar Falls B10F unlocks Crisis Dungeons — multi-boss exploration runs that spend weekly Dungeon Keys and reward Crisis Medals plus Materia Synthesis recipes (Normal Rank C/A in cd-01..cd-09 unlocks Elemental Blow, Breach/Mana Breach, Debrave/Defaith, and Esuna; Hard Rank C in cd-15..cd-20 unlocks all 6 Elemental Breaches, and cd-21 unlocks Bravery). At Player Lv. 20, pair Highwind Hull Lv. 6 + Engine Lv. 6 with your Guild Highwind Bonus.',
     inlineShopUnlocks: [
       {
         shopId: 'shop-04',
@@ -1338,7 +1339,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     },
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Chapter replayable at 0 Stamina; un-tracked Dungeon Key runs cost weekly-replenishing keys (+3/week) rather than causing permanent loss (EoS Oct 6, 2026).',
+      'Chapter replayable at 0 Stamina; un-tracked Dungeon Key runs cost weekly-replenishing keys (+3/week) rather than causing permanent loss (service closed Oct 6, 2026).',
   },
   {
     id: 'story-fs1-02',
@@ -1376,7 +1377,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-fs1-03',
@@ -1398,6 +1399,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     storyPartyTip:
       'Bring Lucia\'s defensive debuffs (Mad Minute) and Matt\'s AoE heal to keep Team Glenn healthy through multi-wave ruin fights.',
+    unlocks: 'Summon Quests (Solo Content -> Trial of Ifrit Normal unlocks Growth -> Summons)',
+    levelMilestoneCallout:
+      'New System — Summons & Summon Pacts: Clearing First Soldier Ep. I Ch. 3 unlocks Summon Quests under Solo Content. Clear the initial Trial of Ifrit (Normal) first to open Growth -> Summons, then tap Start on a Summon\'s Pact mission before spending Dungeon Keys on its required Crisis Dungeons so every clear counts toward binding it. Once bound, a Summon equips in a character\'s Limit Break slot for a powerful attack when its gauge fills.',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-spooky-balloon'],
     linkedAchievementIds: ['ach-45', 'ach-46'],
@@ -1414,7 +1418,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-fs1-04',
@@ -1452,7 +1456,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-fs1-05',
@@ -1468,7 +1472,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Clear Cawpine Caverns and defeat Mole Crawler (weak to Lightning & Earth).',
       'Finish the Chapter 5 Extra Section.',
     ],
-    sigilPriority: 'Mole Crawler: None (focus elemental burst & MDEF mitigation)',
+    sigilPriority: 'Mole Crawler: None (focus elemental burst & magic defense)',
     tacticalChecklist: [
       'Mole Crawler is weak Lightning (+100%) & Earth (+100%) and resists Wind (80%), with slightly lower MDEF (200 vs. 250 PDEF).',
       'In Very Hard scaling, Mole Crawler resists PATK/MATK/PDEF Down — lean on Magic carries and party AoE MDEF Up against Tear Gas Bomb -> Blazing Ray.',
@@ -1492,7 +1496,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-fs1-06',
@@ -1530,7 +1534,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-fs1-07',
@@ -1569,7 +1573,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-fs1-08',
@@ -1608,7 +1612,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
 
   // =========================================================================
@@ -1652,7 +1656,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-fs2-02',
@@ -1690,7 +1694,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-fs2-03',
@@ -1728,7 +1732,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-fs2-04',
@@ -1766,7 +1770,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-fs2-05',
@@ -1793,7 +1797,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     linkedAchievementIds: ['ach-64'],
     recoveryStatus: 'story-replay',
     recoveryNote:
-      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
+      'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 shutdown).',
   },
   {
     id: 'story-fs2-06',
@@ -1810,13 +1814,13 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Overcome Revenant Mother Alissa to conclude Episode II.',
       'Clear the Episode II Chapter 6 Extra Section to complete all 11 Episode II Steam Achievements.',
     ],
-    sigilPriority: 'Finale Gauntlet: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin + manual Defense Stance)',
+    sigilPriority: 'Finale Gauntlet: pack ◯ / △ / ✕ Ruin + manual Defense Stance',
     tacticalChecklist: [
       'Stage 1 (Shadow Sephiroth & Shadow Angeal): Neutral duo — burn Shadow Sephiroth (100 PDEF/MDEF) before Shadow Angeal (200 PDEF/MDEF).',
       'Stage 2 (Revenant Mother Alissa): Neutral finale with 500 PDEF / 500 MDEF — layer Angeal PDEF Up, PATK/MATK Down, DEF Down, and manual Defense Stance.',
     ],
     storyPartyTip:
-      'Bring a full DEF-mitigation setup (Angeal PDEF Up + MATK/PATK Down) and manual Defense Stance for the two-stage finale gauntlet.',
+      'Bring a full defense setup (Angeal PDEF Up + MATK/PATK Down) and manual Defense Stance for the two-stage finale gauntlet.',
     warningBanner:
       'Permanent vs. Limited-Time Note: THE FIRST SOLDIER: Episode - Three Ex-SOLDIERs (Oct 1–29, 2025, set in 1999 with boss Gallonbaloir Patres) remained a limited-time Seasonal Story event and was never converted into a permanent Story Mode chapter.',
     scopes: ['story-campaign', 'steam-achievement', 'archival-note'],
@@ -1856,13 +1860,13 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Battle Bahamut SIN in Edge and complete the climactic showdown against Sephiroth.',
       'Clear Remembrance of Joy and Pain to unlock Sephiroth (Original) as a playable character.',
     ],
-    sigilPriority: 'Bahamut SIN & Sephiroth: no archived fixed story sigil (pack ◇ Diamond / ◯ / △ / ✕ coverage)',
+    sigilPriority: 'Bahamut SIN & Sephiroth: pack ◇ Diamond / ◯ / △ / ✕ coverage',
     tacticalChecklist: [
       'Bahamut SIN (up to 2,000 PDEF/MDEF) and Sephiroth (100 PDEF/MDEF) are both Neutral DPS checks — layer PDEF/MDEF Down + AoE MDEF/PDEF Up.',
       'Clearing Remembrance of Joy and Pain unlocks Sephiroth (Original), who cannot share gear, weapons, or Solo party slots with Young Sephiroth.',
     ],
     storyPartyTip:
-      'Both Bahamut SIN and Sephiroth are neutral DPS checks; prioritize AoE MDEF/PDEF mitigation and strong non-elemental carries.',
+      'Both Bahamut SIN and Sephiroth are neutral DPS checks; prioritize AoE MDEF/PDEF buffs and strong non-elemental carries.',
     warningBanner:
       'Permanent Event Conversion & Roster Lock: Debuted as a limited-time 2nd Anniversary Seasonal Story (Sep 6 – Oct 22, 2025) before converting to permanent Story Mode (retaining clear status without re-issuing First Clear rewards). Sephiroth (Original) cannot share weapons, gear, or party slots with Young Sephiroth, and this campaign carries no Steam Achievements.',
     unlocks: 'Sephiroth (Original) Playable Character (clear Remembrance of Joy and Pain)',
@@ -1925,13 +1929,13 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Repel Deepground forces in Kalm and follow Vincent\'s alliance with the WRO.',
       'Defeat Azul the Cerulean / Arch Azul and confront Rosso over the Protomateria.',
     ],
-    sigilPriority: 'Arch Azul & Rosso: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    sigilPriority: 'Arch Azul & Rosso: pack ◯ / △ / ✕ Ruin coverage',
     tacticalChecklist: [
       'Arch Azul is weak Wind (+100%, 100 PDEF / 100 MDEF) — Vincent\'s Shortbarrel or Aero/Aero Blow clears Part 1 quickly.',
-      'Rosso\'s master-data stat table was never archived — bring Vincent\'s Galian Roar / S1976C (PATK/MATK Down), party PDEF Up, and manual Defense Stance.',
+      'Against Rosso, bring Vincent\'s Galian Roar / S1976C (PATK/MATK Down), party PDEF Up, and manual Defense Stance.',
     ],
     storyPartyTip:
-      'Invest in Vincent\'s Galian Roar or S1976C (AoE MATK Down) before tackling Story Party sections so his solo/duo segments stay smooth; against Rosso (master-data stat table unarchived), bring PATK Down, PDEF Up, and manual Defense Stance.',
+      'Invest in Vincent\'s Galian Roar or S1976C (AoE MATK Down) before tackling Story Party sections so his solo/duo segments stay smooth; against Rosso, bring PATK Down, PDEF Up, and manual Defense Stance.',
     warningBanner:
       'Permanent Event Conversion: Parts 1–3 debuted as limited-time Seasonal Story events (Jan–Jun 2026) before converting into permanent Story Mode without re-awarding First Clear rewards or adding Steam Achievements.',
     scopes: ['story-campaign', 'archival-note'],
@@ -1950,7 +1954,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'converted-seasonal',
     recoveryNote:
-      'Converted Seasonal Story -> Permanent 0-Stamina Mode (0 Steam Achievements; retired at Oct 6, 2026 EoS).',
+      'Converted Seasonal Story -> Permanent 0-Stamina Mode (0 Steam Achievements; service closed Oct 6, 2026).',
   },
   {
     id: 'story-doc-02',
@@ -1965,13 +1969,13 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Breach Deepground headquarters alongside Reeve\'s WRO assault.',
       'Defeat Rosso the Crimson and Nero the Sable to reach the final sanctum.',
     ],
-    sigilPriority: 'Rosso & Nero the Sable: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    sigilPriority: 'Rosso & Nero the Sable: pack ◯ / △ / ✕ Ruin coverage',
     tacticalChecklist: [
-      'Rosso the Crimson\'s numeric stats are unarchived — pair high-OB Neutral DPS with PATK Down and party PDEF Up.',
+      'Against Rosso the Crimson, pair high-OB Neutral DPS with PATK Down and party PDEF Up.',
       'Nero the Sable is Neutral with heavy 2,000 PDEF / 2,000 MDEF and 4x higher PATK — stack PDEF/MDEF Down, PATK Down, and sustained AoE healing.',
     ],
     storyPartyTip:
-      'Against Rosso the Crimson (master-data stat table unarchived), layer PATK Down and party PDEF Up with neutral high-OB DPS. Nero the Sable has neutral elemental affinities and high 2,000 PDEF / 2,000 MDEF — bring DEF Down debuffs and sustained party healing.',
+      'Against Rosso the Crimson, layer PATK Down and party PDEF Up with neutral high-OB DPS. Nero the Sable has neutral elemental affinities and high 2,000 PDEF / 2,000 MDEF — bring DEF Down debuffs and sustained party healing.',
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: ['boss-nero'],
     linkedAchievementIds: [],
@@ -1989,7 +1993,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'converted-seasonal',
     recoveryNote:
-      'Converted Seasonal Story -> Permanent 0-Stamina Mode (0 Steam Achievements; retired at Oct 6, 2026 EoS).',
+      'Converted Seasonal Story -> Permanent 0-Stamina Mode (0 Steam Achievements; service closed Oct 6, 2026).',
   },
   {
     id: 'story-doc-03',
@@ -2005,13 +2009,13 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Defeat Weiss the Immaculate inside the Mako Reactor 0 core.',
       'Overcome Omega Weapon to complete the Dirge of Cerberus EC Edition arc.',
     ],
-    sigilPriority: 'Weiss the Immaculate & Omega Weapon: no archived fixed story sigil (pack ◯ / △ / ✕ Ruin coverage)',
+    sigilPriority: 'Weiss the Immaculate & Omega Weapon: pack ◯ / △ / ✕ Ruin coverage',
     tacticalChecklist: [
       'Weiss the Immaculate is Neutral with 1,000 PDEF / 1,000 MDEF and 4x higher PATK — pair PDEF/PATK Down + party PDEF Up with Vincent\'s Chaos Rampage (LB3).',
-      'Omega Weapon\'s story stat table was not archived — keep the same DEF Down + AoE defensive buff shell and manual Defense Stance on big bursts.',
+      'Against Omega Weapon, keep the same DEF Down + AoE defensive buff setup and shift manually to Defense Stance on big bursts.',
     ],
     storyPartyTip:
-      'Weiss the Immaculate is neutral with 1,000 PDEF / 1,000 MDEF and high PATK — pair PDEF/PATK Down with Vincent\'s Chaos Rampage (LB3, Charge Speed 4000) and an AoE Healer; maintain the same DEF Down + AoE defensive buff shell against Omega Weapon (story master-data unarchived) with manual Defense Stance before big bursts.',
+      'Weiss the Immaculate is neutral with 1,000 PDEF / 1,000 MDEF and high PATK — pair PDEF/PATK Down with Vincent\'s Chaos Rampage (LB3, Charge Speed 4000) and an AoE Healer; keep the same DEF Down and AoE defensive buffs against Omega Weapon, using manual Defense Stance before big bursts.',
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: ['boss-weiss'],
     linkedAchievementIds: [],
@@ -2029,7 +2033,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     ],
     recoveryStatus: 'converted-seasonal',
     recoveryNote:
-      'Converted Seasonal Story -> Permanent 0-Stamina Mode (0 Steam Achievements; retired at Oct 6, 2026 EoS).',
+      'Converted Seasonal Story -> Permanent 0-Stamina Mode (0 Steam Achievements; service closed Oct 6, 2026).',
   },
 
   // =========================================================================
@@ -2048,13 +2052,13 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Follow Aphromia and Rodd through the early Shinra vs. Avalanche operations.',
       'Confront Fuhito\'s Raven forces and complete Chapter 1.',
     ],
-    sigilPriority: 'Post-snapshot Jul 2026 release — enemy stat & sigil tables unarchived (pack ◯ / △ / ✕ Ruin)',
+    sigilPriority: 'Pack ◯ / △ / ✕ Ruin coverage (check in-game stage preview)',
     tacticalChecklist: [
-      'No numeric master-data stats were archived for Before Crisis Ch. 1 (Fuhito\'s Raven forces).',
-      'Use Free Party with a high-OB Neutral Attacker, dedicated AoE Healer, and ATK/DEF debuffer, shifting manually to Defense Stance on telegraphed hits.',
+      'Use Free Party with a high-OB Neutral Attacker, dedicated AoE Healer, and ATK/DEF debuffer.',
+      'Shift manually to Defense Stance before telegraphed boss bursts and keep party HP topped up across Raven waves.',
     ],
     storyPartyTip:
-      'Before Crisis story bosses (including Fuhito\'s Raven forces) released in Jul–Aug 2026 after master-data enemy-stat snapshots ended, so exact numeric affinities are not archived. Use Free Party with your top balanced trio (high-OB neutral Attacker + AoE Healer + DEF/ATK debuffer) and manual Defense Stance on telegraphed bursts.',
+      'Use Free Party with your strongest balanced trio (high-OB neutral Attacker + AoE Healer + DEF/ATK debuffer), check the stage preview for any elemental weaknesses, and shift manually to Defense Stance on telegraphed bursts.',
     warningBanner:
       'Final Archival Campaign (No Steam Achievements): Before Crisis Chapters 1–3 released between July 8 and August 26, 2026 after the End of Service notice to conclude the full Compilation story, and did not add Steam Achievements.',
     scopes: ['story-campaign', 'archival-note'],
@@ -2077,13 +2081,13 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Complete the Turks defense operations across Nibelheim, Wutai, Rocket Town, and Corel.',
       'Clash with Fuhito and witness Tseng succeed Verdot as Director.',
     ],
-    sigilPriority: 'Post-snapshot Aug 2026 release — enemy stat & sigil tables unarchived (pack ◯ / △ / ✕ Ruin)',
+    sigilPriority: 'Pack ◯ / △ / ✕ Ruin coverage (check in-game stage preview)',
     tacticalChecklist: [
-      'No numeric master-data stats were archived for Before Crisis Ch. 2 (multi-location Fuhito & Raven skirmishes).',
-      'Carry high-OB Non-Elemental DPS, PDEF/MDEF Down, PATK/MATK Down, and steady AoE healing across back-to-back waves.',
+      'Carry high-OB Non-Elemental DPS, PDEF/MDEF Down, PATK/MATK Down, and steady AoE healing across back-to-back multi-location waves.',
+      'Keep defensive buffs active and shift to Defense Stance before Fuhito\'s heavy attacks.',
     ],
     storyPartyTip:
-      'Exact numeric affinities for Before Crisis Ch. 2 (Fuhito & Raven skirmishes, Aug 2026) were never captured in community master-data tables; pack versatile non-elemental high-OB DPS, PDEF/MDEF Down, ATK Down, and AoE healing for back-to-back multi-location waves.',
+      'Pack versatile non-elemental high-OB DPS, PDEF/MDEF Down, ATK Down, and AoE healing to handle the back-to-back multi-location skirmishes against Fuhito and Raven forces cleanly.',
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: [],
     linkedAchievementIds: [],
@@ -2104,13 +2108,13 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Break Shinra\'s encirclement and defeat Fuhito.',
       'Overcome Zirconiade to conclude Before Crisis EC Edition.',
     ],
-    sigilPriority: 'Post-snapshot Aug 2026 finale — enemy stat & sigil tables unarchived (pack ◇ / ◯ / △ / ✕ Ruin)',
+    sigilPriority: 'Pack ◇ / ◯ / △ / ✕ Ruin coverage (check in-game stage preview)',
     tacticalChecklist: [
-      'No numeric master-data stats were archived for Fuhito or Zirconiade.',
-      'Deploy your strongest Free Party shell (high-OB Neutral DPS + AoE Healer + PDEF/MDEF & ATK Down + AoE defensive buffs) and time manual Defense Stance before Zirconiade\'s ultimate bursts.',
+      'Deploy your strongest Free Party trio (high-OB Neutral DPS + AoE Healer + PDEF/MDEF & ATK Down + AoE defensive buffs).',
+      'Time manual Defense Stance right before Zirconiade\'s ultimate bursts and heal immediately afterward.',
     ],
     storyPartyTip:
-      'Exact numeric affinities for Before Crisis Ch. 3 (Fuhito and Zirconiade, Aug 2026) were not archived in master-data tables; run high-OB neutral DPS, PDEF/MDEF Down, AoE MDEF/PDEF Up, reliable ATK Down, and manual Defense Stance before Zirconiade\'s ultimate bursts.',
+      'Run high-OB neutral DPS, PDEF/MDEF Down, AoE MDEF/PDEF Up, reliable ATK Down, and manual Defense Stance before Zirconiade\'s ultimate bursts to close out Before Crisis cleanly.',
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: [],
     linkedAchievementIds: [],

@@ -44,7 +44,7 @@ export const R_ABILITY_PRESETS: readonly RAbilityPreset[] = [
     capPoints: 100,
     maxLevel: 10,
     category: 'Defensive',
-    summary: 'Primary universal survival R. Ability (100-pt Lv. 10 cap; exact curve verified via Kamigame).',
+    summary: 'Primary universal survival R. Ability (100-pt Lv. 10 cap).',
     maxBonusLabel: '+250 HP & +100% HP (100 pts)',
     levelBonuses: [
       'Lv. 1 (1 pt): +25 / +5%',
@@ -65,7 +65,7 @@ export const R_ABILITY_PRESETS: readonly RAbilityPreset[] = [
     capPoints: 55,
     maxLevel: 7,
     category: 'Offensive',
-    summary: 'Active only while in Attack Stance with Command Gauge maxed (55-pt Lv. 7 cap; exact curve verified via Kamigame).',
+    summary: 'Active only while in Attack Stance with the Command Gauge maxed (55-pt Lv. 7 cap).',
     maxBonusLabel: '+80% Ability Potency at Max Attack Stance (55 pts)',
     levelBonuses: [
       'Lv. 1 (1 pt): +5%',
@@ -238,7 +238,7 @@ export const MATERIA_SYNTH_RULES: MateriaSynthRules = {
     { stat: 'PDEF / MDEF', lv1: '5 – 6', perRoll: '+4 – 6', maxLv10: '25 – 36' },
   ],
   provenanceNote:
-    'Complete 59-entry master-data catalog verified via NiaMeowDB (meowdb.com/db/ff7-ec/materia) and Kamigame recipe tables (kamigame.jp): 34 core recipes unlocked via FFVII Ch. 2 Main 4-2, Synth Quests, and Crisis Dungeons + 12 5-star -ra / -ra Blow + 12 5-star Refined -ra / -ra Blow (Advanced Synthesis Books from events) + Faith (Dirge event / Co-op Medal Exchange). Event-only sigil elemental books (Egg Hunt, FF6, FF13, DQ Tact, AC, NieR) are separate limited variants. Sub-stats roll at Lv. 2/3/4/5 (max-Lv. 5) or Lv. 2/4/6/8/10 (max-Lv. 10); unlocking a locked slot consumes 1 roll.',
+    'Includes all 59 permanent Materia Synthesis recipes: 34 core recipes from FFVII Ch. 2 Main 4-2, Synthesis Quests, and Crisis Dungeons, plus 24 advanced 5-star -ra / Refined books and Faith (Co-op Medal Exchange). Sub-stats roll at Lv. 2/3/4/5 (max-Lv. 5) or Lv. 2/4/6/8/10 (max-Lv. 10); unlocking a locked slot uses 1 roll.',
 };
 
 // ===========================================================================
@@ -568,8 +568,8 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     name: 'Assault Scorpion',
     category: 'Crisis Dungeon',
     whereFound: 'Shinra Building Very Hard Crisis Dungeon',
-    weaknesses: 'Shinra Building VH: None (Lv. 96 master-data variant: Fire +100%)',
-    resistances: 'Shinra Building VH: Fire (Lv. 96 master-data variant: Ice 80%)',
+    weaknesses: 'Shinra Building VH: None (Lv. 96 high-difficulty variant: Fire +100%)',
+    resistances: 'Shinra Building VH: Fire (Lv. 96 high-difficulty variant: Ice 80%)',
     sigils: 'None',
     validDebuffs: 'PATK Down, MATK Down (Immune to PDEF & MDEF Down)',
     statusVulnerabilities: 'Immune to Poison, Darkness, Silence, Fatigue, Fog',
@@ -1016,13 +1016,13 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     spoilerSafeName: 'Final Northern Cave Boss',
     category: 'Story Boss',
     whereFound: 'FFVII Ch. 13 (Main Section 3 EP3) & Limited-Time Exceed Challenge (Sep 2026)',
-    weaknesses: 'Exceed Lv. 25 favored Lightning Magic (+200% Battle Effect; base story affinity not archived in enemy-stat)',
-    resistances: 'None listed in Exceed Lv. 25 breakdown',
+    weaknesses: 'Exceed Lv. 25 favored Lightning Magic (+200% Battle Effect); story weaknesses vary',
+    resistances: 'None listed in Exceed Lv. 25 encounter',
     sigils: '◇ Diamond (Exceed Lv. 25: A-Dispel ×15, Heartless Angel ×30 + Damage Sigil ×15, Safer Flare ×40 + Damage Sigil ×15)',
     validDebuffs: 'PATK/MATK/PDEF/MDEF control; Wall applies self PDEF/MDEF Up + Veil',
     statusVulnerabilities: 'Inflicts Pain, Sadness, Enfeeble, LB Seal, and Fear',
     tactics:
-      'Verified from Kamigame Exceed Lv. 25 guide: opens with Heartless Angel (drops party HP to 1) straight into Supernova — answer immediately with AoE Heal + Veil / AoE MDEF Up. Pack ◇ Diamond Sigil weapons (failing any Stream Phase triggers Supernova) and push burst during Interrupt windows.',
+      'In the Exceed Lv. 25 encounter, opens with Heartless Angel (drops party HP to 1) straight into Supernova — answer immediately with AoE Heal + Veil / AoE MDEF Up. Pack ◇ Diamond Sigil weapons (failing any Stream Phase triggers Supernova) and push burst damage during Interrupt windows.',
   },
   {
     id: 'boss-a-rejector',

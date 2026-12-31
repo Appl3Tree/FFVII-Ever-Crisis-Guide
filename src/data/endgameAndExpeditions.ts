@@ -649,8 +649,8 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
       },
       {
         floor: 'B50F (Archival Note)',
-        boss: 'Ramuh (community-reported 2nd Anniv. wall)',
-        affinityAndSigil: 'Full B50F enemy stat tables were not archived on Kamigame/Fandom',
+        boss: 'Ramuh (2nd Anniversary expansion floor)',
+        affinityAndSigil: 'Check stage preview — detailed B50F enemy stats are unavailable',
         battleEffect: 'Added in 2nd Anniversary update (Sep 7, 2025)',
         counterStrategy:
           'Community reports flag Amber B50F Ramuh as a steep wipe check; bring Water DPS, Lightning Resist / MDEF Up (Barret Escutcheon Cannon), MATK Down, and cleanse/heal coverage.',
@@ -694,8 +694,8 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
       },
       {
         floor: 'B50F (Archival Note)',
-        boss: '2nd Anniversary expansion floor (unarchived stat table)',
-        affinityAndSigil: 'Full B50F enemy stat tables were not archived on Kamigame/Fandom',
+        boss: '2nd Anniversary expansion floor (B50F)',
+        affinityAndSigil: 'Check stage preview — detailed B50F enemy stats are unavailable',
         battleEffect: 'Added in 2nd Anniversary update (Sep 7, 2025)',
         counterStrategy:
           'Anchor with Aerith (Fairy Tale / Breath of the Earth), Cait Sith (◯ Circle Overspeed & buffs), and Yuffie/Zack elemental or neutral carries tuned to the stage preview.',
@@ -739,8 +739,8 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
       },
       {
         floor: 'B50F (Archival Note)',
-        boss: '2nd Anniversary expansion floor (unarchived stat table)',
-        affinityAndSigil: 'Full B50F enemy stat tables were not archived on Kamigame/Fandom',
+        boss: '2nd Anniversary expansion floor (B50F)',
+        affinityAndSigil: 'Check stage preview — detailed B50F enemy stats are unavailable',
         battleEffect: 'Added in 2nd Anniversary update (Sep 7, 2025)',
         counterStrategy:
           'Rely on Matt (Centipede), Lucia (△ Triangle Overspeed & debuffs), Glenn (Tank), and Young Sephiroth (Sephiroth (Original) cannot enter).',
@@ -784,8 +784,8 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
       },
       {
         floor: 'B50F (Archival Note)',
-        boss: '2nd Anniversary expansion floor (unarchived stat table)',
-        affinityAndSigil: 'Full B50F enemy stat tables were not archived on Kamigame/Fandom',
+        boss: '2nd Anniversary expansion floor (B50F)',
+        affinityAndSigil: 'Check stage preview — detailed B50F enemy stats are unavailable',
         battleEffect: 'Added in 2nd Anniversary update (Sep 7, 2025)',
         counterStrategy:
           'Exact 3-unit lock: lean on Aerith AoE heal/cleanse, Vincent S1976C / Galian Roar, and Lucia Marine Shooter / Mad Minute (△ Triangle Overspeed).',
@@ -829,8 +829,8 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
       },
       {
         floor: 'B50F (Archival Note)',
-        boss: '2nd Anniversary expansion floor (unarchived stat table)',
-        affinityAndSigil: 'Full B50F enemy stat tables were not archived on Kamigame/Fandom',
+        boss: '2nd Anniversary expansion floor (B50F)',
+        affinityAndSigil: 'Check stage preview — detailed B50F enemy stats are unavailable',
         battleEffect: 'Added in 2nd Anniversary update (Sep 7, 2025)',
         counterStrategy:
           'Exact 3-unit lock: Angeal Stalwart Integrity + Type-91 Two-Hander (◇ Diamond), Zack Black Whiskers / Twinkling Star, and Red XIII Pilot\'s Collar / Silver Collar.',
@@ -874,8 +874,8 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
       },
       {
         floor: 'B50F (Archival Note)',
-        boss: '2nd Anniversary expansion floor (unarchived stat table)',
-        affinityAndSigil: 'Full B50F enemy stat tables were not archived on Kamigame/Fandom',
+        boss: '2nd Anniversary expansion floor (B50F)',
+        affinityAndSigil: 'Check stage preview — detailed B50F enemy stats are unavailable',
         battleEffect: 'Added in 2nd Anniversary update (Sep 7, 2025)',
         counterStrategy:
           'Exact 3-unit lock: Matt Centipede + ◇ Diamond rapiers, Cid Pole Axe / Flayer (✕ Cross Overspeed), and Yuffie multi-element DPS.',

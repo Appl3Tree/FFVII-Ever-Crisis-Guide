@@ -240,14 +240,14 @@ export const CommandHubView = memo(function CommandHubView({
           >
             NeverCrisis
           </a>{' '}
-          is a free fan project for offline solo play on Windows 10/11 x64. You’ll need your own complete Steam installation (about 47 GB, including the <code>octo</code> folder). It cannot recover live-service accounts or bring back online play. To watch the full narrative without local PC files, see{' '}
+          is a free fan project for playing on your own on Windows 10 or 11 (64-bit). You need your own complete Steam installation (about 47 GB, including the <code>octo</code> folder). You can’t bring back your old account or play online. If you no longer have the files, you can watch the story in{' '}
           <a
             href="https://meowdb.com/db/ff7-ec/story-archive"
             target="_blank"
             rel="noopener noreferrer"
             className="font-semibold text-[var(--accent-teal-strong)] underline underline-offset-2"
           >
-            NiaMeowDB’s Faz Faz 44-video Story Archive
+            this 44-video story archive
           </a>{' '}
           (~35 hours covering FFVII, Crisis Core, First Soldier Ep. I &amp; II, Dirge of Cerberus, all 5 Character Quests, and 23 events).
         </p>
@@ -260,9 +260,9 @@ export const CommandHubView = memo(function CommandHubView({
             <div className="space-y-2">
               <h3 className="font-deck font-bold text-[var(--text-primary)]">Before you install</h3>
               <ul className="list-disc space-y-1 pl-4">
-                <li>Use Windows 10/11 x64 with port 443 available. You won’t need Steam running or an internet connection to play.</li>
-                <li>Your installation needs <code>FF7EC.exe</code>, <code>GameAssembly.dll</code>, <code>FF7EC_Data\</code>, and the <code>octo\</code> folder (about 46.5 GB) downloaded while servers were live. Battles won’t load without it.</li>
-                <li>Back up the game folder first. NeverCrisis replaces <code>UnityPlayer.dll</code> and <code>steam_api64.dll</code>. Unzip it into the game folder and run <code>FF7ECServer.exe</code>. It asks for permission to update the Windows hosts file each launch and removes its entries on exit.</li>
+                <li>Check that your copy includes the <code>octo</code> folder you downloaded while the game was live. Battles won’t load without it.</li>
+                <li>Follow the NeverCrisis setup instructions linked above. Make a copy of your game folder first: the project replaces two game files and temporarily changes a Windows network setting while it runs.</li>
+                <li>Once set up, you can play without Steam running or an internet connection.</li>
               </ul>
             </div>
             <div className="space-y-2">
@@ -277,9 +277,8 @@ export const CommandHubView = memo(function CommandHubView({
             <div className="space-y-2">
               <h3 className="font-deck font-bold text-[var(--text-primary)]">Saves and settings</h3>
               <ul className="list-disc space-y-1 pl-4">
-                <li>Back up <code>data\</code>, <code>save\GameSave\</code>, and <code>ff7ec_account_id.txt</code> together.</li>
-                <li>Reopen solo events in <code>events.ini</code> or with <code>--reopen-events</code>. The project’s instructions explain <code>config.ini</code> settings for currencies, stamina, expired items, and the season pass.</li>
-                <li>See the project’s instructions for adding items with <code>--give</code> (item IDs are in <code>items.txt</code>), starting fresh with <code>--reset-account</code>, or restoring with <code>--restore-account</code>.</li>
+                <li>To keep your offline progress, back up <code>data</code>, <code>save\GameSave</code>, and <code>ff7ec_account_id.txt</code> together.</li>
+                <li>The project’s instructions explain how to reopen solo events, change resource settings, or restore a save. Make a backup before starting over.</li>
               </ul>
             </div>
           </div>

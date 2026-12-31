@@ -260,7 +260,7 @@ export function AchievementsArchiveView({
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="platform-matrix-heading" className="inline-flex items-center gap-2 font-deck text-lg font-bold">
             <HolocronShardIcon className="h-5 w-5 text-[var(--accent-teal-strong)]" aria-hidden={true} />
-            Platform Parity &amp; End-of-Service Archive Matrix
+            Platform Comparison &amp; End-of-Service Archive
           </h2>
           <div role="group" aria-label="Highlight your primary platform" className="flex flex-wrap gap-1.5">
             {(['steam', 'ios', 'android'] as const satisfies readonly GuidePlatform[]).map((p) => (
@@ -282,15 +282,16 @@ export function AchievementsArchiveView({
         <div className="deck-callout-amber space-y-1.5 p-3 text-xs sm:text-sm">
           <p>{PLATFORM_EDITION_MATRIX.eosSummary}</p>
           <p>
-            <strong>Offline Self-Hosted Server Repository:</strong>{' '}
+            <strong>Play Offline on PC (Existing Steam Files Required):</strong>{' '}
             <a
               href="https://github.com/DelistedCloud/NeverCrisis"
               target="_blank"
               rel="noopener noreferrer"
               className="font-semibold text-[var(--accent-teal-strong)] underline underline-offset-2 hover:opacity-85"
             >
-              https://github.com/DelistedCloud/NeverCrisis
-            </a>
+              DelistedCloud/NeverCrisis
+            </a>{' '}
+            (Windows 10/11 x64 fan server for solo play using your own ~47 GB Steam installation; does not restore online co-op or live accounts).
           </p>
           <p>
             <strong>Full Story Video Archive (Faz Faz · 44 Videos / ~35 Hours):</strong>{' '}

@@ -13,7 +13,7 @@ export const SCOPE_OPTIONS: readonly ScopeOption[] = [
   { id: 'expeditions-growth', label: 'Expeditions & Roster', shortLabel: 'Growth' },
   { id: 'progression-warning', label: 'Pitfalls & Gates', shortLabel: 'Warnings' },
   { id: 'steam-achievement', label: 'Steam Achievements', shortLabel: 'Steam' },
-  { id: 'archival-note', label: 'Archival / EoS Notes', shortLabel: 'Archive' },
+  { id: 'archival-note', label: 'Archive & Shutdown Notes', shortLabel: 'Archive' },
 ];
 
 export function matchesScope(

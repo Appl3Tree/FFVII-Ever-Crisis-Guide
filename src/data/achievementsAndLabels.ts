@@ -32,14 +32,14 @@ export interface PlatformEditionMatrix {
 
 export const PLATFORM_EDITION_MATRIX: PlatformEditionMatrix = {
   eosSummary:
-    'Official service permanently closed across PC (Steam), iOS, and Android on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST) at Ver. 4.0.10 with no official offline mode or story viewer. Red Crystal sales halted July 7–8, 2026 and Steam installs were delisted. The sole way to keep playing single-player today is the fan-made self-hosted local server NeverCrisis (github.com/DelistedCloud/NeverCrisis) on Windows 10/11 x64 — provided you still retain your own complete ~47 GB PC installation including the 46.5 GB octo/ asset folder (online Co-op, Guild Battles, Damage Challenge, Rankings, and Featured/Crossover draws remain permanently unavailable).',
+    'Official service permanently closed across PC (Steam), iOS, and Android on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST) at Ver. 4.0.10 with no official offline mode or story viewer. Red Crystal sales halted July 7–8, 2026, and Steam downloads were removed. This guide serves as a complete archival reference; if you still have your own complete ~47 GB Steam installation (including the 46.5 GB octo/ folder) on Windows 10/11 x64, the fan-made local server NeverCrisis (github.com/DelistedCloud/NeverCrisis) lets you replay single-player content offline (online Co-op, Guild Battles, Damage Challenge, Rankings, live account recovery, and Featured/Crossover draws remain permanently unavailable).',
   platforms: [
     {
       platform: 'PC (Steam)',
-      storefront: 'Steam Store (App ID 2484110 — delisted at EoS)',
+      storefront: 'Steam Store (App ID 2484110 — removed at shutdown)',
       launchDate: 'December 6, 2023 PT / December 7, 2023 UTC/JST',
       achievementsNote:
-        'Exclusive host of all 82 Official Steam Achievements (66 Story/Extra + 16 Battle Towers; retroactive unlock upon linking a mobile account while servers were live; permanently unobtainable post-EoS). Before Crisis Ch. 1–3, Advent Children, and Dirge of Cerberus did not add Steam Achievements.',
+        'Exclusive host of all 82 Official Steam Achievements (66 Story/Extra + 16 Battle Towers; retroactive unlock upon linking a mobile account while servers were live; permanently unobtainable after shutdown). Before Crisis Ch. 1–3, Advent Children, and Dirge of Cerberus did not add Steam Achievements.',
       crossSaveRule:
         'No Steam Cloud sync. Required Square Enix Bridge (Title Screen Menu -> Link Data) with Steam Overlay enabled so the login browser could open; simultaneous logins blocked and VPNs banned.',
       currencyAndAdsNote:
