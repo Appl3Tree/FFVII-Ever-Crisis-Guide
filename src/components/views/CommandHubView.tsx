@@ -275,10 +275,12 @@ export const CommandHubView = memo(function CommandHubView({
               </p>
             </div>
             <div className="space-y-2">
-              <h3 className="font-deck font-bold text-[var(--text-primary)]">Saves and settings</h3>
+              <h3 className="font-deck font-bold text-[var(--text-primary)]">Saves and known differences</h3>
               <ul className="list-disc space-y-1 pl-4">
                 <li>To keep your offline progress, back up <code>data</code>, <code>save\GameSave</code>, and <code>ff7ec_account_id.txt</code> together.</li>
                 <li>The project’s instructions explain how to reopen solo events, change resource settings, or restore a save. Make a backup before starting over.</li>
+                <li><strong>Story recruits:</strong> In NeverCrisis, new story recruits match the level of your lowest-level character. The official game’s rule isn’t confirmed.</li>
+                <li><strong>Battle drops:</strong> NeverCrisis estimates the odds for non-guaranteed drops from recorded play. The official odds for those drops weren’t included in the game files.</li>
               </ul>
             </div>
           </div>

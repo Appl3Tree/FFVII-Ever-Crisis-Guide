@@ -73,19 +73,21 @@ All gameplay claims, story chapters, character stats/roles, summon trials, tower
 
 ## Unknown / Unverified Data
 
-Because *Final Fantasy VII: Ever Crisis* was an online live-service game whose global servers permanently closed on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST) at Ver. 4.0.10, several late-lifecycle server-side values were never archived by community databases (`meowdb.com/db/ff7-ec/enemy-stat`, `kamigame.jp/ffviiec`, `finalfantasy.fandom.com`). All omitted or unavailable numeric values are excluded from rendered stat cards rather than fabricated:
+The official servers closed on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST), at Ver. 4.0.10. Full stats for the encounters below did not appear in the public references checked. The [NeverCrisis README](https://github.com/DelistedCloud/NeverCrisis) says the project keeps the published game tables and text and can reopen ended solo events. It mentions October 7 for retained draws, but does not list the encounters archived or establish where their stats were stored.
 
 1. **Late-2026 Story Boss Numeric Stat Tables (HP, PDEF/MDEF, Elemental Affinities & Fixed Sigil Counts):**
    - **Affected Encounters:** *Bottomswell* (FFVII Ch. 5), *Palmer* (FFVII Ch. 8), *Schizo* (FFVII Ch. 10), *Diamond Weapon* & *Proud Clod* (FFVII Ch. 12), *Jenova-SYNTHESIS* & *Bizarro-Sephiroth* (FFVII Ch. 13), *Safer-Sephiroth* base story encounter (FFVII Ch. 13 — only the Sep 2026 Exceed Challenge Lv. 25 breakdown was published on Kamigame), *Bahamut Fury* (Crisis Core Ch. 4), *Rosso the Crimson* (Dirge of Cerberus Parts 1–2), *Omega Weapon* (Dirge of Cerberus Part 3), and *Before Crisis* Ch. 1–3 bosses (*Fuhito*, Raven squads, *Zirconiade*).
-   - **Why Unavailable:** Community `enemy-stat` master-data snapshots stopped capturing new story encounter tables before these chapters concluded in mid-to-late 2026, and live servers are permanently closed.
-   - **Player-Facing Handling:** Strategy notes give safe neutral-DPS, ATK/DEF debuff, and manual Defense Stance guidance without inventing fake HP or elemental percentage tables.
+   - **Why Unavailable:** Not recorded in the public community archives checked (`meowdb.com`, `kamigame.jp`, `finalfantasy.fandom.com`, or the public `DelistedCloud/NeverCrisis` README).
+   - **What players can do:** If a stage opens in NeverCrisis, check its own preview for weaknesses and sigils. The guide gives non-elemental damage, healing, debuff, and Defense Stance advice without applying the Exceed fight’s stats to the story boss.
 
 2. **Weapon Colosseum B50F Expansion Floor Enemy Stat Tables (All 6 Towers):**
-   - **Affected Encounters:** *The Amber*, *Cerulean*, *Emerald*, *Golden*, *Azure*, and *Peridot Towers* B50F (added in the 2nd Anniversary update, Sep 7, 2025). Community reports identified *Ramuh* on Amber B50F, but full B50F enemy stat/sigil tables were never archived across Kamigame, Fandom, or NiaMeowDB.
-   - **Why Unavailable:** Live-service tower expansion floor tables were server-side and unarchived before shutdown.
-   - **Player-Facing Handling:** B40F walls retain full verified breakdowns; B50F rows direct players to check the in-game stage preview (when playing offline via NeverCrisis) alongside roster-specific counter guidance.
+   - **Affected Encounters:** *The Amber*, *Cerulean*, *Emerald*, *Golden*, *Azure*, and *Peridot Towers* B50F (added in the 2nd Anniversary update, Sep 7, 2025). Community reports identified *Ramuh* on Amber B50F, but full B50F enemy stat/sigil tables were not located in Kamigame, Fandom, NiaMeowDB, or the `DelistedCloud/NeverCrisis` README.
+   - **Why Unavailable:** Not recorded in the public community archives checked.
+   - **Player-Facing Handling:** B40F walls retain full verified breakdowns; all 6 B50F rows note that detailed stats were not recorded in the public archives checked and advise checking the in-game stage preview if playing locally via NeverCrisis (with Amber B50F noting reported *Ramuh*).
 
-3. **Non-Guaranteed Battle Drop Chances & Story-Join Character Level Rule (Live Service & NeverCrisis):**
+3. **Non-Guaranteed Battle Drop Chances & Story-Join Character Level Rule (Live Service vs. NeverCrisis):**
    - **Affected Systems:** Non-guaranteed stage drop rates (bonus weapon/materia drops per clear) and the exact live-service formula for initial level when a character joins via Story Mode.
-   - **Why Unavailable:** Drop probabilities were evaluated server-side and never shipped in client data tables (as documented in `DelistedCloud/NeverCrisis` README, offline preservation uses estimates from recorded play).
-   - **Player-Facing Handling:** Exact drop rates are omitted rather than guessed.
+   - **Directly Documented NeverCrisis Distinction (`https://github.com/DelistedCloud/NeverCrisis#known-differences-from-the-real-service`):**
+     - **Non-guaranteed battle drop chances** were never shipped in the client game data (unlike draw odds, which come from the game's own final tables for banners open through October 7, 2026), so NeverCrisis uses **estimates from recorded play**.
+     - **Story-join character level:** In NeverCrisis, a character who joins through the story **arrives at the level of your weakest character** (the original live-service rule is unknown).
+   - **Player-Facing Handling:** Exact drop rates are omitted rather than guessed, and both NeverCrisis distinctions are surfaced directly in `CommandHubView.tsx` and `campaignsAndRoster.ts` (`wp-eos-archive`).

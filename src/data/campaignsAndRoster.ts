@@ -5,6 +5,9 @@ import type {
   StoryChapterEntry,
 } from '../types/guide';
 
+const LATE_BOSS_ARCHIVE_NOTE =
+  'The public archives checked don’t give full stats for this fight. The official servers shut down October 7, 2026. If the stage loads in NeverCrisis, check its preview for weaknesses and sigils.';
+
 export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
   {
     id: 'wp-eos-archive',
@@ -12,7 +15,7 @@ export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
     severity: 'Critical',
     whenItHappens: 'Permanent service shutdown on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST)',
     whatToDo:
-      'Official service ended across iOS, Android, and PC (Steam) with no official offline mode or story-viewer app, and Steam downloads were removed after Red Crystal sales halted on July 7–8, 2026. All 82 Steam Achievements are now permanently unobtainable. Unused paid Red Crystal refund claims remained open only in Japan through March 15, 2027 (23:59 JST; Taiwan closed October 6, 2026). Community preservation options: watch Faz Faz\'s 44-video full-story archive (~35 hours via NiaMeowDB covering FFVII, Crisis Core, First Soldier Ep. I & II, Dirge of Cerberus, all 5 Character Quests, and 23 events), or play single-player offline on Windows 10/11 x64 using the fan-made Ver. 4.0.10 local server NeverCrisis (https://github.com/DelistedCloud/NeverCrisis — requires your own complete ~47 GB Steam installation including the octo/ folder; solo clears count toward co-op missions by default, while live accounts, online Co-op, Guild Battles, Damage Challenge, Rankings, and Featured/Crossover draws remain permanently unavailable).',
+      'Official service ended across iOS, Android, and PC (Steam) with no official offline mode or story-viewer app, and Steam downloads were removed after Red Crystal sales halted on July 7–8, 2026. All 82 Steam Achievements are now permanently unobtainable. Unused paid Red Crystal refund claims remained open only in Japan through March 15, 2027 (23:59 JST; Taiwan closed October 6, 2026). Community preservation options: watch Faz Faz\'s 44-video full-story archive (~35 hours via NiaMeowDB covering FFVII, Crisis Core, First Soldier Ep. I & II, Dirge of Cerberus, all 5 Character Quests, and 23 events), or play single-player offline on Windows 10/11 x64 using the fan-made Ver. 4.0.10 local server NeverCrisis (https://github.com/DelistedCloud/NeverCrisis — requires your own complete ~47 GB Steam installation including the octo/ folder; solo clears count toward co-op missions by default, while live accounts, online Co-op, Guild Battles, Damage Challenge, Rankings, and Featured/Crossover draws remain permanently unavailable). Note on NeverCrisis differences: characters who join through the story arrive at the level of your weakest character (the original live-service rule is unknown), and non-guaranteed battle drop rates use estimates from recorded play since those odds were never in the client files.',
     targetView: 'achievements',
     targetAnchorId: 'ach-01',
     recoveryStatus: 'eos-archived',
@@ -470,7 +473,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Against Bottomswell off Under Junon, use Neutral or Wind DPS, ATK Down, AoE healing, and manual Defense Stance.',
     ],
     storyPartyTip:
-      'Pair Wind damage for Rude (+150% weak, Fire 80% resist) with Fire damage for Elena (+100% weak, Ice 80% resist) and Mysterious Ninja (+200% weak). Against Bottomswell off Under Junon, bring sustained AoE healing, MATK/PATK Down, and neutral or Wind/Lightning burst.',
+      `Pair Wind damage for Rude (+150% weak, Fire 80% resist) with Fire damage for Elena (+100% weak, Ice 80% resist) and Mysterious Ninja (+200% weak). For Bottomswell: ${LATE_BOSS_ARCHIVE_NOTE} Bring sustained AoE healing, MATK/PATK Down, and neutral or Wind/Lightning burst.`,
     unlocks: 'Yuffie Playable Debut',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-mysterious-ninja', 'boss-rude', 'boss-elena'],
@@ -621,7 +624,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Multiple Story Party lineups rotate through this chapter; equip universal Boost HP and Boost PATK/MATK sub-weapons.',
     ],
     storyPartyTip:
-      'Rapps is weak to Wind (+100%) and resists Water (80%). For Palmer in Rocket Town, bring steady neutral DPS and basic DEF Down; because this chapter spreads across multiple Story Party lineups including Cid and Yuffie, carry universal Boost HP and Boost PATK/MATK sub-weapons.',
+      `Rapps is weak to Wind (+100%) and resists Water (80%). For Palmer in Rocket Town: ${LATE_BOSS_ARCHIVE_NOTE} Bring steady neutral DPS with basic DEF Down, and carry universal Boost HP and Boost PATK/MATK sub-weapons across the rotating Story Party lineups.`,
     unlocks: 'Cid Playable Debut',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-rapps'],
@@ -712,7 +715,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Jenova-DEATH (157,100 Power) is Neutral with 75 PDEF vs. 200 MDEF and heavy Magic damage — deploy Physical attackers, PDEF Down, MATK Down, and AoE MDEF Up.',
     ],
     storyPartyTip:
-      'Against Schizo on Gaea\'s Cliff, bring neutral non-elemental DPS and AoE MDEF Up so dual-element breaths never wipe Story Party. Jenova-DEATH carries zero elemental weakness and splits defenses heavily toward MDEF (200 MDEF vs. 75 PDEF), making physical attackers with PDEF Down far faster than casters.',
+      `For Schizo on Gaea's Cliff: ${LATE_BOSS_ARCHIVE_NOTE} Bring neutral non-elemental DPS with AoE MDEF Up for dual-element breaths. Jenova-DEATH carries zero elemental weakness and splits defenses heavily toward MDEF (200 MDEF vs. 75 PDEF), making physical attackers with PDEF Down far faster than casters.`,
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-jenova-death'],
     linkedAchievementIds: ['ach-18', 'ach-19'],
@@ -794,7 +797,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Heretic Hojo is Neutral with balanced 200 PDEF / 200 MDEF and equal PATK/MATK — anchor with Aerith or Matt carrying status cleanses and AoE DEF Up.',
     ],
     storyPartyTip:
-      'For Diamond Weapon and Proud Clod, run high-OB neutral DPS with PDEF/MDEF Down, AoE defensive buffs, and manual Defense Stance on big bursts. Heretic Hojo has neutral affinities with balanced 200 PDEF / 200 MDEF; bring a dedicated Healer (Aerith or Matt) with party DEF buffs and status cleanses.',
+      `For Diamond Weapon and Proud Clod: ${LATE_BOSS_ARCHIVE_NOTE} Run high-OB neutral DPS with PDEF/MDEF Down, AoE defensive buffs, and manual Defense Stance on big bursts. Heretic Hojo has neutral affinities with balanced 200 PDEF / 200 MDEF; bring a dedicated Healer (Aerith or Matt) with party DEF buffs and status cleanses.`,
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-hojo'],
     linkedAchievementIds: ['ach-22', 'ach-23'],
@@ -829,14 +832,14 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Overcome Bizarro-Sephiroth and Safer-Sephiroth in Main Section 3 - EP3.',
       'Unlock Cloud\'s 4th Limit Break (Omnislash) and finish the Chapter 13 Extra Section.',
     ],
-    sigilPriority: 'Safer-Sephiroth: ◇ Diamond (Exceed Lv. 25 ref: Dispel ×15, Heartless Angel ×30 + Dmg ×15, Safer Flare ×40 + Dmg ×15)',
+    sigilPriority: 'Check each story stage’s preview. In Exceed Lv. 25 only: ◇ Diamond (Dispel ×15, Heartless Angel ×30 + damage ×15, Safer Flare ×40 + damage ×15).',
     tacticalChecklist: [
       'For Jenova-SYNTHESIS and Bizarro-Sephiroth, run high-OB Neutral DPS, DEF/ATK Down, and AoE defensive buffs.',
-      'Safer-Sephiroth demands ◇ Diamond Sigil coverage and immediate AoE Heal + Veil / AoE MDEF Up + Defense Stance for Heartless Angel -> Supernova.',
+      'Safer-Sephiroth’s Exceed fight used ◇ Diamond and followed Heartless Angel with Supernova. Bring a healer and shift to Defense Stance before big attacks; check the story preview before picking sigils.',
       'Clearing Main Section 3 - EP3 permanently unlocks Cloud\'s LB4 (Omnislash, Charge Speed 7000).',
     ],
     storyPartyTip:
-      'For the opening Northern Cave gauntlet against Jenova-SYNTHESIS and Bizarro-Sephiroth, layer PDEF/MDEF Down, ATK Down, and AoE heals with high-OB neutral DPS. Pack Diamond Sigil coverage and AoE MDEF/PDEF buffs for Safer-Sephiroth\'s Heartless Angel -> Supernova sequence and time Defense Stance manually.',
+      `For the Northern Cave story bosses: ${LATE_BOSS_ARCHIVE_NOTE} Start with strong non-elemental damage, ATK and DEF Down, and party healing. The Safer-Sephiroth card below covers the separate Exceed fight, not the story fight.`,
     warningBanner:
       'Finale Unlock & Shutdown Milestone: Clearing Main Section 3 - EP3 permanently unlocks Cloud\'s Lv. 1 Omnislash (Charge Speed 7000). Released September 6, 2026, this chapter completed the main FFVII campaign one month before End of Service.',
     unlocks: 'Cloud\'s 4th Limit Break: Omnislash (Main Section 3 - EP3)',
@@ -846,9 +849,9 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     bossQuickCards: [
       {
         bossId: 'boss-safer-sephiroth',
-        bossName: 'Safer-Sephiroth',
-        spoilerSafeBossName: 'Final Northern Cave Boss',
-        weakness: 'Exceed Lv. 25 favored Lightning Magic (bring neutral or Lightning bursts)',
+        bossName: 'Safer-Sephiroth (Exceed Lv. 25)',
+        spoilerSafeBossName: 'Final Northern Cave Boss (Exceed Lv. 25)',
+        weakness: 'Exceed Lv. 25 favored Lightning magic. Check the stage preview for the story fight.',
         immuneOrResist: 'Wall self-buffs PDEF/MDEF Up + Veil',
         mustBreakSigil: '◇ Diamond (×15–×40 in Exceed)',
         keyReward: 'Unlocks Cloud LB4: Omnislash (Main Section 3 - EP3)',
@@ -1045,20 +1048,20 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Complete the Sector 5 church meeting with Aerith and the Slums market chase.',
       'Defeat Bahamut Fury in the main arc and Bahamut in the Chapter 4 Extra Section.',
     ],
-    sigilPriority: 'Bahamut family: ◇ Diamond',
+    sigilPriority: 'Bahamut (Extra): ◇ Diamond. For Bahamut Fury, check the stage preview.',
     tacticalChecklist: [
       'Against Bahamut Fury and Bahamut, rely on high-OB Neutral DPS with Manaward / MDEF-All Guild sub-weapons.',
       'Layer MATK Down and shift manually into Defense Stance before Megaflare-class bursts on Zack and Aerith.',
     ],
     storyPartyTip:
-      'For both Bahamut Fury in the main arc and Bahamut in the Extra Section, slot Manaward or an MDEF-All Guild sub-weapon on Zack and Aerith, layer MATK Down, and shift to Defense Stance before Megaflare-tier magic bursts.',
+      `For Bahamut Fury's story fight: ${LATE_BOSS_ARCHIVE_NOTE} For both Bahamut Fury and Extra Bahamut, slot Manaward or an MDEF-All Guild sub-weapon on Zack and Aerith, layer MATK Down, and shift to Defense Stance before Megaflare-tier magic bursts.`,
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-bahamut'],
     linkedAchievementIds: ['ach-31', 'ach-32'],
     bossQuickCards: [
       {
         bossId: 'boss-bahamut',
-        bossName: 'Bahamut Fury & Bahamut (Extra)',
+        bossName: 'Bahamut (Extra)',
         weakness: 'Neutral (Non-Elemental)',
         immuneOrResist: 'Zero elemental weakness',
         mustBreakSigil: '◇ Diamond',
@@ -1935,7 +1938,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Against Rosso, bring Vincent\'s Galian Roar / S1976C (PATK/MATK Down), party PDEF Up, and manual Defense Stance.',
     ],
     storyPartyTip:
-      'Invest in Vincent\'s Galian Roar or S1976C (AoE MATK Down) before tackling Story Party sections so his solo/duo segments stay smooth; against Rosso, bring PATK Down, PDEF Up, and manual Defense Stance.',
+      `Invest in Vincent's Galian Roar or S1976C (AoE MATK Down) before tackling Story Party sections so his solo/duo segments stay smooth. For Rosso: ${LATE_BOSS_ARCHIVE_NOTE} Bring PATK Down, PDEF Up, and manual Defense Stance.`,
     warningBanner:
       'Permanent Event Conversion: Parts 1–3 debuted as limited-time Seasonal Story events (Jan–Jun 2026) before converting into permanent Story Mode without re-awarding First Clear rewards or adding Steam Achievements.',
     scopes: ['story-campaign', 'archival-note'],
@@ -1975,7 +1978,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Nero the Sable is Neutral with heavy 2,000 PDEF / 2,000 MDEF and 4x higher PATK — stack PDEF/MDEF Down, PATK Down, and sustained AoE healing.',
     ],
     storyPartyTip:
-      'Against Rosso the Crimson, layer PATK Down and party PDEF Up with neutral high-OB DPS. Nero the Sable has neutral elemental affinities and high 2,000 PDEF / 2,000 MDEF — bring DEF Down debuffs and sustained party healing.',
+      `For Rosso the Crimson: ${LATE_BOSS_ARCHIVE_NOTE} Layer PATK Down, party PDEF Up, and neutral high-OB DPS. Nero the Sable has neutral elemental affinities and high 2,000 PDEF / 2,000 MDEF — bring DEF Down debuffs and sustained party healing.`,
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: ['boss-nero'],
     linkedAchievementIds: [],
@@ -2015,7 +2018,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Against Omega Weapon, keep the same DEF Down + AoE defensive buff setup and shift manually to Defense Stance on big bursts.',
     ],
     storyPartyTip:
-      'Weiss the Immaculate is neutral with 1,000 PDEF / 1,000 MDEF and high PATK — pair PDEF/PATK Down with Vincent\'s Chaos Rampage (LB3, Charge Speed 4000) and an AoE Healer; keep the same DEF Down and AoE defensive buffs against Omega Weapon, using manual Defense Stance before big bursts.',
+      `Weiss the Immaculate is neutral with 1,000 PDEF / 1,000 MDEF and high PATK — pair PDEF/PATK Down with Vincent's Chaos Rampage (LB3, Charge Speed 4000) and an AoE Healer. For Omega Weapon: ${LATE_BOSS_ARCHIVE_NOTE} Keep the same DEF Down, AoE defensive buffs, and manual Defense Stance.`,
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: ['boss-weiss'],
     linkedAchievementIds: [],
@@ -2058,7 +2061,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Shift manually to Defense Stance before telegraphed boss bursts and keep party HP topped up across Raven waves.',
     ],
     storyPartyTip:
-      'Use Free Party with your strongest balanced trio (high-OB neutral Attacker + AoE Healer + DEF/ATK debuffer), check the stage preview for any elemental weaknesses, and shift manually to Defense Stance on telegraphed bursts.',
+      `For Before Crisis Ch. 1 bosses: ${LATE_BOSS_ARCHIVE_NOTE} Use Free Party with your strongest balanced trio (high-OB neutral Attacker + AoE Healer + DEF/ATK debuffer) and shift manually to Defense Stance on telegraphed bursts.`,
     warningBanner:
       'Final Archival Campaign (No Steam Achievements): Before Crisis Chapters 1–3 released between July 8 and August 26, 2026 after the End of Service notice to conclude the full Compilation story, and did not add Steam Achievements.',
     scopes: ['story-campaign', 'archival-note'],
@@ -2087,7 +2090,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Keep defensive buffs active and shift to Defense Stance before Fuhito\'s heavy attacks.',
     ],
     storyPartyTip:
-      'Pack versatile non-elemental high-OB DPS, PDEF/MDEF Down, ATK Down, and AoE healing to handle the back-to-back multi-location skirmishes against Fuhito and Raven forces cleanly.',
+      `For Before Crisis Ch. 2 bosses: ${LATE_BOSS_ARCHIVE_NOTE} Pack versatile non-elemental high-OB DPS, PDEF/MDEF Down, ATK Down, and AoE healing for the multi-location skirmishes against Fuhito and Raven forces.`,
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: [],
     linkedAchievementIds: [],
@@ -2114,7 +2117,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Time manual Defense Stance right before Zirconiade\'s ultimate bursts and heal immediately afterward.',
     ],
     storyPartyTip:
-      'Run high-OB neutral DPS, PDEF/MDEF Down, AoE MDEF/PDEF Up, reliable ATK Down, and manual Defense Stance before Zirconiade\'s ultimate bursts to close out Before Crisis cleanly.',
+      `For Before Crisis Ch. 3 bosses: ${LATE_BOSS_ARCHIVE_NOTE} Run high-OB neutral DPS, PDEF/MDEF Down, AoE MDEF/PDEF Up, reliable ATK Down, and manual Defense Stance before Zirconiade's ultimate bursts.`,
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: [],
     linkedAchievementIds: [],
