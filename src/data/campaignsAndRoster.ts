@@ -12,11 +12,11 @@ export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
     severity: 'Critical',
     whenItHappens: 'Permanent service shutdown on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST)',
     whatToDo:
-      'Service ended across iOS, Android, and PC (Steam) with no offline mode or story-viewer app, and Steam downloads were delisted after Red Crystal sales halted on July 7–8, 2026. All 82 Steam Achievements are now permanently unobtainable. Unused paid Red Crystal refund claims remained open only in Japan through March 15, 2027 (23:59 JST; Taiwan closed October 6, 2026). Use this archive to track and review the complete permanent Ver. 4.0.10 content catalog.',
+      'Official service ended across iOS, Android, and PC (Steam) with no official offline mode or story-viewer app, and Steam downloads were delisted after Red Crystal sales halted on July 7–8, 2026. All 82 Steam Achievements are now permanently unobtainable. Unused paid Red Crystal refund claims remained open only in Japan through March 15, 2027 (23:59 JST; Taiwan closed October 6, 2026). Community preservation options: watch Faz Faz\'s 44-video full-story archive (~35 hours via NiaMeowDB covering FFVII, Crisis Core, First Soldier Ep. I & II, Dirge of Cerberus, all 5 Character Quests, and 23 events), or run the self-hosted Ver. 4.0.10 PC single-player server NeverCrisis (https://github.com/DelistedCloud/NeverCrisis — Windows 10/11 x64, requires your own complete ~47 GB Steam install including octo/; solo_counts_as_coop enabled by default, while Co-op, Guild Battles, Damage Challenge, Rankings, and Featured/Crossover draws remain offline).',
     targetView: 'achievements',
     targetAnchorId: 'ach-01',
     recoveryStatus: 'eos-archived',
-    recoveryNote: 'Permanent — Global service ended Oct 6, 2026 (PDT) / Oct 7, 2026 (JST) with no offline mode.',
+    recoveryNote: 'Permanent — Official servers closed Oct 6/7, 2026; community preservation via Faz Faz 44-video archive & DelistedCloud/NeverCrisis.',
   },
   {
     id: 'wp-bridge-link',
@@ -131,7 +131,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     storyPartyTip:
       'Story Quests cost 0 Stamina. Cloud and Barret handle Mako Reactor 1 cleanly; slot Thunder or Blizzard Materia on Cloud for 2x weakness damage against Scorpion Sentinel and Airbuster.',
     warningBanner:
-      'Ver. 4.0.10 End of Service Archive: Live servers closed permanently on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST) with no offline mode. Clearing chapters with the Story Party awarded bonus First Clear Blue Crystals, while Free Party let players bypass character-level walls.',
+      'Ver. 4.0.10 End of Service Archive: Official servers closed permanently on October 6, 2026 (23:00 PDT) / October 7, 2026 (15:00 JST) with no official offline mode. Community preservation: watch Faz Faz\'s 44-video full-story archive (~35 hours via NiaMeowDB) or replay single-player locally with NeverCrisis (https://github.com/DelistedCloud/NeverCrisis, requiring an existing ~47 GB PC install incl. octo/). Clearing chapters with the Story Party awarded bonus First Clear Blue Crystals, while Free Party let players bypass character-level walls.',
     unlocks: 'Character Statstreams, Crisis Core Story & Another Dungeons (Main 3-4); Solo Content & Core Exchanges (Sub 1-3); Chocobo Expeditions at Player Lv. 5',
     scopes: ['story-campaign', 'steam-achievement', 'archival-note'],
     linkedBossIds: ['boss-scorpion-sentinel', 'boss-airbuster', 'boss-reno'],
@@ -321,6 +321,16 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
         staggerOrDebuffTrigger: 'Swap Thunder off Cloud -> Blizzard + PDEF/MDEF Down',
         killMoveWarning: 'Heavy lance hits — heal before transitioning to Reno & Rude!',
       },
+      {
+        bossId: 'boss-reno',
+        bossName: 'Reno & Rude (Sector 7 Pillar)',
+        weakness: 'Reno: Ice (+100%) · Rude: Wind (+150%)',
+        immuneOrResist: 'Reno: Lightning (80% Resist) · Rude: Fire (80% Resist)',
+        mustBreakSigil: '△ Triangle / ✕ Cross (Reno) · ◯ Circle (Rude)',
+        keyReward: 'Main 4-2 unlocks Materia Synthesis permanently',
+        staggerOrDebuffTrigger: 'PATK Down + Party PDEF Up; shatter Reno\'s Pyramid immediately',
+        killMoveWarning: 'Back-to-back physical duo — hold AoE Cure on Aerith!',
+      },
     ],
     preCutoffGate: {
       gateId: 'gate-ff7-02-synth',
@@ -464,6 +474,27 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-mysterious-ninja', 'boss-rude', 'boss-elena'],
     linkedAchievementIds: ['ach-08', 'ach-09'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-mysterious-ninja',
+        bossName: 'Mysterious Ninja (Yuffie)',
+        weakness: 'Fire (+200% / 3x — Physical favored)',
+        immuneOrResist: '100 PDEF vs. 200 MDEF',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        keyReward: 'Unlocks Yuffie as a permanent playable character',
+        staggerOrDebuffTrigger: 'Physical Fire (Fire Blow / Skysplitter) + PDEF Down',
+        killMoveWarning: 'Fast physical combos — burst her down quickly with 3x Fire!',
+      },
+      {
+        bossId: 'boss-rude',
+        bossName: 'Rude & Elena (Mythril Mine)',
+        weakness: 'Rude: Wind (+150%) · Elena: Fire (+100%)',
+        immuneOrResist: 'Rude: Fire (80% Resist) · Elena: Ice (80% Resist)',
+        mustBreakSigil: '◯ Circle / ◇ Diamond (Rude) · ◯ / △ / ✕ coverage',
+        staggerOrDebuffTrigger: 'PATK Down + Party PDEF Up; pair Wind & Fire carriers',
+        killMoveWarning: 'Avoid AoE Fire on Rude — focus Elena with Fire, then Rude with Wind!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -543,6 +574,27 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-gi-nattak', 'boss-lost-number'],
     linkedAchievementIds: ['ach-12', 'ach-13'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-gi-nattak',
+        bossName: 'Gi Nattak',
+        weakness: 'Wind (+100%)',
+        immuneOrResist: 'Earth (100% Immune), Fire & Water (80% Resist)',
+        mustBreakSigil: '◯ Circle (dungeon scaling)',
+        staggerOrDebuffTrigger: 'Wind DPS + AoE MDEF Up vs. Fire casts',
+        killMoveWarning: 'Cave of the Gi adds + Fire magic bursts — pack AoE healing!',
+      },
+      {
+        bossId: 'boss-lost-number',
+        bossName: 'Lost Number',
+        weakness: 'Water (+100%)',
+        immuneOrResist: 'Lightning (100% Immune) · 100 PDEF / 100 MDEF',
+        mustBreakSigil: 'None (Elemental DPS check)',
+        keyReward: 'Recruits Vincent as a permanent playable character',
+        staggerOrDebuffTrigger: 'Water Physical or Magic + DEF Down + Leviathan',
+        killMoveWarning: 'Watch Blind/Silence pressure in tower variants — pack Esuna!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -573,6 +625,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-rapps'],
     linkedAchievementIds: ['ach-14', 'ach-15'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-rapps',
+        bossName: 'Rapps',
+        weakness: 'Wind (+100%)',
+        immuneOrResist: 'Water (80% Resist) · 100 PDEF / 100 MDEF',
+        mustBreakSigil: '◯ Circle (dungeon scaling)',
+        staggerOrDebuffTrigger: 'Aero / Aero Blow on Yuffie & Cloud + PDEF/MDEF Down',
+        killMoveWarning: 'Pause physical hits during Cloak of Wind counter in dungeon scaling!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -652,6 +715,18 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-jenova-death'],
     linkedAchievementIds: ['ach-18', 'ach-19'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-jenova-death',
+        bossName: 'Jenova-DEATH',
+        spoilerSafeBossName: 'Whirlwind Maze Boss',
+        weakness: 'Neutral (Physical favored: 75 PDEF vs. 200 MDEF)',
+        immuneOrResist: 'High MDEF (200) · Heavy Magic output',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'Physical DPS + PDEF Down + MATK Down + AoE MDEF Up',
+        killMoveWarning: 'Main 2 EP2 (157,100 Power wall) — keep AoE MDEF Up active!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -682,6 +757,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-ultima-weapon'],
     linkedAchievementIds: ['ach-20', 'ach-21'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-ultima-weapon',
+        bossName: 'Ultima Weapon',
+        weakness: 'Neutral (Lightning +100% on Vigor Great Hunt variant)',
+        immuneOrResist: '5,000 PDEF / 5,000 MDEF wall · 4x higher MATK',
+        mustBreakSigil: '◯ / △ / ✕ Ruin + manual Defense Stance',
+        staggerOrDebuffTrigger: 'High-tier PDEF/MDEF Down + MATK Down + sustained AoE heals',
+        killMoveWarning: 'Telegraphed flare bursts — shift manually into Defense Stance!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -711,6 +797,18 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-hojo'],
     linkedAchievementIds: ['ach-22', 'ach-23'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-hojo',
+        bossName: 'Heretic Hojo',
+        spoilerSafeBossName: 'Sister Ray Boss',
+        weakness: 'Neutral (200 PDEF / 200 MDEF)',
+        immuneOrResist: 'Balanced PATK & MATK output',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'High-OB Non-Elemental DPS + DEF Down + status cleanses',
+        killMoveWarning: 'Bring Aerith or Matt with AoE DEF Up and Esuna cleanses!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -880,6 +978,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-bahamut'],
     linkedAchievementIds: ['ach-28'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-bahamut',
+        bossName: 'Bahamut',
+        weakness: 'Neutral (Non-Elemental)',
+        immuneOrResist: 'Zero elemental weakness or resistance',
+        mustBreakSigil: '◇ Diamond',
+        staggerOrDebuffTrigger: 'Zack strongest Neutral weapon + MATK Down + AoE MDEF Up',
+        killMoveWarning: 'Shift manually into Defense Stance before Megaflare!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -907,6 +1016,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-a-rejector'],
     linkedAchievementIds: ['ach-29', 'ach-30'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-a-rejector',
+        bossName: 'A-Rejector',
+        weakness: 'Wind (+100%)',
+        immuneOrResist: 'Earth (100% Immune)',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'Aero / Aero Blow + MATK Down + Zack Cure backup',
+        killMoveWarning: 'Magic-leaning aerial strikes — keep Zack topped up in solo/duo stretches!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -934,6 +1054,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-bahamut'],
     linkedAchievementIds: ['ach-31', 'ach-32'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-bahamut',
+        bossName: 'Bahamut Fury & Bahamut (Extra)',
+        weakness: 'Neutral (Bahamut Fury stats unarchived; Bahamut Neutral)',
+        immuneOrResist: 'Zero elemental weakness',
+        mustBreakSigil: '◇ Diamond',
+        staggerOrDebuffTrigger: 'Manaward / MDEF-All Guild sub-weapons + MATK Down',
+        killMoveWarning: 'Megaflare-class magic bursts — shift Zack & Aerith to Defense Stance!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -1004,6 +1135,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-sephiroth-story'],
     linkedAchievementIds: ['ach-35', 'ach-36'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-sephiroth-story',
+        bossName: 'Sephiroth (Nibelheim Reactor)',
+        weakness: 'Neutral (100 PDEF / 100 MDEF)',
+        immuneOrResist: 'Equal PATK & MATK output',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'Zack Twinkling Star / Cutlass for PATK/MATK/PDEF control',
+        killMoveWarning: 'Heavy multi-hit slashes — time manual Defense Stance!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -1032,6 +1174,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-hollander'],
     linkedAchievementIds: ['ach-37', 'ach-38'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-hollander',
+        bossName: 'Hollander',
+        weakness: 'Neutral (100 PDEF / 100 MDEF)',
+        immuneOrResist: '4x higher PATK than MATK',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'PATK Down + PDEF Up + Poison/status Esuna on Zack',
+        killMoveWarning: 'Solo Story Party physical pressure — slot self-heal Cure Materia!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -1248,6 +1401,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-spooky-balloon'],
     linkedAchievementIds: ['ach-45', 'ach-46'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-spooky-balloon',
+        bossName: 'Spooky Balloon',
+        weakness: 'Lightning (+150%), Wind (+150%)',
+        immuneOrResist: 'Earth (100% Immune) · Shifts 1 elemental resist at a time',
+        mustBreakSigil: 'None (Threat Assessment I element-pivot check)',
+        staggerOrDebuffTrigger: 'Carry BOTH Lightning & Wind to pivot after Threat Assessment I',
+        killMoveWarning: 'Mono-element teams stall hard when Threat Assessment adapts!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -1275,6 +1439,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-gallonbaloir'],
     linkedAchievementIds: ['ach-47', 'ach-48'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-gallonbaloir',
+        bossName: 'Gallonbaloir (Rematch)',
+        weakness: 'Fire (+100%)',
+        immuneOrResist: 'Lightning (80% Resist), Water (80% Resist)',
+        mustBreakSigil: '△ Triangle',
+        staggerOrDebuffTrigger: 'Fire DPS drains CHARGE Force Gauge + △ Ruin breaks Mend',
+        killMoveWarning: 'Unbroken Mend restores HP + full CHARGE AoE slam!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -1342,6 +1517,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-gallonbaloir-akena'],
     linkedAchievementIds: ['ach-51', 'ach-52'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-gallonbaloir-akena',
+        bossName: 'Gallonbaloir Acana',
+        weakness: 'Fire (+100%)',
+        immuneOrResist: 'Lightning (100% Immune), Water (80% Resist)',
+        mustBreakSigil: '◯ Circle (✕ Cross in Tower B40F)',
+        staggerOrDebuffTrigger: 'Fire Magic (Withering Blaze) + PATK/MATK Down',
+        killMoveWarning: 'Pause hits during Thunderbolt / Lightning Explosion counter window!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -1370,6 +1556,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-buno-drhad'],
     linkedAchievementIds: ['ach-53', 'ach-54'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-buno-drhad',
+        bossName: 'Buno D\'rhad',
+        weakness: 'Neutral (300 PDEF / 300 MDEF)',
+        immuneOrResist: 'Balanced PATK & MATK output',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'Matt Centipede (AoE Heal + PDEF Up) + DEF Down + Non-Elemental',
+        killMoveWarning: 'Sustained Story Party pressure — keep Matt\'s party PDEF Up active!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -1398,6 +1595,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-behemoth'],
     linkedAchievementIds: ['ach-55'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-behemoth',
+        bossName: 'Behemoth',
+        weakness: 'Neutral (Physical favored)',
+        immuneOrResist: 'Counters Magic attacks during Counter Stance',
+        mustBreakSigil: '✕ Cross (physical ✕ Ruin Blow mandatory)',
+        staggerOrDebuffTrigger: 'PATK Down + physical ✕ Ruin Blow breaks',
+        killMoveWarning: 'Do NOT cast Magic during Counter Stance — triggers instant counter!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -1469,6 +1677,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-cursed-demon-masamune'],
     linkedAchievementIds: ['ach-58', 'ach-59'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-cursed-demon-masamune',
+        bossName: 'Cursed Demon Masamune',
+        weakness: 'Ice (+100%), Water (+100%)',
+        immuneOrResist: 'Fire (80% Resist) · Up to 5,000 PDEF/MDEF in VH',
+        mustBreakSigil: '△ Triangle (Igara VH)',
+        staggerOrDebuffTrigger: 'Ice or Water Resist Down (mandatory vs. Fire/Flame Forging) + PATK Down',
+        killMoveWarning: 'Heavy physical slashes + Great Pain — keep Angeal PDEF Up active!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -1496,6 +1715,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-spirit-demon-masamune'],
     linkedAchievementIds: ['ach-60', 'ach-61'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-spirit-demon-masamune',
+        bossName: 'Spirit Demon Masamune',
+        weakness: 'Ice (+100%), Water (+100%)',
+        immuneOrResist: 'Fire (80% Resist) · 4x higher PATK than MATK',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'Ice/Water DPS + PATK Down + Angeal party PDEF Up',
+        killMoveWarning: 'Hodono Temple spectral debuffs — pack status Esuna + Defense Stance!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -1523,6 +1753,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-blighted-spirit'],
     linkedAchievementIds: ['ach-62', 'ach-63'],
+    bossQuickCards: [
+      {
+        bossId: 'boss-blighted-spirit',
+        bossName: 'Blighted Spirit',
+        weakness: 'Neutral (300 PDEF / 300 MDEF)',
+        immuneOrResist: 'Balanced PATK & MATK output',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'PDEF/MDEF Down + highest-OB Non-Elemental carries',
+        killMoveWarning: 'Steady Umbral Void pressure — sustain HP with Angeal & Cure!',
+      },
+    ],
     recoveryStatus: 'story-replay',
     recoveryNote:
       'Replayable at 0 Stamina for Story Party First-Clear Blue Crystals (Steam Achievements retired at Oct 6, 2026 EoS).',
@@ -1696,6 +1937,17 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: ['boss-arch-azul'],
     linkedAchievementIds: [],
+    bossQuickCards: [
+      {
+        bossId: 'boss-arch-azul',
+        bossName: 'Arch Azul',
+        weakness: 'Wind (+100%)',
+        immuneOrResist: '100 PDEF / 100 MDEF',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'Vincent Shortbarrel / Aero Blow + Galian Roar MATK/PATK Down',
+        killMoveWarning: 'Pair Wind DPS with party PDEF Up for Vincent\'s solo/duo stretches!',
+      },
+    ],
     recoveryStatus: 'converted-seasonal',
     recoveryNote:
       'Converted Seasonal Story -> Permanent 0-Stamina Mode (0 Steam Achievements; retired at Oct 6, 2026 EoS).',
@@ -1723,6 +1975,18 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: ['boss-nero'],
     linkedAchievementIds: [],
+    bossQuickCards: [
+      {
+        bossId: 'boss-nero',
+        bossName: 'Nero the Sable',
+        spoilerSafeBossName: 'Deepground Sable Commander',
+        weakness: 'Neutral (2,000 PDEF / 2,000 MDEF)',
+        immuneOrResist: '4x higher PATK than MATK',
+        mustBreakSigil: '◯ / △ / ✕ Ruin coverage',
+        staggerOrDebuffTrigger: 'PDEF/MDEF Down + PATK Down + sustained AoE healing',
+        killMoveWarning: 'High 2,000 DEF wall & heavy physical combos — layer Party PDEF Up!',
+      },
+    ],
     recoveryStatus: 'converted-seasonal',
     recoveryNote:
       'Converted Seasonal Story -> Permanent 0-Stamina Mode (0 Steam Achievements; retired at Oct 6, 2026 EoS).',

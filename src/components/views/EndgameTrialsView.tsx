@@ -140,7 +140,7 @@ export function EndgameTrialsView({
         entry: d,
         haystack: foldSearch(
           redactSpoilers(
-            `${d.name} ${d.difficulties} ${d.summonMissionLink ?? ''} ${d.initialTrance} ${d.elementAndSigilPriority} ${d.optimalVhRoute.join(' ')} ${d.sPlusTactics} ${d.keyBossesAndSigils} ${d.notableRewards}`,
+            `${d.name} ${d.difficulties} ${d.summonMissionLink ?? ''} ${d.initialTrance} ${d.elementAndSigilPriority} ${d.optimalVhRoute.join(' ')} ${(d.normalHardRoute ?? []).join(' ')} ${d.sPlusTactics} ${d.keyBossesAndSigils} ${d.notableRewards}`,
             spoilerSafe,
           ),
         ),
@@ -564,6 +564,26 @@ export function EndgameTrialsView({
                       </p>
                     </div>
                   </details>
+
+                  {d.normalHardRoute && d.normalHardRoute.length > 0 && (
+                    <details className="deck-inset group text-xs">
+                      <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-deck font-bold text-[var(--text-primary)] [&::-webkit-details-marker]:hidden">
+                        <span>
+                          Normal / Hard Navigation, Chests &amp; Pact Route ({d.normalHardRoute.length} steps)
+                        </span>
+                        <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-secondary)] group-open:rotate-180" aria-hidden="true" />
+                      </summary>
+                      <div className="space-y-2 border-t border-[var(--border-subtle)] p-3">
+                        <ol className="space-y-1 text-[var(--text-primary)]">
+                          {d.normalHardRoute.map((step) => (
+                            <li key={step}>
+                              <SpoilerText text={step} spoilerSafe={spoilerSafe} allowReveal />
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    </details>
+                  )}
 
                   <p className="text-xs text-[var(--text-secondary)]">
                     <strong className="text-[var(--text-primary)]">Bosses &amp; Sigils: </strong>

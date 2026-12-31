@@ -292,6 +292,17 @@ export function AchievementsArchiveView({
               https://github.com/DelistedCloud/NeverCrisis
             </a>
           </p>
+          <p>
+            <strong>Full Story Video Archive (Faz Faz · 44 Videos / ~35 Hours):</strong>{' '}
+            <a
+              href="https://meowdb.com/db/ff7-ec/story-archive"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-[var(--accent-teal-strong)] underline underline-offset-2 hover:opacity-85"
+            >
+              https://meowdb.com/db/ff7-ec/story-archive
+            </a>
+          </p>
         </div>
 
         <div className="grid gap-3 lg:grid-cols-3">

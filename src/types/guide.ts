@@ -189,6 +189,7 @@ export interface CrisisDungeonEntry {
   initialTrance: string;
   elementAndSigilPriority: string;
   optimalVhRoute: readonly string[];
+  normalHardRoute?: readonly string[];
   sPlusTactics: string;
   keyBossesAndSigils: string;
   notableRewards: string;

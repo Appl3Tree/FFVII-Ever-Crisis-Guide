@@ -916,9 +916,15 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '4. Airbuster -> pick Lightning Potency +10%',
       '5. Final Boss: Scorpion Sentinel',
     ],
+    normalHardRoute: [
+      'Normal (Earth & Lightning · ◯ Circle): Start at far-west Sector 1 entrance -> head east to Vajradhara Wu (Earth, ◯/✕) -> grab north-central chest (Potion x4, Supplement x6) & east dead-end rare (300 Blue Crystals) -> clear south corridor encounter (drops Thunder Cocktail x2) -> defeat SE Sweeper (Ltn, ✕) & Vajradhara Tai (Earth, ◯/✕) + rare (5,000 Gil) -> climb east wall to chest (Supplement x3) -> north platform Final Boss: Scorpion Sentinel.',
+      'Hard (Ifrit Hellfire Pact — Pure Lightning · ✕ Cross): Start on SW catwalk -> head north to Moth Slasher (Ltn/Water, no sigil) -> take east ladder shortcut into central catwalk -> grab chest (Supplement x6, Ether x2) & north loop chest (Power Jelly x3, Potion x6).',
+      'Hard East Corridor -> Lower Reactor: Clear Airbuster (Ltn, ✕) & Death Machine (Ltn, ✕) plus east dead-end chest (Stimulant x2) -> run south down central catwalk for rare (Mythril Ore x3) -> drop to lower hourglass reactor -> west platform T Custom Sweeper x2 (Ltn, ✕) -> cross narrow bridge east to Hard Final Boss: Airbuster Prototype (Ltn/Wind, ✕ — distinct from VH Scorpion Sentinel!).',
+      'S+ Item Score Rule: Unused instant items boost final S+ score; save Supplements/Power Jellies for right before the final boss unless max HP is low.',
+    ],
     sPlusTactics:
-      'Bring Ramuh and spend Summon Charges freely to burst mid-bosses cleanly. Focus Scorpion Sentinel down before Tail Laser; in Criterion (Another) runs, hunt the hidden Cactuar for extra tickets.',
-    keyBossesAndSigils: 'VH Bosses: Airbuster Prototype, T M.O.T.H. Unit, Custom Sweeper, Airbuster, and Scorpion Sentinel (all weak Lightning · ✕ Cross).',
+      'Bring Ramuh and spend Summon Charges freely to burst mid-bosses cleanly. Focus Scorpion Sentinel down before Tail Laser on Normal/VH (and pack PDEF Up vs. Airbuster Prototype on Hard); in Criterion (Another) runs, hunt the hidden Cactuar for extra tickets.',
+    keyBossesAndSigils: 'Normal: Sweeper, Vajradhara Wu & Tai, Scorpion Sentinel (◯) · Hard (Ifrit Pact): Moth Slasher, Airbuster, Death Machine, T Custom Sweeper x2, Final Boss Airbuster Prototype (all weak Ltn · ✕) · VH: Airbuster Prototype, T M.O.T.H. Unit, Custom Sweeper, Airbuster, Scorpion Sentinel (Ltn · ✕).',
     notableRewards: 'Normal Rank C unlocks Ruin Blow (Cross) & Blizzard Blow recipes; Hard/VH award Mythril Ore, Crisis Medals, and Ifrit Hellfire mission completion, plus key-free Criterion (Another) Dungeon Draw Tickets. Reaching S+ grants all F–S+ rank tiers at once.',
     scopes: ['endgame-permanent', 'progression-warning'],
   },
@@ -936,6 +942,10 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '3. Queen Baljahgon -> open Summon; pick Ice Potency +10%',
       '4. Red Dragon -> pick matching PATK or MATK Up',
       '5. Final Boss: Scorpion Sentinel -> open Shiva + Ramuh',
+    ],
+    normalHardRoute: [
+      'Hard Route (All Ice · △ Triangle + Poison Esuna): Start south -> SW Fiery Condor (Ice/Wind) -> NW chest (Summon Charge x3) & center chest (Potion x6, Supplement x8) -> SE Queen Grashtrike (Ice; cure Poison!) + SE corner chest (Blizzard Cocktail x3) & rare (5x Synth Catalyst Slivers Twilight).',
+      'Hard Upper Courtyard -> Boss: Clear center Queen Baljahgon & east Scorpion Sentinel -> climb north stairs -> grab Tent chest right beside Hard Final Boss: Red Dragon (Ice, △ — distinct from VH Scorpion Sentinel!) -> north dead-end rare (Mythril Ore x3).',
     ],
     sPlusTactics:
       'Commit your party to either pure PATK or pure MATK because Trance picks trade off the opposite stat. Open with Shiva on Queen Baljahgon and save Shiva + Ramuh to burst Scorpion Sentinel.',
@@ -959,9 +969,14 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '4. Icy Raven -> pick PATK or MATK Up',
       '5. Final Boss: Gallonbaloir',
     ],
+    normalHardRoute: [
+      'Normal (Shiva Whiteout Pact — All Fire · ◯ Circle): Start SW -> immediately grab NE chest (Fire Cocktail x2) -> follow west path north to NW Sahagin Prince + Castanets & northern chest (Supplement x6) -> defeat center SOLDIER: 3rd Class trio (AoE Fire excels) -> east Blue Dragon & NE loop rare (3 Bookmarks) -> drop south for central chest (Tent) -> SE Final Boss: Assault Scorpion.',
+      'Hard (Shiva Diamond Dust Pact — All Fire · ◯ Circle): Start south -> immediately detour east for chest (pick Fire Cocktail x3 over Blizzard Cocktail x3) -> head north along west coast to Icy Raven (SW, Fire/Wind) -> grab chest (Potion x4, Supplement x4) -> defeat Sahagin Prince + Ice Bombs.',
+      'Hard North Loop -> Final Boss: Continue NW for chest (Summon Charge x3) & SOLDIER: 3rd Class trio -> push north dead-end for 2 rares (200 Blue Crystals & Mythril Ore x2) -> sweep east branch for Blue Dragon & chest (Potion x4, Supplement x4) -> heal to full before center Final Boss: Gallonbaloir (opens with heavy AoE rush!).',
+    ],
     sPlusTactics:
-      'Bring Ifrit and Fire DPS (leave Shiva at home). Switch to Defense Stance immediately on Gallonbaloir\'s opening rush and maintain party PDEF Up to offset the -15% DEF Trance penalty.',
-    keyBossesAndSigils: 'VH Bosses: Assault Scorpion, Blue Dragon, Sahagin Prince, Icy Raven, and Gallonbaloir (all weak Fire · ◯ Circle; hidden Cactuar & rare chest in Criterion).',
+      'Bring Ifrit and Fire DPS (leave Shiva at home). Switch to Defense Stance immediately on Gallonbaloir\'s opening rush and maintain party PDEF Up to offset the -15% DEF Trance penalty; hold Cocktails until the final boss to protect S+ item score.',
+    keyBossesAndSigils: 'Normal (Shiva Whiteout): Sahagin Prince, SOLDIER 3rd, Blue Dragon, Assault Scorpion (Fire · ◯) · Hard (Shiva Diamond Dust): Icy Raven, Sahagin Prince, SOLDIER 3rd, Blue Dragon, Gallonbaloir (Fire · ◯) · VH: Assault Scorpion, Blue Dragon, Sahagin Prince, Icy Raven, Gallonbaloir (Fire · ◯).',
     notableRewards: 'Normal Rank C unlocks Ruin Blow (Circle) & Thunder Blow recipes; Mythril Ore, Crisis Medals, Another Dungeon Draw Tickets, and Shiva Pact / Diamond Dust progression.',
     scopes: ['endgame-permanent', 'progression-warning'],
   },
@@ -981,9 +996,15 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '4. Gallonbaloir -> pick Fire Potency +10%',
       '5. Final Boss: Specimen H0512',
     ],
+    normalHardRoute: [
+      'Normal (Ramuh Thunderlance Pact — Initial Trance PATK Down +30s · ◯ Circle): Start east -> west chest (Fire or Aero Cocktail x2) -> clear north Zu (Wind) & south Sahagin Prince (Fire) around center chest (Potion x3, Supplement x6) -> grab west chest (Power Jelly or Supplement x2) & north-central chest (Stimulant x1) -> west corridor Behemoth (Neutral, physical ◯) -> SW chest (Magic Jelly or Supplement x2) & rare (Draw Ticket x2) -> head north to Final Boss: Rufus & Darkstar (Ice for Darkstar + Pain Esuna for Smoke Coin).',
+      'Hard (Ramuh Judgment Bolt Pact — Initial Trance MATK Down +30s · Pack Earth/Ltn/Fire/Ice + ◯ Circle): Do NOT spend starting cocktails early (item use penalizes S+ score!) -> head west/left for chest (6 Supplements, 6 Potions) -> clear Red Dragon (south, Ice, ◯) & Blue Dragon (north, Fire, ◯); avoid DEF-down Trances.',
+      'Hard West Wing (Order Matters!): Head west for Stimulants/Supplements & rare chest -> fight T M.O.T.H. Units (Ltn/Water) BEFORE Motor Ball so the twins do not scale harder -> detour south then east for Thunder & Quake Cocktails -> head north to Motor Ball (Ltn; break Gear Boost sigils -> Ramuh) -> grab north chest (3 Supplements) and restore max HP.',
+      'Hard Final Boss — Baloir King (Earth · ◯/△): Apply MATK Down vs. Water Surge; when it summons 2 Baloir Knights, kill 1 and leave 1 alive to prevent full enrage, break Aggravated sigils, and finish with Quake / Quake Blow (1 Quake Cocktail stays S+ safe).',
+    ],
     sPlusTactics:
-      'Lean heavily into PATK/MATK Down debuffs extended by the +30s Initial Trance. Bring Ifrit (Hellfire) or Shiva (Diamond Dust) to erase Queen Baljahgon Bombs and H0512-OPT adds immediately. (Hard also features Baloir King, T M.O.T.H. Unit, and Motor Ball.)',
-    keyBossesAndSigils: 'VH Bosses: Queen Baljahgon (Ice), Red Dragon (Ice), Assault Scorpion (Fire), Gallonbaloir (Fire), and Specimen H0512 (Neutral · ◯ Circle / △ Triangle).',
+      'Lean heavily into PATK/MATK Down debuffs extended by the +30s Initial Trance. On VH, bring Ifrit (Hellfire) or Shiva (Diamond Dust) to erase Queen Baljahgon Bombs and H0512-OPT adds; on Hard (Ramuh Pact), avoid DEF-down Trances and hold starting cocktails to protect S+ score.',
+    keyBossesAndSigils: 'Normal (Ramuh Thunderlance): Zu, Sahagin Prince, Behemoth, Final Boss Rufus & Darkstar (◯) · Hard (Ramuh Judgment Bolt): Red Dragon (Ice), Blue Dragon (Fire), T M.O.T.H. Units (Ltn), Motor Ball (Ltn), Final Boss Baloir King (Earth · ◯/△) · VH: Queen Baljahgon, Red Dragon, Assault Scorpion, Gallonbaloir, Specimen H0512 (◯/△).',
     notableRewards: 'Normal Rank C unlocks Healing Esuna (Poison) and Rank A unlocks Water Blow recipes; Mythril Ore, Crisis Medals, Another Dungeon Draw Tickets, and Ramuh progression.',
     scopes: ['endgame-permanent', 'progression-warning'],
   },
@@ -1001,6 +1022,11 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '3. Queen Grashtrike -> Ice burst (watch Poison & Royal Webbing)',
       '4. Specimen H0512 -> pick Ice Potency +15% / Fire -30% for the boss',
       '5. Final Boss: Rufus & Darkstar -> burst Darkstar with Ice first',
+    ],
+    normalHardRoute: [
+      'Console-Door Shortcuts (1F): From start, head south -> east -> north to operate Console #1 (unlocks north door to a respawning chest) -> fight Assault Scorpion at west entrance FIRST (skip Custom Sweeper until Ramuh is charged).',
+      'NE Door & 1F Chests: Head north to operate Console #2 (opens NE door) -> climb stairs for chest (4 Special Supplements, 6 Potions) -> defeat Custom Sweeper -> continue north for chest (6 Ethers, 4 Blizzard Cocktails) & blue chest (5 Synth Catalyst Pieces Night) -> SE chest (3 Summon Charges, 5 Supplements) -> middle room Queen Grashtrike.',
+      '2F Ascent -> Boss: Climb stairs to 2F (watch Trypapolis AoE HP-percent attacks) -> grab NW shiny (200 Blue Crystals) -> head south then east to Specimen H0512 -> loot both flanking chests (Tent & 5 Synth Catalyst Pieces Day) -> engage Rufus & Darkstar (on Hard, spend Fire/Blizzard Cocktails on mid-bosses since the final boss has no elemental weakness).',
     ],
     sPlusTactics:
       'Healing Esuna (Poison) is mandatory (unless taking Poison Resist Trances at a DPS cost). Kill Assault Scorpion before Custom Sweeper so Ramuh is charged to sweep adds without losing max HP.',
@@ -1022,6 +1048,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '3. Icy Raven (1-unit lock!) -> pick PATK +10%',
       '4. Mad Anchor -> pick MATK +20%',
       '5. Final Boss: Behemoth (use physical ✕ Ruin Blow)',
+    ],
+    normalHardRoute: [
+      'Normal Route (Lightning & Wind · ✕ Cross): Pre-designate 1 ally to hold floor switches (keep healing available on the remaining duo!) -> from SW start, head NE to Zu (Wind, △/✕) -> central corridor Airbuster Prototype (Ltn/Wind, ✕) -> south loop Moth Slasher (Ltn/Water) -> east Normal Final Boss: Spooky Balloon (bring both Ltn & Wind for Threat Assessment I).',
     ],
     sPlusTactics:
       'Both Airbuster Prototype and Icy Raven lock 1 ally out of the fight — sacrifice the exact same unit both times so your core duo stays intact. Spooky Balloon and Mad Anchor shift 1 elemental resist, so pack Wind alongside Fire/Lightning.',
@@ -1045,6 +1074,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '5. Rage Hounds x3 -> wipe with Shiva + 2x Summon Charge',
       '6. Final Boss: Reno -> open Shiva immediately before Pyramid',
     ],
+    normalHardRoute: [
+      'Hard Route (Earth & Wind · ◯ Circle & ✕ Cross): Start north -> SW Vajradhara Lin & Tamb (Earth, ✕) -> east branch Vajradhara Tai & Wu (Earth, ◯/✕) -> center Zu (Wind, ◯/✕) -> south corridor Airbuster Prototype (Ltn/Wind, ◯/◇) -> SW Hard Final Boss: Baloir King (Earth, ◯/✕ — distinct from VH Reno!).',
+    ],
     sPlusTactics:
       'Target 6,000+ HP across the squad (JP: Mt. Sunshin Caverns). Fire Shiva immediately on Reno before Pyramid traps your summoner, and clear all 5 symbol fights to hit Crisis Level 5 for S+ score.',
     keyBossesAndSigils: 'VH Bosses: Motor Ball (Ltn), Sahagin Prince (Fire), Scorpion Sentinel (Ltn/Ice), Gallonbaloir (Fire), Rage Hounds x3, and Reno (Ice · ◯ Circle & ✕ Cross).',
@@ -1066,8 +1098,13 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '4. Red Dragon -> pick HEAL +10% (safe) or Earth +30% / Ltn Resist -30% (risky)',
       '5. Final Boss: Zetant Ratel (Earth Magic + MDEF Down)',
     ],
+    normalHardRoute: [
+      'Hard Key-Gate Order (Water/Ice/Fire · △ & ✕): Clear Moth Slasher first (pick Lightning Resist +15% & grab Key #1) -> unlock north gate -> loot 2 chests (left: Tent + 2 Stimulants; right: 100 Blue Crystals) -> head right to Gallonbaloir (Fire; pick Water +20% / Ltn Resist -15%).',
+      'Hard Key #2 -> Armored Scorpion before Reno: Backtrack SE to defeat 2x Varghidpolis (drops Key #2) -> head down & left for chest (2 Cottages, 3 Guard/Wisdom Jellies) -> fight Armored Scorpion (Water; pick Stun Resist +100% so Reno cannot trap you with Pyramid!) -> grab chest (6 Potions, 2 Stimulants).',
+      'Hard Reno -> Final Boss: Unlock right gate -> loot 2 chests (Tent + 6 Ethers; 3 Bookmarks) -> defeat Reno (Ice, △/✕) -> return to main hallway, unlock right gate -> Final Boss: Zetant Ratel (hit with Water/Earth Magic during cooldown; Manaward target of Prismatic Ray; skip Jellies if pushing S+ score).',
+    ],
     sPlusTactics:
-      'Magic parties excel because multiple bosses resist PDEF Down (Zetant Ratel has 1,000 PDEF vs. 500 MDEF). Avoid Lightning-Resist-Down Trance traps, and focus Earth only (not both Earth & Water) against Ratel\'s Prismatic Ray. (Hard adds Armored Scorpion, Reno & Gallonbaloir.)',
+      'Magic parties excel because multiple bosses resist PDEF Down (Zetant Ratel has 1,000 PDEF vs. 500 MDEF). Avoid Lightning-Resist-Down Trance traps, and focus Earth only (not both Earth & Water) against Ratel\'s Prismatic Ray.',
     keyBossesAndSigils: 'VH Bosses: Mole Crawler (Ltn/Earth), Death Machine (Ltn), Motor Ball (Ltn), Red Dragon (Ice, Fog), and Zetant Ratel (Earth/Water · △ Triangle & ✕ Cross).',
     notableRewards: 'Normal Rank A unlocks the essential Debrave (PATK Down) Materia Synthesis recipe, plus Mythril Ore, Crisis Medals, and Another Dungeon Draw Tickets.',
     scopes: ['endgame-permanent'],
@@ -1088,9 +1125,14 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '4. Zetant Ratel -> pick Earth Potency +15%',
       '5. Final Boss: Vajradhara Wu & Tai',
     ],
+    normalHardRoute: [
+      'Normal (Leviathan Briny Bellow Pact — Earth · ◯/△): Start -> west chest (3 Ethers, 4 Supplements) -> north break rocks for nook chests (4 Quake Cocktails, 5 Synth Catalyst Slivers) -> west break rocks -> south-east-north to Baloir Queen (Earth) -> NE chest (Tent, 4 Potions) -> east break rocks for Cottage & 100 Blue Crystals -> backtrack south-east (2 Stimulants) -> clear west Vajradhara Wu & Tai BEFORE east Dragon -> north then SE to Final Boss: Baloir King (Earth Magic).',
+      'Hard (Leviathan Tidal Wave Pact — Fire/Ice/Earth + Poison Esuna · ◯/△): Start -> north chest (5 Ethers, 3 Supplements) -> east & north to Red Dragon (Ice) FIRST -> continue north for 4 Quake Cocktails (save for Mole Crawler!).',
+      'Hard Dragon 2nd -> Twins -> Blue Dragon -> Mole Crawler: Break west rocks & head north to fight Dragon 2nd BEFORE it scales (full max HP + Poison Esuna for Poison Shriek!) -> north chest (6 Potions) -> north-east break rocks for Cottage -> north to Vajradhara Tamb & Lin (Earth; grab 5 Synth Catalyst Night Pieces) -> backtrack to Blue Dragon (Fire; pick MATK +30% / Heal -40%) -> north then west to Hard Final Boss: Mole Crawler (pop Quake Cocktails; weak Earth/Ltn Magic).',
+    ],
     sPlusTactics:
-      'Stack defensive Trances (PDEF +60% / MDEF +60%) early since Vajradhara units ignore ATK/DEF debuffs in dungeon scaling. Pack Poison Esuna for Dragon and pure Earth DPS + Titan for the rest.',
-    keyBossesAndSigils: 'VH Bosses: Dragon (Neutral, Poison), Vajradhara Tamb & Lin (Earth), Mole Crawler (Earth/Ltn), Zetant Ratel (Earth), and Vajradhara Wu & Tai (Earth · ◯ Circle & △ Triangle).',
+      'Stack defensive Trances (PDEF +60% / MDEF +60%) early on VH since Vajradhara units ignore ATK/DEF debuffs. Pack Poison Esuna for Dragon on every difficulty and fight Dragon early on Hard before Crisis Level scales it.',
+    keyBossesAndSigils: 'Normal (Leviathan Briny Bellow): Baloir Queen, Vajradhara Wu & Tai, Dragon, Final Boss Baloir King · Hard (Leviathan Tidal Wave): Red Dragon, Dragon, Vajradhara Tamb & Lin, Blue Dragon, Final Boss Mole Crawler (Earth/Ltn Magic) · VH: Dragon, Tamb & Lin, Mole Crawler, Zetant Ratel, Wu & Tai (◯/△).',
     notableRewards: 'Normal Rank A unlocks Defaith (MATK Down) recipe; Mythril Ore, Crisis Medals, Another Dungeon Draw Tickets, and Leviathan progression.',
     scopes: ['endgame-permanent', 'progression-warning'],
   },
@@ -1108,9 +1150,14 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '3. Top up Summon Gauge with Summon Charges before add-heavy fights',
       '4. Final Boss: Gallonbaloir (Fire burst + ✕ Cross breaks)',
     ],
+    normalHardRoute: [
+      'Normal Route (Final Boss is SOLDIER: Third Class - Fury, NOT Gallonbaloir! No Levrikon): Head north -> east -> up stairs for chest (6 Supplements, 3 Fire Cocktails) — do NOT push further east to the boss yet -> backtrack west into large symbol room -> grab blue chest (5 Synth Catalyst Slivers Dawn) & south chest (6 Ethers, 6 Potions).',
+      'Normal Symbol Order -> Boss: Defeat center Assault Scorpion -> push south boxes for Sahagin Prince + 2x G Assassins -> head west to Blue Dragon (pack 1 Fog Esuna for Fog Breath) -> enter west 3-chest room (Cottage, 2 Summon Charges, 3 Nanocube Model I, 5 Synth Catalyst Slivers Day) -> head all the way east, pop Cottage & Fire Cocktails -> Final Boss: SOLDIER: Third Class - Fury (AoE Ifrit wipes the trio).',
+      'Hard Route (Final Boss switches to Gallonbaloir): Push NW boxes -> defeat Blue Dragon (+ 2 Castanets) -> NE 2 chests (Cottage, 6 Ethers, 100 Blue Crystals) -> east then south to Icy Raven (+ 2 Elite Sentries) -> far west to Sahagin Prince (+ 2 Elite Sentries) -> loot nearby chest (6 Supplements, 6 Potions) & north 2 chests (3 Bookmarks, 3 Fire Cocktails, 2 Summon Charges) -> center Levrikon (+ 2 Rhadoran Defenders; watch Megalith Crush) -> pop Cottage & Fire Cocktails -> Final Boss: Gallonbaloir.',
+    ],
     sPlusTactics:
       'Target 6,000+ HP and slot ✕ Cross Ruin on every party member (JP: Outskirts Factory). Every add wave is weak to Fire — opening with Ifrit\'s Hellfire deletes adds instantly and protects your S+ HP Limit.',
-    keyBossesAndSigils: 'VH Bosses: Assault Scorpion, Levrikon, Blue Dragon, SOLDIER 3rd, and Gallonbaloir (all weak Fire · ✕ Cross).',
+    keyBossesAndSigils: 'Normal: Assault Scorpion, Sahagin Prince, Blue Dragon, Final Boss SOLDIER: Third Class - Fury (Fire · ✕) · Hard: Blue Dragon, Icy Raven, Sahagin Prince, Levrikon, Gallonbaloir · VH: Assault Scorpion, Levrikon, Blue Dragon, SOLDIER 3rd, Gallonbaloir (all weak Fire · ✕ Cross).',
     notableRewards: 'Normal Rank A unlocks non-sigil Ruin recipe; Mythril Ore, Crisis Medals, and Another Dungeon Draw Tickets.',
     scopes: ['endgame-permanent'],
   },
@@ -1128,6 +1175,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '3. Dragon -> pick PDEF +50%',
       '4. Mad Anchor -> open 2 Summons to skip Target Search; pick Wind Potency +5%',
       '5. Final Boss: Rude -> pop Aero Cocktail & burst with Wind Physical',
+    ],
+    normalHardRoute: [
+      'Hard Route (Wind Physical · ◯ Circle & △ Triangle): Start east -> SE Behemoth (Neutral, ◯) -> south Airbuster Prototype (Ltn/Wind, ◯/◇) -> west fork Fiery Condor + 2x Deenglow & Icy Raven + 2x Deenglow (◯/△) -> cross west bridge to SW Hard Final Boss: Rude (Wind, ◯/◇; pop Aero Cocktails).',
     ],
     sPlusTactics:
       'Never run Magic carries here due to the -50% MATK Initial Trance. Grab Poison Resist +100% from Zu so Dragon is painless, and burn 2 Summons on Mad Anchor to bypass Target Search.',
@@ -1150,6 +1200,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '4. Specimen H0512 -> pick DEF Down Duration Up',
       '5. Final Boss: Dragon',
     ],
+    normalHardRoute: [
+      'Hard Route (Non-Elemental / Fire / Ice / Ltn · ✕ Cross): Start south -> north to Behemoth (Neutral, ✕) -> east loop Assault Scorpion (SE) & Armored Scorpion (NE) -> NW Scorpion Sentinel (Ice/Ltn, ✕) -> west branch Hard Final Boss: Astral Iron Giant (resists all 6 elements — distinct from VH Dragon!).',
+    ],
     sPlusTactics:
       'Astral Iron Giant resists all 6 elements and the dungeon cuts Fire/Ice/Lightning by -50%, making pure Non-Elemental DPS ideal. Bring Healing Esuna (Poison) & Pain Esuna (unless taking Poison Resist at Giant).',
     keyBossesAndSigils: 'VH Bosses: Astral Iron Giant, Rufus, Behemoth, Specimen H0512, and Dragon (all Non-Elemental friendly · ✕ Cross; ◯ Circle backup for Dragon).',
@@ -1170,6 +1223,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '3. Yornashtrike -> pick PDEF / MDEF +50%',
       '4. Mole Crawler -> pick remaining stat Trance',
       '5. Final Boss: Dyne -> hold 1 Summon for the killing blow',
+    ],
+    normalHardRoute: [
+      'Hard Grid Route (Ice Magic & Lightning · △ & ✕): Start west -> SE to Death Machine x3 (pick PDEF +40% & Fatigue Resist +100% for Bloody Worm!) -> center Airbuster Prototype -> NE corner Red Dragon (Ice; pick Ltn +20%) -> south-central Reno + Rage Hounds (Ice, △/✕) -> SW corner Hard Final Boss: Bloody Worm (Ltn, △ — distinct from VH Dyne!).',
     ],
     sPlusTactics:
       'Magic DPS bypasses Land Worms\' Blind/Fatigue. Spend Nutrients and Hi-Potions freely after mechanical bursts (S+ stays safe even using items), and finish Dyne with a Summon to skip his Molotov Cocktail Final Attack.',
@@ -1192,6 +1248,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '4. Bloody Worm -> pop Elixir + Ramuh; pick MATK +40% / DEF -50%',
       '5. Final Boss: Mole Crawler -> pop final Elixir + Cocktail',
     ],
+    normalHardRoute: [
+      'Hard Ridge Route (Lightning Magic + Poison Esuna · ✕ Cross): Follow west-to-east ridge: Moth Slasher + Guard Hound Mutes -> Custom Sweeper + 2x Death Machine -> Airbuster Prototype -> Bloody Worm (Magic bypasses Fatigue) -> NE Hard Final Boss: Scorpion Sentinel (Ltn/Ice, ✕ — distinct from VH Mole Crawler!).',
+    ],
     sPlusTactics:
       'Full Lightning Magic + Ramuh bypasses Bloody Worm Fatigue completely (zero Pain/Fatigue Esuna needed) and leverages the +20% MATK / +20% Lightning Initial Trance. Final dungeon released with Normal difficulty.',
     keyBossesAndSigils: 'VH Bosses: T Moth Slasher, T Sweeper, Airbuster, Bloody Worm, and Mole Crawler (all weak Lightning · ✕ Cross).',
@@ -1212,6 +1271,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '3. Gallonbaloir Acana -> pick PATK +20%',
       '4. SOLDIER 3rd Edea -> pick MDEF +50%',
       '5. Final Boss: Behemoth Kugutsu -> Tent + Fire Cocktails before entry',
+    ],
+    normalHardRoute: [
+      'Hard Route (Fire Physical + AoE Ifrit · ◯ Circle): Start east -> west to SOLDIER 3rd Edea trio -> center-south Levrikon + 2x Guard Basis -> north Assault Scorpion + 2x Rhadoran Defenders -> NW Gallonbaloir + 2x Rhadoran Defenders -> far-west Hard Final Boss: Elena (Fire, ◯ — distinct from VH Behemoth Kugutsu!).',
     ],
     sPlusTactics:
       'Take the detour to defeat Blue Dragon early for Stun Resist +100% and unlock the shortcut console. Pack PDEF/MDEF Down + Fire Resist Down to strip Behemoth Kugutsu\'s Heat Protect.',
@@ -1234,6 +1296,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '4. Vajradhara Wu & Tai -> pick MATK +10% & MDEF +40%',
       '5. Final Boss: Zetant Ratel (DPS route flips order: Wu & Tai -> Catoblepas -> Baloir -> Scorpion)',
     ],
+    normalHardRoute: [
+      'Hard Route (Ice & Earth Magic · ✕ Cross): Start north -> east branch Land Worm (Ice, ✕) & SE Baloir Queen + 2x Baloir Jack (Ltn/Earth, ✕) -> west branch Yornashtrike + 2x Scorching Clutch (Ice, ✕) & Baloir King (Earth, ◯/✕) -> SW Hard Final Boss: Mole Crawler (Ltn/Earth — distinct from VH Zetant Ratel!; dodge wandering red non-boss symbols).',
+    ],
     sPlusTactics:
       'Dodge wandering non-boss symbols (zero drops). Carry physical ✕ Cross Ruin Blow for Catoblepas\'s counter stance while running Earth & Ice Magic carries for the rest of the cave.',
     keyBossesAndSigils: 'H/VH Only · VH Bosses: Scorpion, Baloir King (Earth), Catoblepas (Ice, counter), Vajradhara Wu & Tai (Earth), and Zetant Ratel (Earth · ✕ Cross).',
@@ -1254,6 +1319,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '3. Astral Iron Giant -> pick MDEF +60%',
       '4. Dyne -> pick MATK Down Duration +30s',
       '5. Final Boss: Jenova-BIRTH',
+    ],
+    normalHardRoute: [
+      'Hard Route (Non-Elemental Physical + Bio · ◯ Circle): Start NW -> north alcove Gi Specter x3 -> east wing top-to-bottom: Bloody Worm (Bio works!) -> Rufus & Darkstar -> SE Dyne -> backtrack west to SW loop Hard Final Boss: Behemoth + Guard Basis + Guard Hound Mute (◯ — distinct from VH Jenova-BIRTH!).',
     ],
     sPlusTactics:
       'Astral Iron Giant resists all 6 elements, so bring pure Non-Elemental DPS plus both ◯ Ruin and ◯ Ruin Blow so Fog/Fatigue never stalls sigil breaks. Slot Pain + Fog Esuna on your Healer only.',
@@ -1276,6 +1344,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '4. Airbuster -> pick MDEF +50%',
       '5. Final Boss: Dark Army General (General of the Dark Legion)',
     ],
+    normalHardRoute: [
+      'Hard Route (Lightning Magic · ◯ Circle): Start south -> center Death Machine + 2x Guard Hound Mute -> SW Scorpion Sentinel -> NW Airbuster -> center-east Bloody Worm x2 -> NE Hard Final Boss: Mole Crawler (Ltn/Earth — distinct from VH Dark Army General!).',
+    ],
     sPlusTactics:
       'Deploy Lightning Magic + Ramuh with Lightning Resist Down to counter Dark Army General\'s self Lightning Resist Up, and mitigate its Banquet of Dread (Fear/Sadness) with MDEF Up. Bio speeds up Bloody Worm.',
     keyBossesAndSigils: 'H/VH Only · VH Bosses: Airbuster Prototype, Mole Crawler, Bloody Worm, Airbuster, and Dark Army General (all weak Lightning · ◯ Circle).',
@@ -1296,6 +1367,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '3. Swordsmith Masamune -> pick Ice +40% / Fire -40%',
       '4. A-Griffon -> pick Fire +40% / Ice -40%',
       '5. Final Boss: Angeal Penance',
+    ],
+    normalHardRoute: [
+      'Hard Route (Fire & Ice · ✕ Cross — Skip DEF -40% & Elem -30% Trances!): Start SE -> west to Elena (Fire, ✕) -> NE Gallonbaloir + 2x Gi Specter (Fire, ✕) -> north Catoblepas (Ice, ✕) -> center-west G Warrior + 2x Gi Specter (Fire/Ice, ✕; Silence Esuna if running Magic) -> far-west Hard Final Boss: Hell House (Fire/Ice gauge — distinct from VH Angeal Penance!).',
     ],
     sPlusTactics:
       'Fire & Ice Physical avoids Silence penalties cleanly. Both Fire & Ice Resist Down are mandatory (for Behemoth Heat Protect, Masamune, and Angeal Penance Lust Guard) plus DEF Down to strip A-Griffon\'s Wall.',
@@ -1318,6 +1392,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '4. Red Dragon (Ice weak, ✕ Cross) -> pick Ice or Water Resist Down Tier +1',
       '5. Final Boss: Cursed Demon Masamune (Ice/Water weak, △ Triangle)',
     ],
+    normalHardRoute: [
+      'Hard Route (Water & Ice · △ Triangle — Skip Elem -40% & DEF -50% Trances!): Start NE -> SW Fiery Condor + 2x G Warrior (Ice/Water, △) -> east loop Armored Scorpion (Water, △) & Jutayu x2 (Water, △) -> west loop Red Dragon (Ice, △/✕; pick PDEF/MDEF +60%!) -> south Hard Final Boss: Swordsmith Masamune (Ice/Water, △ — distinct from VH Cursed Demon Masamune!).',
+    ],
     sPlusTactics:
       'Start Water-heavy for Iron Giant/Whymsylvan and pivot Ice for Dokkandar/Red Dragon. Water or Ice Resist Down is strictly mandatory on Cursed Demon Masamune because Fire/Flame Forging blocks weakness damage without it.',
     keyBossesAndSigils: 'H/VH Only · VH Bosses: Iron Giant (Water), Whymsylvan (Water), Dokkandar (Ice), Red Dragon (Ice, ✕), and Cursed Demon Masamune (Ice/Water · △ Triangle & ✕ Cross).',
@@ -1338,6 +1415,9 @@ export const CRISIS_DUNGEONS: readonly CrisisDungeonEntry[] = [
       '3. Rude -> pick Wind Resist +50% & Confuse Resist +100%',
       '4. Zu -> pick PATK/MATK +10% & Wind Resist Down Tier +1',
       '5. Final Boss: Rapps',
+    ],
+    normalHardRoute: [
+      'Hard Route (Pure Wind · ◯ Circle): Start SW -> south loop A-Rejector Eye (Wind, ◯; avoid -50% ATK / -90% LB penalties) -> east Griffon (pick Fire Resist +50% & MDEF Tier +1 for Gi Nattak!) -> follow dotted shortcut north & west -> SW upper Airbuster Prototype (pick PDEF/MDEF +60% + Heal ATB -1) -> center Zu (pick Fear Resist +100% & MDEF Down Resist +100%!) -> north Hard Final Boss: Gi Nattak (Wind, ◯ — distinct from VH Rapps!).',
     ],
     sPlusTactics:
       'Prioritize defensive Trances (PDEF/MDEF +60% & Wind Resist +50%) to protect max HP, carry Healing Esuna (Poison) on 1 ally (no Poison Resist Trance available), pack Wind Resist Down, and pause physical hits during Rapps\'s Cloak of Wind counter.',

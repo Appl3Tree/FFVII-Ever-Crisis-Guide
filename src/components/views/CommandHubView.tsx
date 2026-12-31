@@ -240,7 +240,16 @@ export const CommandHubView = memo(function CommandHubView({
           >
             NeverCrisis
           </a>{' '}
-          is a free fan project for offline solo play on Windows 10/11 x64. You’ll need your own complete Steam installation (about 47 GB, including the <code>octo</code> folder). It cannot recover live-service accounts or bring back online play.
+          is a free fan project for offline solo play on Windows 10/11 x64. You’ll need your own complete Steam installation (about 47 GB, including the <code>octo</code> folder). It cannot recover live-service accounts or bring back online play. To watch the full narrative without local PC files, see{' '}
+          <a
+            href="https://meowdb.com/db/ff7-ec/story-archive"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[var(--accent-teal-strong)] underline underline-offset-2"
+          >
+            NiaMeowDB’s Faz Faz 44-video Story Archive
+          </a>{' '}
+          (~35 hours covering FFVII, Crisis Core, First Soldier Ep. I &amp; II, Dirge of Cerberus, all 5 Character Quests, and 23 events).
         </p>
         <details ref={neverCrisisDetailsRef} className="group border-t border-[var(--border-subtle)]">
           <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 py-2 font-deck text-sm font-semibold [&::-webkit-details-marker]:hidden">

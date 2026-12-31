@@ -358,6 +358,7 @@ function buildIndexedEntries(spoilerSafe: boolean): readonly IndexedSearchEntry[
         d.initialTrance,
         d.elementAndSigilPriority,
         ...d.optimalVhRoute,
+        ...(d.normalHardRoute ?? []),
         d.sPlusTactics,
         d.keyBossesAndSigils,
         d.notableRewards,
