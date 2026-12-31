@@ -466,7 +466,7 @@ function AppShell() {
         </header>
 
         <nav aria-label="Guide Sections" className="deck-sticky-nav sticky top-0 z-30">
-          <div className="deck-station-strip mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-3 py-1 sm:px-5">
+          <div className="deck-station-strip mx-auto flex max-w-7xl flex-wrap items-center gap-1 px-2.5 py-1 sm:px-4">
             {STATIONS.map((station) => {
               const Icon = station.icon;
               const isActive = activeView === station.id;
