@@ -154,12 +154,9 @@ export function ExpeditionsRosterView({
 
   return (
     <div className="space-y-4">
-      <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
+      <header className="deck-card space-y-3 p-5 sm:p-6">
         <p className="deck-module-line">
-          <span className="deck-badge-teal inline-flex items-center gap-1 px-2 py-0.5">
-            <ChocoboFeatherIcon className="h-3.5 w-3.5" aria-hidden={true} />
-            C3
-          </span>
+          <ChocoboFeatherIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
           <span>Account Growth · 16 Heroes (Lv. 100), Highwind (Lv. 120) &amp; Chocobo Farms</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
@@ -263,8 +260,8 @@ export function ExpeditionsRosterView({
                     />
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
-                        <span className="deck-badge-teal rounded px-2 py-0.5 font-semibold">{c.role}</span>
-                        <span className="deck-badge-defense rounded px-2 py-0.5">
+                        <span className="deck-badge-teal px-2 py-0.5 font-semibold">{c.role}</span>
+                        <span className="deck-badge px-2 py-0.5">
                           <SpoilerText text={c.origin} spoilerSafe={spoilerSafe} />
                         </span>
                         <span className="text-[var(--text-muted)]">{c.streamNodes} nodes</span>
@@ -305,7 +302,7 @@ export function ExpeditionsRosterView({
                     <SpoilerText text={c.unlockNote} spoilerSafe={spoilerSafe} allowReveal />
                   </p>
                   {c.specialRestriction && (
-                    <p className="deck-callout-attack p-2 text-xs">
+                    <p className="deck-callout-amber p-2.5 text-xs">
                       <SpoilerText text={c.specialRestriction} spoilerSafe={spoilerSafe} allowReveal />
                     </p>
                   )}
@@ -391,7 +388,7 @@ export function ExpeditionsRosterView({
                       ariaLabel={`Mark Chocobo region 100% discovered: ${r.name}`}
                     />
                     <div className="min-w-0 flex-1 space-y-1">
-                      <span className="deck-badge-amber rounded px-2 py-0.5 font-mono text-[11px] font-semibold">
+                      <span className="deck-badge px-2 py-0.5 font-mono text-[11px] font-semibold">
                         {r.terrain}
                       </span>
                       <h2 className="inline-flex items-center gap-1.5 font-deck text-base font-bold">

@@ -90,27 +90,20 @@ const CHAPTER_LINKS_BY_ID = new Map(
 function InlineDrawer({
   label,
   badge,
-  badgeClass,
   renderBody,
 }: {
   label: string;
   badge: string;
-  badgeClass: string;
   renderBody: () => ReactNode;
 }) {
-  const detailsRef = useRef<HTMLDetailsElement | null>(null);
   const [open, setOpen] = useState(false);
 
   return (
-    <details
-      ref={detailsRef}
-      onToggle={(e) => setOpen(e.currentTarget.open)}
-      className="deck-inset group"
-    >
+    <details onToggle={(e) => setOpen(e.currentTarget.open)} className="deck-inset group">
       <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-deck text-sm font-bold [&::-webkit-details-marker]:hidden">
         <span>{label}</span>
         <span className="flex shrink-0 items-center gap-2">
-          <span className={`${badgeClass} rounded px-2 py-0.5 font-mono text-xs`}>{badge}</span>
+          <span className="deck-badge px-2 py-0.5 font-mono text-xs">{badge}</span>
           <ChevronDown className="h-4 w-4 text-[var(--text-secondary)] group-open:rotate-180" aria-hidden="true" />
         </span>
       </summary>
@@ -159,8 +152,8 @@ const ChapterCard = memo(function ChapterCard({
           />
           <div className="min-w-0 flex-1 space-y-1">
             <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
-              <span className="deck-badge-teal rounded px-2 py-0.5 font-semibold">{chapter.sagaLabel}</span>
-              <span className="deck-badge-defense rounded px-2 py-0.5">0 Stamina</span>
+              <span className="deck-badge-teal px-2 py-0.5 font-semibold">{chapter.sagaLabel}</span>
+              <span className="deck-badge px-2 py-0.5">0 Stamina</span>
               {chapter.recoveryStatus && (
                 <RecoveryBadge status={chapter.recoveryStatus} compact note={chapter.recoveryNote} />
               )}
@@ -185,8 +178,8 @@ const ChapterCard = memo(function ChapterCard({
       </div>
 
       {chapter.warningBanner && (
-        <div className="deck-callout-attack flex items-start gap-2.5 p-3 text-xs sm:text-sm">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-attack-strong)]" aria-hidden="true" />
+        <div className="deck-callout-amber flex items-start gap-2.5 p-3 text-xs sm:text-sm">
+          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]" aria-hidden="true" />
           <p>
             <SpoilerText text={chapter.warningBanner} spoilerSafe={spoilerSafe} allowReveal />
           </p>
@@ -230,13 +223,13 @@ const ChapterCard = memo(function ChapterCard({
         ))}
       </ol>
 
-      {/* Inline Boss Sigil Priority & Tactical Checklist */}
-      <div className="deck-holocron space-y-2.5 p-3 text-xs">
+      {/* Boss Sigil Priority & Battle Checklist */}
+      <div className="deck-inset space-y-2.5 p-3 text-xs">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <p className="font-deck text-sm font-bold text-[var(--accent-violet-strong)]">
-            Boss Sigil Priority &amp; Tactical Checklist
+          <p className="font-deck text-sm font-bold text-[var(--text-primary)]">
+            Boss Sigil Priority &amp; Battle Checklist
           </p>
-          <span className="deck-badge-amber rounded px-2 py-0.5 font-mono text-[11px] font-semibold">
+          <span className="deck-badge px-2 py-0.5 font-mono text-[11px] font-semibold">
             <SpoilerText text={chapter.sigilPriority} spoilerSafe={spoilerSafe} />
           </span>
         </div>
@@ -266,13 +259,12 @@ const ChapterCard = memo(function ChapterCard({
         )}
       </div>
 
-      {/* Zero-Redirect Inline Collapsible Dossiers */}
+      {/* Collapsible Chapter Reference Panels */}
       <div className="space-y-2">
         {shops.length > 0 && (
           <InlineDrawer
-            label="New Exchange / Shop Stock & Recommended Buys (Inline)"
+            label="New Exchange & Shop Stock"
             badge={`${shops.length} ${shops.length === 1 ? 'exchange' : 'exchanges'}`}
-            badgeClass="deck-badge-teal"
             renderBody={() => (
               <ul className="space-y-2.5 text-xs" role="list">
                 {shops.map(({ unlock, shop }) => (
@@ -285,7 +277,7 @@ const ChapterCard = memo(function ChapterCard({
                         />
                         {shop.name}
                       </span>
-                      <span className="deck-badge-defense rounded px-2 py-0.5 font-mono text-[11px]">
+                      <span className="deck-badge px-2 py-0.5 font-mono text-[11px]">
                         {unlock.milestoneGate}
                       </span>
                     </div>
@@ -313,9 +305,8 @@ const ChapterCard = memo(function ChapterCard({
 
         {bosses.length > 0 && (
           <InlineDrawer
-            label="Inline Boss Dossiers (Weaknesses, Sigils & Tactics)"
+            label="Chapter Bosses (Weaknesses, Sigils & Tactics)"
             badge={`${bosses.length} ${bosses.length === 1 ? 'boss' : 'bosses'}`}
-            badgeClass="deck-badge-attack"
             renderBody={() => (
               <ul className="space-y-2.5 text-xs" role="list">
                 {bosses.map((boss) => {
@@ -324,10 +315,10 @@ const ChapterCard = memo(function ChapterCard({
                     <li key={boss.id} className="deck-card space-y-2 p-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 font-deck text-sm font-bold">
-                          <SigilClusterIcon className="h-4 w-4 text-[var(--accent-attack-strong)]" aria-hidden={true} />
+                          <SigilClusterIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
                           {bossTitle}
                         </span>
-                        <span className="deck-badge-amber rounded px-2 py-0.5 font-mono">
+                        <span className="deck-badge px-2 py-0.5 font-mono">
                           <SpoilerText text={boss.sigils} spoilerSafe={spoilerSafe} />
                         </span>
                       </div>
@@ -363,9 +354,8 @@ const ChapterCard = memo(function ChapterCard({
 
         {achievements.length > 0 ? (
           <InlineDrawer
-            label="Mapped Steam Achievements (Check Off Inline)"
+            label="Chapter Steam Achievements"
             badge={`${achDone} / ${achievements.length}`}
-            badgeClass="deck-badge-amber"
             renderBody={() => (
               <ul className="space-y-2 text-xs" role="list">
                 {achievements.map((ach) => {
@@ -393,8 +383,8 @@ const ChapterCard = memo(function ChapterCard({
             )}
           />
         ) : (
-          <p className="inline-flex items-center rounded px-2.5 py-1 font-mono text-[11px] font-semibold deck-badge-violet">
-            0 Steam Achievements (Permanent Archival Story Chapter Only)
+          <p className="deck-badge inline-flex items-center px-2.5 py-1 font-mono text-[11px] font-medium">
+            No Steam achievements for this chapter
           </p>
         )}
       </div>
@@ -626,7 +616,7 @@ export function StoryCampaignsView({
       (nextActiveChapter ? `${nextActiveChapter.eyebrow}: ${nextActiveChapter.title}` : 'All timelines complete');
     const cutoffText = nextUpcomingCutoff
       ? nextUpcomingCutoff.shortLabel
-      : 'All pre-cutoff gates clear';
+      : 'All chapter checklists reviewed';
     syncCompanionContext(label, cutoffText);
   }, [focusedStepLabel, nextActiveChapter, nextUpcomingCutoff, syncCompanionContext]);
 
@@ -707,13 +697,10 @@ export function StoryCampaignsView({
 
   return (
     <div className="space-y-4">
-      <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
+      <header className="deck-card space-y-3 p-5 sm:p-6">
         <p className="deck-module-line">
-          <span className="deck-badge-teal inline-flex items-center gap-1 px-2 py-0.5">
-            <StoryCampaignIcon className="h-3.5 w-3.5" aria-hidden={true} />
-            C1
-          </span>
-          <span>Multi-Timeline Story Archive · 7 Sagas (42 Chapters) + 5 Character Quests</span>
+          <StoryCampaignIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
+          <span>7 Compilation Sagas (42 Chapters) + 5 Character Quests</span>
         </p>
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-[minmax(0,1fr)_20rem] lg:items-center">
           <div className="min-w-0 space-y-2">
@@ -721,13 +708,13 @@ export function StoryCampaignsView({
               Compilation Story Campaigns
             </h1>
             <p className="text-sm text-[var(--text-secondary)]">
-              Story Quests cost <strong>0 Stamina</strong>. Use <strong>Story Party</strong> on first clear for bonus Blue Crystals, or switch to <strong>Free Party</strong> to bypass tough forced-character walls and re-clear later. Every chapter embeds its bosses and mapped Steam Achievements right inside the card.
+              Story Quests cost <strong>0 Stamina</strong>. Clear them with the <strong>Story Party</strong> for bonus Blue Crystals. If the required party is struggling, use <strong>Free Party</strong> and replay later. Open a chapter’s details for boss tips, shop unlocks, and Steam achievements.
             </p>
           </div>
           <div className="ec-briefing-rail flex min-w-0 items-center justify-between gap-3 p-3">
             <div className="min-w-0 space-y-0.5">
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-[var(--accent-amber-strong)]">
-                {nextActiveChapter ? 'NEXT' : 'CLEAR'}
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-amber-strong)]">
+                {nextActiveChapter ? 'Next Up' : 'Cleared'}
               </p>
               {nextActiveChapter ? (
                 <>
@@ -756,7 +743,7 @@ export function StoryCampaignsView({
                 }}
                 className="deck-btn-primary deck-touch shrink-0 px-3 text-xs"
               >
-                Select
+                Go to chapter
               </button>
             )}
           </div>
@@ -793,19 +780,19 @@ export function StoryCampaignsView({
                 selected ? 'deck-btn-active' : 'deck-btn-ghost'
               }`}
             >
-              <span aria-hidden="true" className="deck-badge-violet inline-flex size-5 shrink-0 items-center justify-center font-sans text-xs">
+              <span aria-hidden="true" className="font-sans text-xs text-[var(--text-muted)]">
                 {SAGA_SIGILS[index % SAGA_SIGILS.length]}
               </span>
               <span className="hidden sm:inline">{tab.label}</span>
               <span className="sm:hidden">{tab.shortLabel}</span>
               {optionalForPlatinum && (
-                <span className="deck-badge-violet px-1 py-0.5 font-mono text-[9px] font-semibold">
-                  OPT
+                <span className="deck-badge px-1.5 py-0.5 font-mono text-[11px] font-medium">
+                  Optional
                 </span>
               )}
               {sagaCleared && (
-                <span className="deck-badge-teal px-1 py-0.5 font-mono text-[9px] font-bold tracking-wider">
-                  CLEAR
+                <span className="deck-badge-safe px-1.5 py-0.5 font-mono text-[11px] font-semibold">
+                  Clear
                 </span>
               )}
             </button>
@@ -817,8 +804,8 @@ export function StoryCampaignsView({
       <section aria-label="Companion Mode & Playstyle Controls" className="ec-companion-bar space-y-3 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="space-y-0.5">
-            <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--accent-teal-strong)]">
-              Side-by-Side Companion Mode · Local-Only Device Controls
+            <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-teal-strong)]">
+              Play-Along Controls
             </p>
             <p className="text-xs text-[var(--text-secondary)]">
               <strong className="text-[var(--text-primary)]">{playstyleSummary.label}:</strong>{' '}
@@ -831,7 +818,7 @@ export function StoryCampaignsView({
                 activeSaga !== 'cc' &&
                 activeSaga !== 'fs1' &&
                 activeSaga !== 'fs2' && (
-                  <span> · This timeline carries 0 Steam Achievements (optional in Platinum mode; warnings stay visible).</span>
+                  <span> · This campaign has no Steam achievements. It’s optional on the Steam route.</span>
                 )}
             </p>
           </div>
@@ -845,7 +832,7 @@ export function StoryCampaignsView({
               }`}
             >
               <Focus className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{focusMode ? 'Focus Step ON' : 'Focus / Current Step'}</span>
+              <span>One chapter at a time</span>
             </button>
             <button
               type="button"
@@ -855,19 +842,19 @@ export function StoryCampaignsView({
               title={
                 wakeLock.supported
                   ? 'Keep your phone or tablet screen awake while playing side-by-side'
-                  : 'Screen Wake Lock is not supported in this browser'
+                  : 'This browser can’t keep your screen awake'
               }
               className={`deck-touch inline-flex items-center gap-1.5 px-3 text-xs font-semibold disabled:opacity-60 ${
-                wakeLock.active ? 'deck-badge-safe' : wakeLock.requested ? 'deck-btn-active' : 'deck-btn-ghost'
+                wakeLock.requested ? 'deck-btn-active' : 'deck-btn-ghost'
               }`}
             >
               <Smartphone className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>
                 {!wakeLock.supported
-                  ? 'Wake Lock Unavailable'
+                  ? 'Keep screen awake unavailable'
                   : wakeLock.active
-                    ? 'Screen Awake ON'
-                    : 'Keep Screen Awake'}
+                    ? 'Screen stays awake'
+                    : 'Keep screen awake'}
               </span>
             </button>
           </div>
@@ -900,8 +887,8 @@ export function StoryCampaignsView({
               />
             )}
             <div className="min-w-0 space-y-0.5">
-              <p className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--text-primary)]">
-                {nextUpcomingCutoff ? 'Next Archival Pre-Cutoff Gate' : 'Archival Pre-Cutoff Gates Status'}
+              <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-[var(--text-primary)]">
+                {nextUpcomingCutoff ? 'Next checklist to review' : 'Checklists reviewed'}
               </p>
               <p className="text-[var(--text-secondary)]">
                 {nextUpcomingCutoff ? (
@@ -909,10 +896,10 @@ export function StoryCampaignsView({
                     <strong className="text-[var(--text-primary)]">
                       <SpoilerText text={nextUpcomingCutoff.label} spoilerSafe={spoilerSafe} />
                     </strong>{' '}
-                    ({nextUpcomingCutoff.remainingCount} archival {nextUpcomingCutoff.remainingCount === 1 ? 'check' : 'checks'} remaining)
+                    ({nextUpcomingCutoff.remainingCount} {nextUpcomingCutoff.remainingCount === 1 ? 'check' : 'checks'} remaining)
                   </>
                 ) : (
-                  'All documented Ver. 4.0.10 archival pre-cutoff & Pact-Key checklists reviewed — Safe to Advance.'
+                  'All chapter checklists reviewed — safe to advance.'
                 )}
               </p>
             </div>
@@ -931,7 +918,7 @@ export function StoryCampaignsView({
               }}
               className="deck-btn-ghost deck-touch shrink-0 px-3 text-xs font-semibold"
             >
-              Jump to Gate
+              Go to checklist
             </button>
           )}
         </div>
@@ -1023,7 +1010,7 @@ export function StoryCampaignsView({
                       />
                       <div className="min-w-0 flex-1 space-y-1">
                         <div className="flex flex-wrap items-center gap-2 font-mono text-xs">
-                          <span className="deck-badge-violet rounded px-2 py-0.5 font-semibold">{q.character}</span>
+                          <span className="deck-badge px-2 py-0.5 font-semibold">{q.character}</span>
                           {q.recoveryStatus && (
                             <RecoveryBadge status={q.recoveryStatus} compact note={q.recoveryNote} />
                           )}

@@ -210,12 +210,9 @@ export function EndgameTrialsView({
 
   return (
     <div className="space-y-4">
-      <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
+      <header className="deck-card space-y-3 p-5 sm:p-6">
         <p className="deck-module-line">
-          <span className="deck-badge-teal inline-flex items-center gap-1 px-2 py-0.5">
-            <BattleTowerIcon className="h-3.5 w-3.5" aria-hidden={true} />
-            C2
-          </span>
+          <BattleTowerIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
           <span>Permanent Solo Endgame · Summons, Towers &amp; Crisis Dungeons</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
@@ -322,13 +319,13 @@ export function EndgameTrialsView({
                         ariaLabel={`Mark Summon Trial complete: ${s.name}`}
                       />
                       <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
-                          <span className="deck-badge-attack rounded px-2 py-0.5 font-semibold">{s.kind}</span>
-                          <span className="deck-badge-teal rounded px-2 py-0.5">{s.element}</span>
-                          {s.recoveryStatus && <RecoveryBadge status={s.recoveryStatus} compact />}
-                        </div>
+                      <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+                        <span className="deck-badge px-2 py-0.5 font-semibold">{s.kind}</span>
+                        <span className="deck-badge px-2 py-0.5">{s.element}</span>
+                        {s.recoveryStatus && <RecoveryBadge status={s.recoveryStatus} compact />}
+                      </div>
                         <h2 className="inline-flex items-center gap-1.5 font-deck text-lg font-bold">
-                          <SummonPactIcon className="h-4 w-4 text-[var(--accent-attack-strong)]" aria-hidden={true} />
+                          <SummonPactIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
                           {s.name}
                         </h2>
                       </div>
@@ -372,8 +369,8 @@ export function EndgameTrialsView({
                     </p>
                     {boss && (
                       <details className="deck-inset px-2.5 py-1 text-xs">
-                        <summary className="deck-touch flex cursor-pointer items-center font-deck font-bold text-[var(--accent-defense-strong)]">
-                          Full Bestiary Telemetry ({boss.name})
+                        <summary className="deck-touch flex cursor-pointer items-center font-deck font-bold text-[var(--accent-teal-strong)]">
+                          Full Boss Notes ({boss.name})
                         </summary>
                         <div className="mt-2 space-y-1 text-[var(--text-secondary)]">
                           <p><strong className="text-[var(--text-primary)]">Status Vulnerabilities: </strong>{boss.statusVulnerabilities}</p>
@@ -404,15 +401,15 @@ export function EndgameTrialsView({
                       ariaLabel={`Mark Battle Tower milestone complete: ${t.name}`}
                     />
                     <div className="min-w-0 flex-1 space-y-1">
-                        <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
-                          <span className="deck-badge-defense rounded px-2 py-0.5 font-semibold">{t.towerGroup}</span>
-                          <span className="deck-badge-amber rounded px-2 py-0.5">{t.floorTarget}</span>
-                          {t.recoveryStatus && <RecoveryBadge status={t.recoveryStatus} compact />}
-                          {playstyle === 'platinum' && !PLATINUM_TOWER_SET.has(t.id) && (
-                            <span className="deck-badge-violet rounded px-2 py-0.5">Unlock Gate</span>
-                          )}
-                          {t.recommendedPower && <span className="text-[var(--text-muted)]">{t.recommendedPower}</span>}
-                        </div>
+                      <div className="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+                        <span className="deck-badge px-2 py-0.5 font-semibold">{t.towerGroup}</span>
+                        <span className="deck-badge px-2 py-0.5">{t.floorTarget}</span>
+                        {t.recoveryStatus && <RecoveryBadge status={t.recoveryStatus} compact />}
+                        {playstyle === 'platinum' && !PLATINUM_TOWER_SET.has(t.id) && (
+                          <span className="deck-badge px-2 py-0.5">Unlock Gate</span>
+                        )}
+                        {t.recommendedPower && <span className="text-[var(--text-muted)]">{t.recommendedPower}</span>}
+                      </div>
                         <h2 className="font-deck text-lg font-bold">{t.name}</h2>
                       </div>
                     </div>
@@ -436,9 +433,9 @@ export function EndgameTrialsView({
                     <SpoilerText text={t.keyBossAndMechanics} spoilerSafe={spoilerSafe} allowReveal />
                   </p>
                   <details className="deck-inset group text-xs" open={t.milestoneFloors.length > 1}>
-                    <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-deck font-bold text-[var(--accent-defense-strong)] [&::-webkit-details-marker]:hidden">
+                    <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-deck font-bold text-[var(--accent-teal-strong)] [&::-webkit-details-marker]:hidden">
                       <span>
-                        Floor-by-Floor Wall Telemetry ({t.milestoneFloors.map((f) => f.floor).join(' · ')})
+                        Floor-by-Floor Boss Walls ({t.milestoneFloors.map((f) => f.floor).join(' · ')})
                       </span>
                       <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-secondary)] group-open:rotate-180" aria-hidden="true" />
                     </summary>
@@ -447,7 +444,7 @@ export function EndgameTrialsView({
                         <li key={fl.floor} className="deck-card space-y-1.5 p-2.5">
                           <div className="flex flex-wrap items-center justify-between gap-1.5">
                             <span className="inline-flex flex-wrap items-center gap-1.5 font-deck font-bold">
-                              <span className="deck-badge-amber rounded px-1.5 py-0.5 font-mono text-[11px]">{fl.floor}</span>
+                              <span className="deck-badge px-1.5 py-0.5 font-mono text-[11px]">{fl.floor}</span>
                               <SpoilerText text={fl.boss} spoilerSafe={spoilerSafe} />
                             </span>
                             {fl.recommendedPower && (
@@ -518,15 +515,15 @@ export function EndgameTrialsView({
                     />
                     <div className="min-w-0 flex-1 space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
-                        <span className="deck-badge-teal rounded px-1.5 py-0.5 font-semibold">#{String(d.number).padStart(2, '0')}</span>
-                        <span className="deck-badge-defense rounded px-1.5 py-0.5">{d.difficulties}</span>
-                        {d.hasAnotherDungeon && <span className="deck-badge-violet rounded px-1.5 py-0.5">+Another</span>}
+                        <span className="deck-badge-teal px-1.5 py-0.5 font-semibold">#{String(d.number).padStart(2, '0')}</span>
+                        <span className="deck-badge px-1.5 py-0.5">{d.difficulties}</span>
+                        {d.hasAnotherDungeon && <span className="deck-badge px-1.5 py-0.5">+Another</span>}
                       </div>
                       <h2 className="font-deck text-base font-bold">{d.name}</h2>
                     </div>
                   </div>
                   {d.summonMissionLink && (
-                    <p className="deck-badge-amber inline-flex items-center gap-1 rounded px-2 py-1 text-xs font-semibold">
+                    <p className="deck-badge-amber inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold">
                       <SigilClusterIcon className="h-3.5 w-3.5 shrink-0" aria-hidden={true} />
                       {d.summonMissionLink}
                     </p>
@@ -535,7 +532,7 @@ export function EndgameTrialsView({
                   <dl className="grid gap-2 text-xs sm:grid-cols-2">
                     <div className="deck-inset p-2.5">
                       <dt className="font-semibold text-[var(--text-primary)]">Initial Trance (VH)</dt>
-                      <dd className="mt-0.5 font-mono text-[var(--accent-violet-strong)]">{d.initialTrance}</dd>
+                      <dd className="mt-0.5 font-mono text-[var(--text-secondary)]">{d.initialTrance}</dd>
                     </div>
                     <div className="deck-inset p-2.5">
                       <dt className="font-semibold text-[var(--text-primary)]">Element &amp; Sigil Priority</dt>
@@ -545,8 +542,8 @@ export function EndgameTrialsView({
                     </div>
                   </dl>
 
-                  <details className="deck-holocron group text-xs">
-                    <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-deck font-bold text-[var(--accent-violet-strong)] [&::-webkit-details-marker]:hidden">
+                  <details className="deck-inset group text-xs">
+                    <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 px-3 py-2 font-deck font-bold text-[var(--text-primary)] [&::-webkit-details-marker]:hidden">
                       <span className="inline-flex items-center gap-1.5">
                         <CrisisTranceIcon className="h-3.5 w-3.5 shrink-0" aria-hidden={true} />
                         Optimal VH S+ Route &amp; Trance Picks ({d.optimalVhRoute.length} steps)

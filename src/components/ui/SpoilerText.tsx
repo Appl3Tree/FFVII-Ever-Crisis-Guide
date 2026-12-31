@@ -28,7 +28,7 @@ export const SpoilerText = memo(function SpoilerText({
         type="button"
         onClick={() => setRevealed((v) => !v)}
         aria-pressed={revealed}
-        className="deck-badge-violet inline-flex items-center gap-1 rounded px-1.5 py-0.5 align-baseline font-sans text-[11px] font-semibold tracking-normal"
+        className="deck-badge inline-flex items-center gap-1 px-1.5 py-0.5 align-baseline font-sans text-[11px] font-semibold tracking-normal hover:border-[var(--accent-teal)]"
       >
         {revealed ? (
           <>
@@ -66,7 +66,7 @@ export const SpoilerRevealTitle = memo(function SpoilerRevealTitle({
         type="button"
         onClick={() => setRevealed((v) => !v)}
         aria-pressed={revealed}
-        className="deck-badge-violet inline-flex items-center gap-1 rounded-md px-2 py-0.5 font-sans text-xs font-semibold tracking-normal"
+        className="deck-badge inline-flex items-center gap-1 px-2 py-0.5 font-sans text-xs font-semibold tracking-normal hover:border-[var(--accent-teal)]"
       >
         {revealed ? (
           <>

@@ -201,7 +201,7 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
       open={open}
       onClose={handleClose}
       title="Backup & Restore Progress"
-      subtitle="Export a portable copy of your FFVII: Ever Crisis Command Deck checklist and notes, or restore from an earlier backup."
+      subtitle="Export a portable copy of your FFVII: Ever Crisis guide checklist and notes, or restore from an earlier backup."
     >
       <div className="space-y-4">
         {statusMessage && (
@@ -211,8 +211,8 @@ export function BackupModal({ open, onClose }: BackupModalProps) {
           </div>
         )}
         {errorMessage && (
-          <div role="alert" className="deck-callout-attack flex items-start gap-2 p-3 text-sm">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-attack-strong)]" aria-hidden="true" />
+          <div role="alert" className="deck-callout-amber flex items-start gap-2 p-3 text-sm">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]" aria-hidden="true" />
             <span>{errorMessage}</span>
           </div>
         )}

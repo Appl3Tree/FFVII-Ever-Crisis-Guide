@@ -161,8 +161,8 @@ export function AuthSyncModal({ open, onClose }: { open: boolean; onClose: () =>
         </div>
 
         {(error || syncError) && (
-          <div role="alert" className="deck-callout-attack flex items-start gap-2 p-3 text-sm">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-attack-strong)]" aria-hidden="true" />
+          <div role="alert" className="deck-callout-amber flex items-start gap-2 p-3 text-sm">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]" aria-hidden="true" />
             <span>{error || syncError}</span>
           </div>
         )}
@@ -175,7 +175,7 @@ export function AuthSyncModal({ open, onClose }: { open: boolean; onClose: () =>
 
         {!firebaseEnabled ? (
           <p className="deck-callout-amber p-3 text-sm">
-            Cloud Sync is unavailable in this offline archive edition, so your checklist saves cleanly on this device. Use Backup &amp; Restore to transfer progress between devices.
+            Cloud sync is unavailable here. Your checklist still saves on this device. Use Backup &amp; Restore to move your progress to another device.
           </p>
         ) : user ? (
           <div className="deck-inset space-y-3 p-4">
@@ -197,7 +197,7 @@ export function AuthSyncModal({ open, onClose }: { open: boolean; onClose: () =>
                 type="button"
                 disabled={busy}
                 onClick={() => void handleSignOut()}
-                className="deck-btn-danger deck-touch inline-flex items-center gap-2 px-4 text-xs"
+                className="deck-btn-ghost deck-touch inline-flex items-center gap-2 px-4 text-xs font-semibold"
               >
                 <LogOut className="h-4 w-4" aria-hidden="true" />
                 Sign Out

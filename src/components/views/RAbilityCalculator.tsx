@@ -102,9 +102,9 @@ export const RAbilityCalculator = memo(function RAbilityCalculator() {
   };
 
   return (
-    <section className="deck-card deck-module space-y-4 p-4 sm:p-5">
+    <section className="deck-card space-y-4 p-4 sm:p-5">
       <div className="deck-module-line justify-between">
-        <span>Loadout Power Console</span>
+        <span>R. Ability Calculator</span>
         <span>50% Floor Per Slot · 10-Tier Ladder</span>
       </div>
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -189,69 +189,71 @@ export const RAbilityCalculator = memo(function RAbilityCalculator() {
               </span>
             )}
             {calc.wastedOverflow > 0 && (
-              <span className="deck-badge-attack px-2 py-1 font-medium">
-                +{calc.wastedOverflow} pts truncated past {preset.capPoints}-pt cap
+              <span className="deck-badge-amber px-2 py-1 font-medium">
+                +{calc.wastedOverflow} pts over {preset.capPoints}-pt cap
               </span>
             )}
           </div>
         </div>
 
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 518 68" className="h-auto w-full">
-          {R_ABILITY_LEVEL_THRESHOLDS.map((threshold, index) => {
-            const x = 3 + index * GAUGE_STEP;
-            const prev = index === 0 ? 0 : R_ABILITY_LEVEL_THRESHOLDS[index - 1]!;
-            const available = index < preset.maxLevel;
-            const reached = available && calc.total >= threshold;
-            const ratio =
-              !available || calc.total <= prev
-                ? 0
-                : Math.min(1, (calc.total - prev) / (threshold - prev));
-            const fillWidth = Math.round(ratio * (GAUGE_WIDTH - 4));
-            const fillClass =
-              index === preset.maxLevel - 1 && reached
-                ? 'deck-gauge-cap'
-                : reached
-                  ? 'deck-gauge-full'
-                  : 'deck-gauge-charge';
+        <div className="overflow-x-auto pb-1">
+          <svg aria-hidden="true" focusable="false" viewBox="0 0 518 70" className="h-auto w-full min-w-[518px]">
+            {R_ABILITY_LEVEL_THRESHOLDS.map((threshold, index) => {
+              const x = 3 + index * GAUGE_STEP;
+              const prev = index === 0 ? 0 : R_ABILITY_LEVEL_THRESHOLDS[index - 1]!;
+              const available = index < preset.maxLevel;
+              const reached = available && calc.total >= threshold;
+              const ratio =
+                !available || calc.total <= prev
+                  ? 0
+                  : Math.min(1, (calc.total - prev) / (threshold - prev));
+              const fillWidth = Math.round(ratio * (GAUGE_WIDTH - 4));
+              const fillClass =
+                index === preset.maxLevel - 1 && reached
+                  ? 'deck-gauge-cap'
+                  : reached
+                    ? 'deck-gauge-full'
+                    : 'deck-gauge-charge';
 
-            return (
-              <g key={threshold}>
-                <text
-                  x={x + GAUGE_WIDTH / 2}
-                  y="11"
-                  textAnchor="middle"
-                  fill={reached ? 'var(--accent-teal-strong)' : 'var(--text-muted)'}
-                  fontSize="10"
-                  className="font-mono"
-                >
-                  L{index + 1}
-                </text>
-                <rect x={x} y="16" width={GAUGE_WIDTH} height="30" rx="2" className="deck-gauge-well" />
-                {available ? (
-                  fillWidth > 0 && (
-                    <rect x={x + 2} y="18" width={fillWidth} height="26" rx="1" className={fillClass} />
-                  )
-                ) : (
-                  <path
-                    d={`M${x + 6} 40L${x + GAUGE_WIDTH - 6} 22`}
-                    strokeWidth="1.5"
-                    className="deck-gauge-lock"
-                  />
-                )}
-                <text
-                  x={x + GAUGE_WIDTH / 2}
-                  y="60"
-                  textAnchor="middle"
-                  fill={available ? 'var(--text-secondary)' : 'var(--text-muted)'}
-                  fontSize="10"
-                  className="font-mono"
-                >
-                  {available ? `${threshold}pt` : 'CAP'}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
+              return (
+                <g key={threshold}>
+                  <text
+                    x={x + GAUGE_WIDTH / 2}
+                    y="12"
+                    textAnchor="middle"
+                    fill={reached ? 'var(--accent-teal-strong)' : 'var(--text-muted)'}
+                    fontSize="11"
+                    className="font-mono"
+                  >
+                    L{index + 1}
+                  </text>
+                  <rect x={x} y="17" width={GAUGE_WIDTH} height="30" rx="2" className="deck-gauge-well" />
+                  {available ? (
+                    fillWidth > 0 && (
+                      <rect x={x + 2} y="19" width={fillWidth} height="26" rx="1" className={fillClass} />
+                    )
+                  ) : (
+                    <path
+                      d={`M${x + 6} 41L${x + GAUGE_WIDTH - 6} 23`}
+                      strokeWidth="1.5"
+                      className="deck-gauge-lock"
+                    />
+                  )}
+                  <text
+                    x={x + GAUGE_WIDTH / 2}
+                    y="62"
+                    textAnchor="middle"
+                    fill={available ? 'var(--text-secondary)' : 'var(--text-muted)'}
+                    fontSize="11"
+                    className="font-mono"
+                  >
+                    {available ? `${threshold}pt` : 'CAP'}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+        </div>
 
         <p className="text-xs text-[var(--text-secondary)]">
           {calc.currentBonus ? `Current tier: ${calc.currentBonus} · ` : ''}

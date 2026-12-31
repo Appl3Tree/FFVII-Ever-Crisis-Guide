@@ -3,6 +3,8 @@ import { act, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PreCutoffGateBox } from '../src/components/ui/PreCutoffGateBox';
+import type { NavigationRequest } from '../src/components/ui/tabListNav';
+import { CommandHubView } from '../src/components/views/CommandHubView';
 import { EndgameTrialsView } from '../src/components/views/EndgameTrialsView';
 import {
   PLATINUM_MODE_TRACKABLE_IDS,
@@ -382,6 +384,26 @@ describe('Phase 5 companion local isolation, playstyle summaries, wake lock & pr
     expect(hookState.status).toBe('unsupported');
   });
 
+  it('opens and focuses the archived offline setup when navigation targets NeverCrisis', async () => {
+    const renderHub = (pendingNav: NavigationRequest | null) => {
+      root.render(
+        <GuideProgressProvider>
+          <CompanionModeProvider>
+            <CommandHubView onNavigate={() => {}} pendingNav={pendingNav} onConsumeNav={() => {}} />
+          </CompanionModeProvider>
+        </GuideProgressProvider>,
+      );
+    };
+    await act(async () => renderHub(null));
+    const notice = container.querySelector<HTMLElement>('#nevercrisis-server')!;
+    const setup = notice.querySelector('details')!;
+    expect(setup.open).toBe(false);
+    notice.scrollIntoView = vi.fn();
+
+    await act(async () => renderHub({ view: 'hub', anchorId: notice.id, nonce: 1 }));
+    await vi.waitFor(() => expect(document.activeElement).toBe(notice));
+    expect(setup.open).toBe(true);
+  });
   it('clears the Pact-Key gate without recording any Crisis Dungeon clears in cloud progress', async () => {
     const uid = 'pact-archive-player';
     cloudDocs.set(uid, createDefaultState());

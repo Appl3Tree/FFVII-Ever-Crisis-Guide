@@ -9,20 +9,20 @@ const PLAYSTYLE_OPTIONS: readonly {
 }[] = [
   {
     id: 'story',
-    label: 'Story / Casual · Zero Missables',
-    shortLabel: 'Story / Casual',
+    label: 'Story & Character Quests',
+    shortLabel: 'Story',
     badge: '47',
   },
   {
     id: 'platinum',
-    label: 'Platinum / Steam (82 Archival)',
-    shortLabel: 'Platinum / Steam',
+    label: 'Steam Achievement Route',
+    shortLabel: 'Steam route',
     badge: '127',
   },
   {
     id: '100%',
-    label: 'True 100% Archive',
-    shortLabel: 'True 100%',
+    label: 'Full Archive',
+    shortLabel: 'Full archive',
     badge: '223',
   },
 ];
@@ -55,7 +55,7 @@ export const PlaystyleSelector = memo(function PlaystyleSelector({
             }`}
           >
             <span>{compact ? opt.shortLabel : opt.label}</span>
-            <span className="deck-badge-teal rounded px-1.5 py-0.5 font-mono text-[10px]">
+            <span className="deck-badge px-1.5 py-0.5 font-mono text-[11px]">
               {opt.badge}
             </span>
           </button>

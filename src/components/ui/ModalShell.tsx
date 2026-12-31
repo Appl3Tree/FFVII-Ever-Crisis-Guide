@@ -85,7 +85,7 @@ export function ModalShell({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className={`deck-card deck-module max-h-[90vh] w-full ${maxWidthClass} overflow-y-auto p-5 sm:p-6`}
+        className={`deck-card max-h-[90vh] w-full ${maxWidthClass} overflow-y-auto p-5 sm:p-6`}
       >
         <div className="mb-4 flex items-start justify-between gap-3 border-b border-[var(--border-subtle)] pb-3">
           <div>

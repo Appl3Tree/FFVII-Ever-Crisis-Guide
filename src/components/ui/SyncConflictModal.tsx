@@ -57,13 +57,13 @@ export function SyncConflictModal() {
       open={Boolean(syncConflict)}
       onClose={() => void handleSignOut()}
       title="Resolve Cloud Sync Conflict"
-      subtitle="Both this device and your cloud save have progress or note differences. Pick how to reconcile them before syncing continues."
+      subtitle="Progress or notes on this device differ from the cloud save. Choose what to keep before syncing continues."
       maxWidthClass="max-w-2xl"
     >
       <div className="space-y-4">
         {error && (
-          <div role="alert" className="deck-callout-attack flex items-start gap-2 p-3 text-sm">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-attack-strong)]" aria-hidden="true" />
+          <div role="alert" className="deck-callout-amber flex items-start gap-2 p-3 text-sm">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]" aria-hidden="true" />
             <span>{error}</span>
           </div>
         )}
@@ -158,7 +158,7 @@ export function SyncConflictModal() {
             type="button"
             disabled={busy}
             onClick={() => void handleSignOut()}
-            className="deck-btn-ghost deck-touch ml-auto inline-flex items-center gap-1.5 px-3 text-xs font-semibold text-[var(--accent-attack-strong)]"
+            className="deck-btn-ghost deck-touch ml-auto inline-flex items-center gap-1.5 px-3 text-xs font-semibold"
           >
             <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
             Sign Out Instead

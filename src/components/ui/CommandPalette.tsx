@@ -53,7 +53,7 @@ export function CommandPalette({
     <ModalShell
       open={open}
       onClose={onClose}
-      title="Search Ever Crisis Command Deck"
+      title="Search Ever Crisis Guide"
       subtitle="Jump to any Story Chapter, Character, Summon Trial, Battle Tower, Crisis Dungeon, Highwind Relic, Chocobo Region, Boss, Weapon, Materia Recipe, Exchange, or Steam Achievement."
       maxWidthClass="max-w-2xl"
     >
@@ -68,7 +68,7 @@ export function CommandPalette({
             aria-expanded={results.length > 0}
             aria-controls={results.length > 0 ? listboxId : undefined}
             aria-activedescendant={activeRecord ? `${listboxId}-opt-${activeIndex}` : undefined}
-            aria-label="Search Ever Crisis Command Deck"
+            aria-label="Search Ever Crisis Guide"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
@@ -134,15 +134,15 @@ export function CommandPalette({
                     onSelectResult(rec);
                     onClose();
                   }}
-                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-[3px] border px-3 py-2.5 text-left transition-colors ${
+                  className={`flex cursor-pointer items-center justify-between gap-3 rounded-[4px] border px-3 py-2.5 text-left transition-colors ${
                     selected
-                      ? 'border-[var(--accent-defense)] bg-[var(--accent-defense-soft)] shadow-[inset_3px_0_var(--signal-cyan)]'
+                      ? 'border-[var(--accent-teal)] bg-[var(--accent-teal-soft)]'
                       : 'border-[var(--border-subtle)] bg-[var(--bg-inset)] hover:border-[var(--border-strong)]'
                   }`}
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="deck-badge-teal rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold">
+                      <span className="deck-badge px-1.5 py-0.5 font-mono text-[11px] font-semibold">
                         {rec.kind}
                       </span>
                       <span className="font-deck text-sm font-bold text-[var(--text-primary)]">

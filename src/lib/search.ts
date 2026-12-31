@@ -529,7 +529,7 @@ function buildIndexedEntries(spoilerSafe: boolean): readonly IndexedSearchEntry[
     {
       id: 'nevercrisis-server',
       kind: 'Watchpoint',
-      title: 'NeverCrisis — Self-Hosted Offline Preservation Server (Post-EoS)',
+      title: 'NeverCrisis — Play Ever Crisis Offline on PC',
       subtitle: 'DelistedCloud/NeverCrisis · Windows 10/11 x64 · Requires existing ~47 GB PC files (incl. octo/)',
       targetView: 'hub',
       targetAnchorId: 'nevercrisis-server',

@@ -18,7 +18,7 @@ export const LoadoutAndOverboostSvg = memo(function LoadoutAndOverboostSvg() {
         role="group"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="h-auto w-full min-w-[780px] font-sans"
+        className="h-auto w-full min-w-[1000px] font-sans"
       >
         <title id={titleId}>Loadout R. Ability Carry-Over &amp; Overboost Milestone Schematic</title>
         <desc id={descId}>

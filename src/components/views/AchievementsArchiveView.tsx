@@ -118,12 +118,9 @@ export function AchievementsArchiveView({
 
   return (
     <div className="space-y-5">
-      <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
+      <header className="deck-card space-y-3 p-5 sm:p-6">
         <p className="deck-module-line">
-          <span className="deck-badge-teal inline-flex items-center gap-1 px-2 py-0.5">
-            <ArchiveTrophyIcon className="h-3.5 w-3.5" aria-hidden={true} />
-            C6
-          </span>
+          <ArchiveTrophyIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
           <span>Steam App ID 2484110 · 82 Official Achievements &amp; Platform Archive</span>
         </p>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -132,7 +129,7 @@ export function AchievementsArchiveView({
           </h1>
           <div className="flex flex-wrap items-center gap-2">
             <RecoveryBadge status="eos-archived" />
-            <span className="deck-badge-amber rounded-md px-3 py-1 font-mono text-xs font-bold">
+            <span className="deck-badge-teal px-3 py-1 font-mono text-xs font-bold">
               {totalEarned} / {STEAM_ACHIEVEMENTS.length} Earned
             </span>
           </div>
@@ -205,10 +202,10 @@ export function AchievementsArchiveView({
                 />
                 <div className="min-w-0 flex-1 space-y-1">
                   <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
-                    <span className="deck-badge-amber rounded px-1.5 py-0.5 font-semibold">
+                    <span className="deck-badge px-1.5 py-0.5 font-semibold">
                       #{String(ach.number).padStart(2, '0')}
                     </span>
-                    <span className="deck-badge-defense rounded px-1.5 py-0.5">{ach.category}</span>
+                    <span className="deck-badge px-1.5 py-0.5">{ach.category}</span>
                   </div>
                   <h2 className="inline-flex items-center gap-1.5 font-deck text-base font-bold">
                     <ArchiveTrophyIcon className="h-4 w-4 text-[var(--accent-amber-strong)]" aria-hidden={true} />
@@ -259,7 +256,7 @@ export function AchievementsArchiveView({
       )}
 
       {/* Platform & Archival Matrix */}
-      <section aria-labelledby="platform-matrix-heading" className="deck-card deck-module space-y-4 p-5">
+      <section aria-labelledby="platform-matrix-heading" className="deck-card space-y-4 p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="platform-matrix-heading" className="inline-flex items-center gap-2 font-deck text-lg font-bold">
             <HolocronShardIcon className="h-5 w-5 text-[var(--accent-teal-strong)]" aria-hidden={true} />
@@ -325,7 +322,7 @@ export function AchievementsArchiveView({
             </ul>
           </div>
           <div className="deck-inset space-y-1.5 p-3.5">
-            <h3 className="font-deck text-sm font-bold text-[var(--accent-violet-strong)]">
+            <h3 className="font-deck text-sm font-bold text-[var(--text-primary)]">
               Limited / Rotating Profile Battle Badges (Archived)
             </h3>
             <ul className="list-disc space-y-1 pl-4 text-[var(--text-secondary)]">

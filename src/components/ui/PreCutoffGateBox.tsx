@@ -55,6 +55,7 @@ export const PreCutoffGateBox = memo(function PreCutoffGateBox({
   );
 
   const isSafe = remaining.length === 0;
+  const isPermanent = gate.recoveryStatus === 'permanent-gone';
   const safeAriaHeading = cleanSpoilerText(gate.title, spoilerSafe);
 
   return (
@@ -62,7 +63,7 @@ export const PreCutoffGateBox = memo(function PreCutoffGateBox({
       aria-label={safeAriaHeading}
       data-gate-id={gate.gateId}
       data-gate-safe={isSafe ? 'true' : 'false'}
-      className={`${isSafe ? 'deck-callout-safe' : 'deck-callout-amber'} space-y-2.5 p-3.5 text-xs`}
+      className={`${isSafe ? 'deck-callout-safe' : isPermanent ? 'deck-callout-attack' : 'deck-callout-amber'} space-y-2.5 p-3.5 text-xs`}
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p
@@ -73,7 +74,10 @@ export const PreCutoffGateBox = memo(function PreCutoffGateBox({
           {isSafe ? (
             <ShieldCheck className="h-4 w-4 shrink-0 text-[var(--accent-safe-strong)]" aria-hidden="true" />
           ) : (
-            <AlertTriangle className="h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]" aria-hidden="true" />
+            <AlertTriangle
+              className={`h-4 w-4 shrink-0 ${isPermanent ? 'text-[var(--accent-attack-strong)]' : 'text-[var(--accent-amber-strong)]'}`}
+              aria-hidden="true"
+            />
           )}
           <span>
             <SpoilerText text={gate.title} spoilerSafe={spoilerSafe} />
@@ -83,7 +87,7 @@ export const PreCutoffGateBox = memo(function PreCutoffGateBox({
           {gate.recoveryStatus && <RecoveryBadge status={gate.recoveryStatus} compact />}
           <span
             role="status"
-            className={`${isSafe ? 'deck-badge-safe' : 'deck-badge-amber'} inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[11px] font-bold`}
+            className={`${isSafe ? 'deck-badge-safe' : isPermanent ? 'deck-badge-attack' : 'deck-badge-amber'} inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[11px] font-semibold`}
           >
             {isSafe ? (
               <>

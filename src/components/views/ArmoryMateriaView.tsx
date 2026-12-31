@@ -197,13 +197,10 @@ export function ArmoryMateriaView({
 
   return (
     <div className="space-y-4">
-      <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
+      <header className="deck-card space-y-3 p-5 sm:p-6">
         <p className="deck-module-line">
-          <span className="deck-badge-teal inline-flex items-center gap-1 px-2 py-0.5">
-            <OverboostArmoryIcon className="h-3.5 w-3.5" aria-hidden={true} />
-            C5
-          </span>
-          <span>Loadout Architecture · Permanent Weapons, Materia Forge &amp; Exchanges</span>
+          <OverboostArmoryIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
+          <span>Loadout Reference · Permanent Weapons, Materia Synthesis &amp; Exchanges</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
           Armory, Materia Synthesis &amp; Exchanges
@@ -287,7 +284,7 @@ export function ArmoryMateriaView({
               }}
               className={`deck-touch px-3 text-xs font-semibold ${diamondOnly ? 'deck-btn-active' : 'deck-btn-ghost'}`}
             >
-              <span aria-hidden="true" className="mr-1 text-[var(--accent-violet-strong)]">◇</span>
+              <span aria-hidden="true" className="mr-1 text-[var(--accent-teal-strong)]">◇</span>
               Diamond Sigil Only
             </button>
           </>
@@ -323,20 +320,20 @@ export function ArmoryMateriaView({
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div className="space-y-1">
                       <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
-                        <span className="deck-badge-violet rounded px-2 py-0.5 font-semibold">
+                        <span className="deck-badge px-2 py-0.5 font-semibold">
                           <SpoilerText text={w.character} spoilerSafe={spoilerSafe} />
                         </span>
-                        <span className="deck-badge-defense rounded px-2 py-0.5">{w.sourceKind}</span>
-                        {w.sigilNote && <span className="deck-badge-teal rounded px-2 py-0.5 font-bold">{w.sigilNote}</span>}
+                        <span className="deck-badge px-2 py-0.5">{w.sourceKind}</span>
+                        {w.sigilNote && <span className="deck-badge-teal px-2 py-0.5 font-semibold">{w.sigilNote}</span>}
                       </div>
                       <h2 className="inline-flex items-center gap-1.5 font-deck text-base font-bold">
                         <OverboostArmoryIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
                         {w.name}
                       </h2>
                     </div>
-                    <span className="deck-badge-amber rounded px-2 py-0.5 font-mono text-xs">{w.elementAndType}</span>
+                    <span className="deck-badge px-2 py-0.5 font-mono text-xs">{w.elementAndType}</span>
                   </div>
-                  <dl className="deck-inset grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 border-l-[3px] p-2.5 text-xs">
+                  <dl className="deck-inset grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 p-2.5 text-xs">
                     <dt className="font-deck font-bold">C. Ability</dt>
                     <dd className="text-[var(--text-secondary)]">{potencyReadout(w.commandAbility)}</dd>
                     <dt className="font-deck font-bold">R. Abilities</dt>
@@ -374,7 +371,7 @@ export function ArmoryMateriaView({
 
         {activeTab === 'materia' && (
           <>
-            <section className="deck-card deck-module space-y-3 p-4 text-xs">
+            <section className="deck-card space-y-3 p-4 text-xs">
               <h2 className="inline-flex items-center gap-2 font-deck text-base font-bold text-[var(--accent-teal-strong)]">
                 <MateriaOrbIcon className="h-4 w-4" aria-hidden={true} />
                 Materia Synthesis Rules, Catalysts &amp; Sub-Stat Roll Ranges
@@ -418,7 +415,7 @@ export function ArmoryMateriaView({
                 <article key={m.id} id={m.id} aria-label={m.name} tabIndex={-1} className="deck-card space-y-1.5 p-4 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <h3 className="font-deck text-base font-bold">{m.name}</h3>
-                    <span className="deck-badge-teal rounded px-2 py-0.5 font-mono">
+                    <span className="deck-badge px-2 py-0.5 font-mono">
                       {m.category} · {m.atb} ATB · {m.baseTime}
                     </span>
                   </div>
@@ -460,7 +457,7 @@ export function ArmoryMateriaView({
                     <ExchangeChipIcon className="h-4 w-4 text-[var(--accent-amber-strong)]" aria-hidden={true} />
                     {s.name}
                   </h2>
-                  <span className="deck-badge-amber rounded px-2 py-0.5 font-mono">{s.currency}</span>
+                  <span className="deck-badge px-2 py-0.5 font-mono">{s.currency}</span>
                 </div>
                 <p className="text-[var(--text-muted)]">
                   <strong className="text-[var(--text-primary)]">Source / Cap: </strong>
@@ -488,7 +485,7 @@ export function ArmoryMateriaView({
                     <MaterialPrismIcon className="h-4 w-4 text-[var(--accent-defense-strong)]" aria-hidden={true} />
                     {u.name}
                   </h2>
-                  <span className="deck-badge-defense rounded px-2 py-0.5 font-mono">
+                  <span className="deck-badge px-2 py-0.5 font-mono">
                     <SpoilerText text={u.progressionTier} spoilerSafe={spoilerSafe} />
                   </span>
                 </div>

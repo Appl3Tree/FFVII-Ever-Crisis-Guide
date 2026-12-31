@@ -238,10 +238,10 @@ export function getPlaystyleProgressSummary(
     total = STORY_MODE_TRACKABLE_IDS.length;
     return {
       mode,
-      label: 'Story / Casual · Zero Missables',
-      shortLabel: 'Story / Casual',
+      label: 'Story & Character Quests',
+      shortLabel: 'Story',
       description:
-        'Tracks all 42 Compilation Story Chapters + 5 Character Quests (47 narrative milestones) while keeping every permanent progression gate, exchange unlock, and account watchpoint visible.',
+        'Follow all 42 story chapters and five Character Quests. You can still see important unlocks and warnings.',
       done,
       total,
       percent: calcProgressPercent(done, total),
@@ -253,10 +253,10 @@ export function getPlaystyleProgressSummary(
     total = PLATINUM_MODE_TRACKABLE_IDS.length;
     return {
       mode,
-      label: 'Platinum / Steam (82 Archival)',
-      shortLabel: 'Steam 82',
+      label: 'Steam Achievement Route',
+      shortLabel: 'Steam route',
       description:
-        'Tracks the 35 Achievement-bearing Story Chapters (FFVII, CC, FS Ep. I & II), 10 Achievement Battle Towers, and all 82 official Steam Achievements (127 milestones; excludes non-achievement AC/DoC/BC arcs & Crisis Dungeons).',
+        'Record the 35 story chapters and 10 Battle Tower milestones tied to Steam achievements, along with all 82 past achievements.',
       done,
       total,
       percent: calcProgressPercent(done, total),
@@ -267,10 +267,10 @@ export function getPlaystyleProgressSummary(
   total = ALL_TRACKABLE_IDS.length;
   return {
     mode,
-    label: 'True 100% Archive',
-    shortLabel: 'True 100%',
+    label: 'Full Archive',
+    shortLabel: 'Full archive',
     description:
-      'Tracks all 223 permanent Ver. 4.0.10 milestones across 7 Story Sagas, Character Quests, 16 Lv. 100 Roster Streams, 10 Summon Trials, 12 Battle Towers, 21 Crisis Dungeons, 14 Highwind Relics, 21 Chocobo Regions, and 82 Steam Achievements.',
+      'Track all 223 milestones: story and Character Quests, roster, Summon Trials, Battle Towers, Crisis Dungeons, Highwind and Chocobo expeditions, and past Steam achievements.',
     done,
     total,
     percent: calcProgressPercent(done, total),

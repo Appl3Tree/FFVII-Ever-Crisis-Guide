@@ -9,6 +9,7 @@ import {
   type ComponentType,
 } from 'react';
 import {
+  ChevronDown,
   Cloud,
   Download,
   Eye,
@@ -44,7 +45,6 @@ import {
   OverboostArmoryIcon,
   SigilClusterIcon,
   StoryCampaignIcon,
-  TacticalReticleIcon,
 } from './components/ui/GameIcons';
 import type { NavigationRequest } from './components/ui/tabListNav';
 
@@ -85,20 +85,19 @@ const AchievementsArchiveView = lazy(() =>
 
 interface StationItem {
   id: ActiveView;
-  code: string;
   label: string;
   shortLabel: string;
   icon: ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
 }
 
 const STATIONS: readonly StationItem[] = [
-  { id: 'hub', code: 'C0', label: 'Command Hub', shortLabel: 'Hub', icon: HolocronShardIcon },
-  { id: 'campaigns', code: 'C1', label: 'Story Campaigns', shortLabel: 'Story', icon: StoryCampaignIcon },
-  { id: 'endgame', code: 'C2', label: 'Summons, Towers & Dungeons', shortLabel: 'Endgame', icon: BattleTowerIcon },
-  { id: 'expeditions', code: 'C3', label: 'Expeditions & Roster', shortLabel: 'Roster', icon: ChocoboFeatherIcon },
-  { id: 'bestiary', code: 'C4', label: 'Bestiary & Boss Matrix', shortLabel: 'Bestiary', icon: SigilClusterIcon },
-  { id: 'armory', code: 'C5', label: 'Armory, Materia & Exchanges', shortLabel: 'Armory', icon: OverboostArmoryIcon },
-  { id: 'achievements', code: 'C6', label: 'Steam Achievements & Archive', shortLabel: 'Steam', icon: ArchiveTrophyIcon },
+  { id: 'hub', label: 'Guide Home', shortLabel: 'Home', icon: HolocronShardIcon },
+  { id: 'campaigns', label: 'Story Campaigns', shortLabel: 'Story', icon: StoryCampaignIcon },
+  { id: 'endgame', label: 'Summons, Towers & Dungeons', shortLabel: 'Endgame', icon: BattleTowerIcon },
+  { id: 'expeditions', label: 'Expeditions & Roster', shortLabel: 'Roster', icon: ChocoboFeatherIcon },
+  { id: 'bestiary', label: 'Bestiary & Bosses', shortLabel: 'Bestiary', icon: SigilClusterIcon },
+  { id: 'armory', label: 'Armory, Materia & Exchanges', shortLabel: 'Armory', icon: OverboostArmoryIcon },
+  { id: 'achievements', label: 'Steam Achievements & Archive', shortLabel: 'Steam', icon: ArchiveTrophyIcon },
 ];
 
 interface EraStripItem {
@@ -157,13 +156,13 @@ const ERA_CAMPAIGNS: readonly EraStripItem[] = [
 type OverlayKind = 'none' | 'search' | 'backup' | 'auth';
 
 function getSyncButtonLabel(status: SyncStatus, signedIn: boolean): string {
-  if (!signedIn && status === 'local-only') return 'Sync: Local Only';
-  if (status === 'synced') return 'Sync: Cloud Active';
-  if (status === 'syncing') return 'Sync: Saving…';
-  if (status === 'connecting') return 'Sync: Connecting…';
-  if (status === 'conflict') return 'Sync: Resolve Conflict';
-  if (status === 'error') return 'Sync: Attention Needed';
-  return 'Sync: Save & Cloud Sync';
+  if (!signedIn && status === 'local-only') return 'Saved on This Device';
+  if (status === 'synced') return 'Cloud Sync Active';
+  if (status === 'syncing') return 'Saving to Cloud…';
+  if (status === 'connecting') return 'Connecting…';
+  if (status === 'conflict') return 'Resolve Sync Conflict';
+  if (status === 'error') return 'Sync Needs Attention';
+  return 'Cloud Sync';
 }
 
 export function App() {
@@ -183,6 +182,7 @@ function AppShell() {
   const [pendingNav, setPendingNav] = useState<NavigationRequest | null>(null);
 
   const mainRef = useRef<HTMLElement | null>(null);
+  const eraMenuRef = useRef<HTMLDetailsElement | null>(null);
   const lastTriggerRef = useRef<HTMLElement | null>(null);
   const skipTriggerRestoreRef = useRef(false);
   const prevModalOpenRef = useRef(false);
@@ -284,10 +284,10 @@ function AppShell() {
 
   const consumeNav = useCallback(() => setPendingNav(null), []);
 
-  const stationBadge = (id: ActiveView): string => {
+  const stationBadge = (id: ActiveView): string | null => {
     switch (id) {
       case 'hub':
-        return `${playstyleSummary.percent}%`;
+        return null;
       case 'campaigns':
         if (playstyle === 'platinum') {
           return `${platinumStoryDone}/${PLATINUM_STORY_CHAPTER_IDS.length}`;
@@ -301,9 +301,9 @@ function AppShell() {
       case 'expeditions':
         return `${summary.charactersDone + summary.highwindDone + summary.chocoboDone}/${summary.charactersTotal + summary.highwindTotal + summary.chocoboTotal}`;
       case 'bestiary':
-        return 'Bosses';
+        return null;
       case 'armory':
-        return 'Loadout';
+        return null;
       case 'achievements':
         return `${summary.achievementsDone}/${summary.achievementsTotal}`;
     }
@@ -312,129 +312,165 @@ function AppShell() {
   return (
     <div className="min-h-screen text-[var(--text-primary)]">
       <div inert={isModalOpen}>
-      <a
-        href="#deck-main"
-        className="deck-btn-primary sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:px-4 focus:py-2 focus:text-sm"
-      >
-        Skip to Command Deck content
-      </a>
+        <a
+          href="#deck-main"
+          className="deck-btn-primary sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:px-4 focus:py-2 focus:text-sm"
+        >
+          Skip to guide content
+        </a>
 
-      <header aria-label="Ever Crisis Command Deck Header" className="deck-chrome sticky top-0 z-30">
-        <div className="deck-masthead mx-auto grid max-w-7xl items-center gap-2 px-3 py-2.5 sm:px-5 lg:gap-3">
-          <div className="flex min-w-0 items-center gap-2.5">
-            <span className="deck-brand-mark h-11 w-11 shrink-0">
-              <GameEmblemMark className="h-10 w-10" />
-            </span>
-            <div className="min-w-0">
-              <p className="font-deck text-base font-bold leading-tight tracking-wide sm:text-lg sm:leading-tight">
-                FFVII: EVER CRISIS
-              </p>
-              <div className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-1">
-                <span className="hidden font-mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)] min-[420px]:inline">
-                  Tactical Deck
-                </span>
-                <span className="deck-badge-amber inline-flex items-center gap-1 px-1.5 py-0.5 font-mono text-[10px] font-semibold">
-                  <span className="ec-diamond-pip" aria-hidden="true" />
-                  VER 4.0.10
-                </span>
-                <span className="ec-chamfer ec-telemetry-pill hidden items-center gap-1.5 px-2 py-0.5 font-mono text-[10px] font-semibold sm:inline-flex">
-                  <span className="text-[var(--accent-teal-strong)]">
-                    {playstyleSummary.done}/{playstyleSummary.total}
-                  </span>
-                  <span>({playstyleSummary.percent}%)</span>
-                  {playstyle !== '100%' && (
-                    <span className="deck-badge-violet px-1 py-0.5 text-[9px] uppercase">
-                      {playstyleSummary.shortLabel}
-                    </span>
-                  )}
-                </span>
+        <header aria-label="Final Fantasy VII: Ever Crisis Guide Header" className="deck-topbar">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 sm:px-5">
+            <div className="flex min-w-0 flex-1 basis-[12rem] items-center gap-2.5">
+              <span className="deck-brand-mark h-10 w-10 shrink-0">
+                <GameEmblemMark className="h-9 w-9" />
+              </span>
+              <div className="min-w-0">
+                <p className="truncate font-deck text-base font-bold leading-tight tracking-wide sm:text-lg">
+                  FFVII: EVER CRISIS
+                </p>
+                <p className="mt-0.5 truncate text-xs text-[var(--text-muted)]">
+                  <span>{playstyleSummary.shortLabel} · </span>
+                  <span className="font-mono">{playstyleSummary.done}/{playstyleSummary.total} complete</span>
+                </p>
               </div>
             </div>
+
+            <a
+              href="https://appl3tree.github.io/FF-Guides/"
+              className="deck-hub-link inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-3 font-deck text-sm font-semibold"
+            >
+              <span aria-hidden="true">←</span> All Guides
+            </a>
+
+            <div className="flex flex-wrap items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => openOverlay('search')}
+                aria-label="Search guide (Ctrl+K)"
+                className="deck-btn-ghost deck-touch inline-flex items-center gap-2 px-3 text-xs font-semibold"
+              >
+                <Search className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden="true" />
+                <span className="sr-only sm:not-sr-only">Search</span>
+                <kbd className="deck-inset hidden px-1.5 py-0.5 font-mono text-[11px] text-[var(--text-muted)] md:inline">
+                  Ctrl+K
+                </kbd>
+              </button>
+
+              <button
+                type="button"
+                aria-pressed={spoilerSafe}
+                onClick={() => setSpoilerSafe(!spoilerSafe)}
+                className={`deck-touch inline-flex items-center gap-1.5 px-3 text-xs font-semibold ${
+                  spoilerSafe ? 'deck-btn-active' : 'deck-btn-ghost'
+                }`}
+              >
+                {spoilerSafe ? (
+                  <EyeOff className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Eye className="h-4 w-4" aria-hidden="true" />
+                )}
+                <span className="sr-only md:not-sr-only">Hide spoilers</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+                className="deck-btn-ghost deck-touch inline-flex items-center justify-center px-2.5"
+              >
+                {theme === 'dark' ? (
+                  <Sun className="h-4 w-4 text-[var(--accent-amber-strong)]" aria-hidden="true" />
+                ) : (
+                  <Moon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden="true" />
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => openOverlay('backup')}
+                aria-label="Backup & Restore Progress"
+                className="deck-btn-ghost deck-touch inline-flex items-center gap-1.5 px-3 text-xs font-semibold"
+              >
+                <Download className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden md:inline">Backup</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => openOverlay('auth')}
+                aria-label={getSyncButtonLabel(syncStatus, Boolean(user))}
+                className={`deck-touch inline-flex items-center gap-1.5 px-3 text-xs font-semibold ${
+                  syncStatus === 'synced'
+                    ? 'deck-btn-active'
+                    : syncStatus === 'error' || syncStatus === 'conflict'
+                      ? 'deck-badge-amber'
+                      : 'deck-btn-ghost'
+                }`}
+              >
+                <Cloud className="h-4 w-4" aria-hidden="true" />
+                <span className="hidden xl:inline">{getSyncButtonLabel(syncStatus, Boolean(user))}</span>
+              </button>
+
+              <details ref={eraMenuRef} className="group open:basis-full">
+                <summary className="deck-btn-ghost deck-touch inline-flex cursor-pointer list-none items-center gap-1.5 px-3 text-xs font-semibold [&::-webkit-details-marker]:hidden">
+                  <StoryCampaignIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
+                  <span className="sr-only min-[360px]:not-sr-only">Sagas</span>
+                  <ChevronDown
+                    className="h-3.5 w-3.5 text-[var(--text-muted)] transition-transform group-open:rotate-180"
+                    aria-hidden="true"
+                  />
+                </summary>
+                <nav
+                  aria-label="Compilation Story Campaign Shortcuts"
+                  className="mt-2 flex flex-wrap items-center gap-1.5 border-t border-[var(--border-subtle)] pt-2"
+                >
+                  {eraProgress.map((era) => {
+                    const isEraActive = activeView === 'campaigns' && era.matchedSagas.includes(activeSaga);
+                    const isComplete = era.done === era.total;
+                    const nextSaga: CampaignSagaId =
+                      era.matchedSagas.length > 1 && isEraActive && activeSaga === era.matchedSagas[0]
+                        ? era.matchedSagas[1]!
+                        : era.primarySaga;
+                    return (
+                      <button
+                        key={era.code}
+                        type="button"
+                        title={era.title}
+                        aria-current={isEraActive ? 'true' : undefined}
+                        data-complete={isComplete ? 'true' : undefined}
+                        onClick={() => {
+                          if (eraMenuRef.current) eraMenuRef.current.open = false;
+                          navigateTo('campaigns', undefined, nextSaga);
+                        }}
+                        className="ec-era-chip"
+                      >
+                        <span className="ec-era-dot" aria-hidden="true" />
+                        <span className="font-deck text-xs font-bold tracking-wide">{era.code}</span>
+                        {isComplete ? (
+                          <span className="font-mono text-[11px] font-semibold text-[var(--accent-safe-strong)]">
+                            Clear
+                          </span>
+                        ) : (
+                          <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                            {era.done}/{era.total}
+                          </span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </nav>
+              </details>
+            </div>
           </div>
+        </header>
 
-          <a
-            href="https://appl3tree.github.io/FF-Guides/"
-            className="deck-hub-link inline-flex min-h-11 items-center gap-1.5 whitespace-nowrap px-2.5 font-deck text-sm font-bold sm:px-3"
-          >
-            <span aria-hidden="true">←</span> All Guides
-          </a>
-
-          <div className="deck-utilities flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => openOverlay('search')}
-              aria-label="Search Ctrl+K — Command Deck"
-              className="deck-btn-ghost deck-touch inline-flex items-center gap-2 px-3 text-xs font-semibold"
-            >
-              <Search className="h-4 w-4 text-[var(--accent-defense-strong)]" aria-hidden="true" />
-              <span className="sr-only sm:not-sr-only">Search</span>
-              <kbd className="deck-inset hidden px-1.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] md:inline">
-                Ctrl+K
-              </kbd>
-            </button>
-
-            <button
-              type="button"
-              aria-pressed={spoilerSafe}
-              onClick={() => setSpoilerSafe(!spoilerSafe)}
-              className={`deck-touch inline-flex items-center gap-1.5 px-3 text-xs font-semibold ${
-                spoilerSafe ? 'deck-btn-active' : 'deck-btn-ghost'
-              }`}
-            >
-              {spoilerSafe ? (
-                <EyeOff className="h-4 w-4" aria-hidden="true" />
-              ) : (
-                <Eye className="h-4 w-4" aria-hidden="true" />
-              )}
-              <span className="sr-only min-[420px]:not-sr-only">{spoilerSafe ? 'Spoiler-Safe ON' : 'Spoilers Shown'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
-              className="deck-btn-ghost deck-touch inline-flex items-center justify-center px-2.5"
-            >
-              {theme === 'dark' ? (
-                <Sun className="h-4 w-4 text-[var(--accent-amber-strong)]" aria-hidden="true" />
-              ) : (
-                <Moon className="h-4 w-4 text-[var(--accent-defense-strong)]" aria-hidden="true" />
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => openOverlay('backup')}
-              aria-label="Backup & Restore Progress"
-              className="deck-btn-ghost deck-touch inline-flex items-center gap-1.5 px-3 text-xs font-semibold"
-            >
-              <Download className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden md:inline">Backup</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => openOverlay('auth')}
-              aria-label={getSyncButtonLabel(syncStatus, Boolean(user))}
-              className={`deck-touch inline-flex items-center gap-1.5 px-3 text-xs font-semibold ${
-                syncStatus === 'synced'
-                  ? 'deck-badge-teal'
-                  : syncStatus === 'error' || syncStatus === 'conflict'
-                    ? 'deck-badge-attack'
-                    : 'deck-btn-ghost'
-              }`}
-            >
-              <Cloud className="h-4 w-4" aria-hidden="true" />
-              <span className="hidden xl:inline">{getSyncButtonLabel(syncStatus, Boolean(user))}</span>
-            </button>
-          </div>
-        </div>
-
-        <nav aria-label="Command Deck Stations" className="border-t border-[var(--border-subtle)] bg-[var(--bg-card)]">
-          <div className="deck-station-strip mx-auto flex max-w-7xl items-stretch gap-1.5 overflow-x-auto px-3 py-2 sm:px-5">
+        <nav aria-label="Guide Sections" className="deck-sticky-nav sticky top-0 z-30">
+          <div className="deck-station-strip mx-auto flex max-w-7xl items-center gap-1 overflow-x-auto px-3 py-1 sm:px-5">
             {STATIONS.map((station) => {
               const Icon = station.icon;
               const isActive = activeView === station.id;
+              const badge = stationBadge(station.id);
               return (
                 <button
                   key={station.id}
@@ -444,107 +480,70 @@ function AppShell() {
                   onClick={() => navigateTo(station.id)}
                   className="deck-station deck-touch"
                 >
-                  <TacticalReticleIcon className="deck-station-reticle h-3 w-3" aria-hidden={true} />
                   <Icon className="deck-station-icon h-4 w-4" aria-hidden={true} />
-                  <span className="deck-station-code font-mono text-[10px] leading-none">{station.code}</span>
-                  <span className="deck-station-label font-deck text-sm font-bold leading-tight">{station.shortLabel}</span>
-                  <span className="deck-station-readout font-mono text-[11px]">{stationBadge(station.id)}</span>
+                  <span className="font-deck text-sm font-semibold">{station.shortLabel}</span>
+                  {badge && <span className="deck-station-readout font-mono text-xs">{badge}</span>}
                 </button>
               );
             })}
           </div>
         </nav>
 
-        <nav aria-label="6-Era Compilation Campaign Strip" className="ec-era-bar">
-          <div className="ec-era-strip mx-auto flex max-w-7xl items-center gap-1.5 overflow-x-auto px-3 py-1.5 sm:px-5">
-            <span className="hidden shrink-0 items-center gap-1.5 pr-1 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--text-muted)] md:inline-flex">
-              <TacticalReticleIcon className="h-3 w-3 text-[var(--accent-teal)]" aria-hidden={true} />
-              6-ERA TIMELINE
-            </span>
-            {eraProgress.map((era) => {
-              const isEraActive = activeView === 'campaigns' && era.matchedSagas.includes(activeSaga);
-              const isComplete = era.done === era.total;
-              const nextSaga: CampaignSagaId =
-                era.matchedSagas.length > 1 && isEraActive && activeSaga === era.matchedSagas[0]
-                  ? era.matchedSagas[1]!
-                  : era.primarySaga;
-              return (
-                <button
-                  key={era.code}
-                  type="button"
-                  title={era.title}
-                  aria-current={isEraActive ? 'true' : undefined}
-                  data-complete={isComplete ? 'true' : undefined}
-                  onClick={() => navigateTo('campaigns', undefined, nextSaga)}
-                  className="ec-era-chip"
-                >
-                  <span className="ec-era-dot" aria-hidden="true" />
-                  <span className="font-deck text-xs font-bold tracking-wider">{era.code}</span>
-                  {isComplete ? (
-                    <span className="font-mono text-[10px] font-semibold tracking-wider text-[var(--accent-teal-strong)]">
-                      CLEAR
-                    </span>
-                  ) : (
-                    <span className="font-mono text-[10px] text-[var(--text-muted)]">
-                      {era.done}/{era.total}
-                    </span>
-                  )}
-                </button>
-              );
-            })}
-          </div>
-        </nav>
-      </header>
-
-      <main
-        id="deck-main"
-        ref={mainRef}
-        tabIndex={-1}
-        className="mx-auto max-w-7xl space-y-5 px-3 py-5 sm:px-5 sm:py-6"
-      >
-        <Suspense
-          fallback={
-            <div className="deck-card p-6 text-sm text-[var(--text-secondary)]">
-              Loading Command Deck station…
-            </div>
-          }
+        <main
+          id="deck-main"
+          ref={mainRef}
+          tabIndex={-1}
+          className="mx-auto max-w-7xl space-y-5 px-3 py-5 sm:px-5 sm:py-6"
         >
-          {activeView === 'hub' && <CommandHubView onNavigate={navigateTo} />}
-          {activeView === 'campaigns' && (
-            <StoryCampaignsView pendingNav={pendingNav} onConsumeNav={consumeNav} />
-          )}
-          {activeView === 'endgame' && (
-            <EndgameTrialsView pendingNav={pendingNav} onConsumeNav={consumeNav} />
-          )}
-          {activeView === 'expeditions' && (
-            <ExpeditionsRosterView pendingNav={pendingNav} onConsumeNav={consumeNav} />
-          )}
-          {activeView === 'bestiary' && (
-            <BestiaryView pendingNav={pendingNav} onConsumeNav={consumeNav} />
-          )}
-          {activeView === 'armory' && (
-            <ArmoryMateriaView pendingNav={pendingNav} onConsumeNav={consumeNav} />
-          )}
-          {activeView === 'achievements' && (
-            <AchievementsArchiveView
-              pendingNav={pendingNav}
-              onConsumeNav={consumeNav}
-              onNavigate={navigateTo}
-            />
-          )}
-        </Suspense>
-      </main>
+          <Suspense
+            fallback={
+              <div className="deck-card p-6 text-sm text-[var(--text-secondary)]">
+                Loading guide section…
+              </div>
+            }
+          >
+            {activeView === 'hub' && (
+              <CommandHubView
+                onNavigate={navigateTo}
+                pendingNav={pendingNav}
+                onConsumeNav={consumeNav}
+              />
+            )}
+            {activeView === 'campaigns' && (
+              <StoryCampaignsView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+            )}
+            {activeView === 'endgame' && (
+              <EndgameTrialsView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+            )}
+            {activeView === 'expeditions' && (
+              <ExpeditionsRosterView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+            )}
+            {activeView === 'bestiary' && (
+              <BestiaryView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+            )}
+            {activeView === 'armory' && (
+              <ArmoryMateriaView pendingNav={pendingNav} onConsumeNav={consumeNav} />
+            )}
+            {activeView === 'achievements' && (
+              <AchievementsArchiveView
+                pendingNav={pendingNav}
+                onConsumeNav={consumeNav}
+                onNavigate={navigateTo}
+              />
+            )}
+          </Suspense>
+        </main>
 
-      <footer className="mt-10 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-5 text-xs text-[var(--text-muted)]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
-          <p>
-            Final Fantasy VII: Ever Crisis — Ver. 4.0.10 Complete Archival Command Deck · Offline-first checklist with optional Cloud Sync.
-          </p>
-          <p className="font-mono">
-            Live service closed Oct 6, 2026 (PDT) / Oct 7, 2026 (JST) · All 7 Compilation Sagas preserved.
-          </p>
-        </div>
-      </footer>
+        <footer className="mt-10 border-t border-[var(--border-subtle)] bg-[var(--bg-card)] px-4 py-5 text-xs text-[var(--text-muted)]">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
+            <p>
+              Final Fantasy VII: Ever Crisis — Complete Player Archive (Final Update 4.0.10).
+            </p>
+            <p>
+              Guide progress saves on this device. Cloud sync and backup files are optional.
+            </p>
+          </div>
+        </footer>
       </div>
 
       <Suspense fallback={null}>

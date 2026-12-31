@@ -35,13 +35,13 @@ const BestiaryCard = memo(function BestiaryCard({
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-1.5 font-mono text-[11px]">
-            <span className="deck-badge-attack rounded px-2 py-0.5 font-semibold">{entry.category}</span>
-            <span className="deck-badge-amber rounded px-2 py-0.5">
+            <span className="deck-badge px-2 py-0.5 font-semibold">{entry.category}</span>
+            <span className="deck-badge px-2 py-0.5">
               <SpoilerText text={entry.sigils} spoilerSafe={spoilerSafe} />
             </span>
           </div>
           <h2 className="inline-flex items-center gap-1.5 font-deck text-base font-bold">
-            <SigilClusterIcon className="h-4 w-4 text-[var(--accent-attack-strong)]" aria-hidden={true} />
+            <SigilClusterIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
             {title}
           </h2>
         </div>
@@ -138,19 +138,16 @@ export function BestiaryView({
 
   return (
     <div className="space-y-4">
-      <header className="deck-card deck-module space-y-3 p-5 sm:p-6">
+      <header className="deck-card space-y-3 p-5 sm:p-6">
         <p className="deck-module-line">
-          <span className="deck-badge-teal inline-flex items-center gap-1 px-2 py-0.5">
-            <SigilClusterIcon className="h-3.5 w-3.5" aria-hidden={true} />
-            C4
-          </span>
-          <span>Archival Combat Reference · {BESTIARY.length} Permanent Bosses</span>
+          <SigilClusterIcon className="h-4 w-4 text-[var(--accent-teal-strong)]" aria-hidden={true} />
+          <span>Combat Reference · {BESTIARY.length} Permanent Bosses</span>
         </p>
         <h1 id={HEADING_ID} tabIndex={-1} className="font-deck text-2xl font-bold tracking-tight sm:text-3xl">
-          Bestiary &amp; Boss Matrix
+          Bestiary &amp; Bosses
         </h1>
         <p className="text-sm text-[var(--text-secondary)]">
-          Every permanent Summon Trial, Story Boss, Battle Tower milestone boss, and Crisis Dungeon threat with verified elemental weaknesses (`+100% = 2×`, `+150% = 2.5×`, `+200% = 3×`), resistances, Stream Phase sigils, and debuff immunities.
+          Every permanent Summon Trial, Story Boss, Battle Tower milestone boss, and Crisis Dungeon threat with elemental weaknesses (+100% = 2×, +150% = 2.5×, +200% = 3×), resistances, Stream Phase sigils, and debuff immunities.
         </p>
       </header>
 

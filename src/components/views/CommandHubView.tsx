@@ -1,5 +1,5 @@
-import { memo, useMemo, type ComponentType } from 'react';
-import { AlertTriangle, ArrowRight, Bookmark, CheckCircle2 } from 'lucide-react';
+import { memo, useEffect, useMemo, useRef, type ComponentType } from 'react';
+import { Archive, ArrowRight, Bookmark, CheckCircle2, ChevronDown } from 'lucide-react';
 import { CHARACTER_QUESTS, PITFALL_WATCHPOINTS, STORY_CHAPTERS } from '../../data/campaignsAndRoster';
 import {
   PLATINUM_STORY_CHAPTER_IDS,
@@ -34,6 +34,7 @@ import {
 } from '../ui/GameIcons';
 import { ScratchpadBox } from '../ui/ScratchpadBox';
 import { SpoilerText } from '../ui/SpoilerText';
+import { scheduleAnchorFocus, type NavigationRequest } from '../ui/tabListNav';
 
 interface BookmarkTarget {
   readonly id: string;
@@ -58,12 +59,25 @@ const BOOKMARK_BY_ID = new Map<string, BookmarkTarget>([
 
 export const CommandHubView = memo(function CommandHubView({
   onNavigate,
+  pendingNav,
+  onConsumeNav,
 }: {
   onNavigate: (view: ActiveView, anchorId?: string, saga?: CampaignSagaId) => void;
+  pendingNav: NavigationRequest | null;
+  onConsumeNav: () => void;
 }) {
   const { state, toggleReviewedWatchpoint } = useGuideProgress();
   const { playstyle, setPlaystyle } = useCompanionMode();
   const { spoilerSafe, routeBookmark, reviewedWatchpoints } = state.preferences;
+  const neverCrisisDetailsRef = useRef<HTMLDetailsElement | null>(null);
+
+  useEffect(() => {
+    if (pendingNav?.view !== 'hub' || !pendingNav.anchorId) return;
+    if (pendingNav.anchorId === 'nevercrisis-server' && neverCrisisDetailsRef.current) {
+      neverCrisisDetailsRef.current.open = true;
+    }
+    return scheduleAnchorFocus(pendingNav.anchorId, onConsumeNav);
+  }, [pendingNav, onConsumeNav]);
   const summary = useMemo(() => getProgressSummary(state.checked), [state.checked]);
   const playstyleSummary = useMemo(
     () => getPlaystyleProgressSummary(state.checked, playstyle, summary),
@@ -198,25 +212,79 @@ export const CommandHubView = memo(function CommandHubView({
 
   return (
     <div className="space-y-5">
-      <header className="ec-briefing-stage space-y-4 p-4 sm:p-6">
+      <section
+        id="nevercrisis-server"
+        tabIndex={-1}
+        aria-labelledby="nevercrisis-heading"
+        className="deck-card space-y-2 px-4 pt-4 sm:px-5"
+      >
+        <p id="nevercrisis-heading" className="flex items-center gap-2 font-deck text-base font-bold">
+          <Archive className="h-4 w-4 shrink-0 text-[var(--accent-amber-strong)]" aria-hidden="true" />
+          Official service ended
+        </p>
+        <p className="max-w-prose text-sm leading-relaxed text-[var(--text-secondary)]">
+          <a
+            href="https://en.ffviiec.com/news/end-of-service"
+            className="font-semibold text-[var(--accent-teal-strong)] underline underline-offset-2"
+          >
+            Square Enix closed the servers
+          </a>{' '}
+          on iOS, Android, and Steam on October 6, 2026 at 11:00 PM PDT (October 7 at 3:00 PM JST). There is no official offline mode. This guide documents all seven story campaigns and tracks past Steam achievements, which can no longer be earned.
+        </p>
+        <p className="max-w-prose text-sm leading-relaxed text-[var(--text-secondary)]">
+          <a
+            href="https://github.com/DelistedCloud/NeverCrisis"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-[var(--accent-teal-strong)] underline underline-offset-2"
+          >
+            NeverCrisis
+          </a>{' '}
+          is a free fan project for offline solo play on Windows 10/11 x64. You’ll need your own complete Steam installation (about 47 GB, including the <code>octo</code> folder). It cannot recover live-service accounts or bring back online play.
+        </p>
+        <details ref={neverCrisisDetailsRef} className="group border-t border-[var(--border-subtle)]">
+          <summary className="deck-touch flex cursor-pointer list-none items-center justify-between gap-2 py-2 font-deck text-sm font-semibold [&::-webkit-details-marker]:hidden">
+            <span>NeverCrisis setup and save backups</span>
+            <ChevronDown className="h-4 w-4 shrink-0 text-[var(--text-muted)] group-open:rotate-180" aria-hidden="true" />
+          </summary>
+          <div className="grid gap-4 pb-4 text-sm text-[var(--text-secondary)] [overflow-wrap:anywhere] lg:grid-cols-3">
+            <div className="space-y-2">
+              <h3 className="font-deck font-bold text-[var(--text-primary)]">Before you install</h3>
+              <ul className="list-disc space-y-1 pl-4">
+                <li>Use Windows 10/11 x64 with port 443 available. You won’t need Steam running or an internet connection to play.</li>
+                <li>Your installation needs <code>FF7EC.exe</code>, <code>GameAssembly.dll</code>, <code>FF7EC_Data\</code>, and the <code>octo\</code> folder (about 46.5 GB) downloaded while servers were live. Battles won’t load without it.</li>
+                <li>Back up the game folder first. NeverCrisis replaces <code>UnityPlayer.dll</code> and <code>steam_api64.dll</code>. Unzip it into the game folder and run <code>FF7ECServer.exe</code>. It asks for permission to update the Windows hosts file each launch and removes its entries on exit.</li>
+              </ul>
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-deck font-bold text-[var(--text-primary)]">What you can play</h3>
+              <p>
+                <strong>Available:</strong> Story and Character Quests, dungeons, Battle Towers, daily quests, solo events (including Clash and Crisis Battle), shops, crafting, Chocobos, Highwind, season passes, a personal guild, and draws that were still active at shutdown. Solo clears count for co-op missions by default.
+              </p>
+              <p>
+                <strong>Unavailable:</strong> Online co-op and private rooms, Guild Battles, joining other guilds, friends, rankings, Damage Challenge, expired draws, Featured and Crossover draw tabs, real-money purchases, and account transfers.
+              </p>
+            </div>
+            <div className="space-y-2">
+              <h3 className="font-deck font-bold text-[var(--text-primary)]">Saves and settings</h3>
+              <ul className="list-disc space-y-1 pl-4">
+                <li>Back up <code>data\</code>, <code>save\GameSave\</code>, and <code>ff7ec_account_id.txt</code> together.</li>
+                <li>Reopen solo events in <code>events.ini</code> or with <code>--reopen-events</code>. The project’s instructions explain <code>config.ini</code> settings for currencies, stamina, expired items, and the season pass.</li>
+                <li>See the project’s instructions for adding items with <code>--give</code> (item IDs are in <code>items.txt</code>), starting fresh with <code>--reset-account</code>, or restoring with <code>--restore-account</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <header className="ec-briefing-stage p-4 sm:p-6">
         <div className="ec-briefing-grid">
           <GameTitleLockup />
 
-          <aside aria-label="Archival Briefing Status" className="ec-briefing-rail space-y-3.5 p-4">
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-2.5">
-              <span className="deck-badge-teal inline-flex items-center gap-1.5 px-2 py-0.5 font-mono text-[11px] font-semibold">
-                <HolocronShardIcon className="h-3.5 w-3.5" aria-hidden={true} />
-                C0 · VER 4.0.10
-              </span>
-              <span className="deck-badge-amber inline-flex items-center gap-1.5 px-2 py-0.5 font-mono text-[10px] font-semibold">
-                <span className="ec-diamond-pip" aria-hidden="true" />
-                Archive · Oct 6, 2026
-              </span>
-            </div>
-
+          <aside aria-label="Guide progress and quick start" className="ec-briefing-rail space-y-3.5 p-4">
             <div className="space-y-1.5">
               <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold">
-                <span>{playstyleSummary.shortLabel} Checklist</span>
+                <span>{playstyleSummary.shortLabel} Progress</span>
                 <span className="font-mono text-[var(--accent-teal-strong)]">
                   {playstyleSummary.done} / {playstyleSummary.total} ({playstyleSummary.percent}%)
                 </span>
@@ -242,20 +310,20 @@ export const CommandHubView = memo(function CommandHubView({
                 <span className="inline-flex min-w-0 items-center gap-2 truncate">
                   <Bookmark className="h-4 w-4 shrink-0" aria-hidden="true" />
                   <span className="truncate">
-                    {bookmarkedEntry ? `Resume · ${bookmarkedEntry.label}` : 'Open Story Campaigns (C1)'}
+                    {bookmarkedEntry ? `Resume · ${bookmarkedEntry.label}` : 'Start Story Campaigns'}
                   </span>
                 </span>
                 <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               </button>
 
-              <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+              <div className="grid grid-cols-2 gap-2 lg:grid-cols-1 xl:grid-cols-2">
                 <button
                   type="button"
                   onClick={() => onNavigate('armory')}
                   className="deck-btn-ghost deck-touch inline-flex items-center justify-center gap-1.5 px-3 text-xs font-semibold"
                 >
                   <OverboostArmoryIcon className="h-4 w-4 shrink-0 text-[var(--accent-teal-strong)]" aria-hidden={true} />
-                  <span>R. Ability &amp; Armory</span>
+                  <span>Armory &amp; R. Ability</span>
                 </button>
                 <button
                   type="button"
@@ -263,106 +331,21 @@ export const CommandHubView = memo(function CommandHubView({
                   className="deck-btn-ghost deck-touch inline-flex items-center justify-center gap-1.5 px-3 text-xs font-semibold"
                 >
                   <SigilClusterIcon className="h-4 w-4 shrink-0 text-[var(--accent-teal-strong)]" aria-hidden={true} />
-                  <span>Boss Sigil Matrix</span>
+                  <span>Boss Sigil Guide</span>
                 </button>
               </div>
             </div>
           </aside>
         </div>
-
-        <div className="deck-callout-amber space-y-2 p-3.5 text-sm">
-          <p className="font-deck font-bold text-[var(--accent-amber-strong)]">
-            Official Service Offline (October 2026 EoS) — Preservation &amp; NeverCrisis Alternative
-          </p>
-          <p className="text-[var(--text-secondary)]">
-            Square Enix permanently shut down official <em>Final Fantasy VII: Ever Crisis</em> servers across iOS, Android, and PC (Steam) on <strong>October 6, 2026 (11:00 PM PDT) / October 7, 2026 (15:00 JST)</strong> at Ver. 4.0.10 with no official offline mode. This Command Deck preserves the complete final permanent game — all <strong>7 Compilation story campaigns (42 chapters + 5 Character Quests)</strong>, <strong>16 playable characters</strong>, <strong>10 Summon Trials</strong>, <strong>7 Battle Towers</strong>, <strong>21 Crisis Dungeons</strong>, <strong>Highwind &amp; Chocobo Expeditions</strong>, <strong>Bestiary</strong>, <strong>Permanent Armory &amp; 59 Materia Synthesis Recipes</strong>, and <strong>82 Steam Achievements</strong>.
-          </p>
-          <p className="text-[var(--text-secondary)]">
-            <strong>Only playable alternative today (if you still have your PC game files):</strong>{' '}
-            <a
-              href="https://github.com/DelistedCloud/NeverCrisis"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-semibold text-[var(--accent-teal-strong)] underline underline-offset-2 hover:opacity-85"
-            >
-              DelistedCloud/NeverCrisis
-            </a>{' '}
-            — a free, fan-made self-hosted local server for Windows 10/11 x64 that keeps the single-player stories, dungeons, Battle Towers, solo events, Chocobos, Highwind, and crafting playable offline on your own machine.
-          </p>
-        </div>
-
-        <section
-          id="nevercrisis-server"
-          aria-labelledby="nevercrisis-heading"
-          className="deck-inset space-y-3 p-4 text-xs sm:text-sm"
-        >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-teal-strong)]">
-                Community Offline Preservation Server (Windows 10/11 x64)
-              </p>
-              <h2 id="nevercrisis-heading" className="font-deck text-base font-bold">
-                Playing Offline with NeverCrisis (Requires Existing ~47 GB Steam/PC Files)
-              </h2>
-            </div>
-            <a
-              href="https://github.com/DelistedCloud/NeverCrisis"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="deck-btn-ghost deck-touch inline-flex items-center gap-1.5 px-3 text-xs font-semibold"
-            >
-              <span>GitHub: DelistedCloud/NeverCrisis</span>
-              <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            </a>
-          </div>
-
-          <div className="grid gap-3 md:grid-cols-3 text-xs">
-            <div className="space-y-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3">
-              <h3 className="font-deck text-sm font-bold text-[var(--accent-amber-strong)]">
-                1. Required Existing Files &amp; Setup
-              </h3>
-              <ul className="list-disc space-y-1 pl-4 text-[var(--text-secondary)]">
-                <li><strong>Windows 10/11 x64</strong> with <strong>port 443 free</strong> (no Steam client or internet needed).</li>
-                <li>Your own complete <strong>~47 GB PC install</strong>: <code>FF7EC.exe</code>, <code>GameAssembly.dll</code>, <code>FF7EC_Data\</code> (387 MB), and critically <strong><code>octo\</code> (46.5 GB / ~235,000 files)</strong> downloaded while servers were live — without <code>octo\</code>, battles cannot load.</li>
-                <li>Unzip NeverCrisis into the game folder and run <strong><code>FF7ECServer.exe</code></strong> (accept one-time per-launch Windows <code>hosts</code> admin prompt; cleaned up on exit).</li>
-              </ul>
-            </div>
-
-            <div className="space-y-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3">
-              <h3 className="font-deck text-sm font-bold text-[var(--accent-teal-strong)]">
-                2. What Works vs. Permanently Gone
-              </h3>
-              <p className="text-[var(--text-secondary)]">
-                <strong className="text-[var(--text-primary)]">Works:</strong> All story campaigns, side &amp; character stories, dungeons, Battle Towers, daily quests, solo events (incl. Clash &amp; Crisis Battle; reopen ended events via <code>events.ini</code> or <code>--reopen-events</code>), banners open through Oct 7, 2026, shops, crafting, Chocobos, Highwind, season pass, and a solo personal guild (<code>solo_counts_as_coop</code> is ON by default so solo clears count for co-op missions).
-              </p>
-              <p className="text-[var(--text-secondary)]">
-                <strong className="text-[var(--accent-amber-strong)]">Does Not Work:</strong> Online Co-op matchmaking/private rooms, Guild Battles, joining other guilds, Friends, Rankings, Damage Challenge, Featured/Crossover draw tabs (odds deleted by service), real-money shop, and account transfer.
-              </p>
-            </div>
-
-            <div className="space-y-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-card)] p-3">
-              <h3 className="font-deck text-sm font-bold text-[var(--accent-violet-strong)]">
-                3. Useful Config, CLI &amp; Save Backups
-              </h3>
-              <ul className="list-disc space-y-1 pl-4 text-[var(--text-secondary)]">
-                <li><strong><code>config.ini</code>:</strong> <code>reopen_events</code>, <code>keep_expired_items</code>, <code>infinite_crystals</code>, <code>infinite_stamina</code>, <code>infinite_gil</code>, <code>unlock_season_pass</code>, and <code>solo_counts_as_coop</code>.</li>
-                <li><strong>CLI flags:</strong> <code>FF7ECServer.exe --give crystals=3000</code> (see <code>items.txt</code>), <code>--reopen-events</code>, <code>--reset-account</code>, <code>--restore-account</code>.</li>
-                <li><strong>Back up saves together:</strong> copy <code>data\</code>, <code>save\GameSave\</code>, and <code>ff7ec_account_id.txt</code>.</li>
-              </ul>
-            </div>
-          </div>
-        </section>
       </header>
 
-      <section aria-labelledby="hub-buckets-heading" className="deck-card deck-module space-y-3 p-4 sm:p-5">
+      <section aria-labelledby="hub-buckets-heading" className="deck-card space-y-3 p-4 sm:p-5">
         <div className="deck-module-line justify-between">
           <span className="inline-flex items-center gap-1.5">
-            <HolocronShardIcon className="h-3.5 w-3.5" aria-hidden={true} />
-            Archive Telemetry Ledger
+            <HolocronShardIcon className="h-3.5 w-3.5 text-[var(--accent-teal-strong)]" aria-hidden={true} />
+            Completion Checklist
           </span>
-          <span>
-            {playstyleSummary.done}/{playstyleSummary.total} ({playstyleSummary.percent}%) · {playstyleSummary.shortLabel}
-          </span>
+          <span>{playstyleSummary.shortLabel} Mode</span>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 id="hub-buckets-heading" className="font-deck text-lg font-bold">
@@ -380,18 +363,18 @@ export const CommandHubView = memo(function CommandHubView({
                 key={bucket.title}
                 className="deck-ledger-row deck-inset"
               >
-                <span className="deck-ledger-address deck-badge-violet inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[11px] font-medium">
-                  <BucketIcon className="h-3.5 w-3.5" aria-hidden={true} />
+                <span className="deck-ledger-address deck-badge inline-flex items-center gap-1.5 px-2 py-1 font-mono text-[11px] font-medium">
+                  <BucketIcon className="h-3.5 w-3.5 text-[var(--accent-teal-strong)]" aria-hidden={true} />
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <div className="deck-ledger-details min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="font-deck text-sm font-bold">{bucket.title}</h3>
-                    <span className="deck-badge-defense px-1.5 py-0.5 font-mono text-[11px]">
+                    <span className="font-mono text-xs text-[var(--accent-teal-strong)]">
                       {bucket.done}/{bucket.total}
                     </span>
                     {!bucket.inActivePlaystyle && (
-                      <span className="deck-badge-violet px-1.5 py-0.5 font-mono text-[10px]">
+                      <span className="deck-badge px-1.5 py-0.5 font-mono text-[11px]">
                         Optional in {playstyleSummary.shortLabel}
                       </span>
                     )}
@@ -405,7 +388,7 @@ export const CommandHubView = memo(function CommandHubView({
                     aria-label={`${bucket.title} progress`}
                     className="deck-progress-bar"
                   />
-                  <span className="block font-mono text-[11px] text-[var(--text-muted)]">{pct}% synced</span>
+                  <span className="block font-mono text-[11px] text-[var(--text-muted)]">{pct}% complete</span>
                 </div>
                 <button
                   type="button"
@@ -421,12 +404,12 @@ export const CommandHubView = memo(function CommandHubView({
         </ol>
       </section>
 
-      <section aria-labelledby="hub-watchpoints-heading" className="deck-card deck-module space-y-3 p-4 sm:p-5">
+      <section aria-labelledby="hub-watchpoints-heading" className="deck-card space-y-3 p-4 sm:p-5">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 id="hub-watchpoints-heading" className="inline-flex items-center gap-2 font-deck text-lg font-bold">
-              <SigilClusterIcon className="h-5 w-5 text-[var(--accent-attack-strong)]" aria-hidden={true} />
-              Critical Account, Key &amp; Resource Watchpoints
+              <SigilClusterIcon className="h-5 w-5 text-[var(--accent-teal-strong)]" aria-hidden={true} />
+              Important Account, Key &amp; Resource Rules
             </h2>
             <p className="text-xs text-[var(--text-secondary)]">
               Check off each permanent trap or archival rule once reviewed ({reviewedWatchpoints.length}/{PITFALL_WATCHPOINTS.length} reviewed).
@@ -437,18 +420,12 @@ export const CommandHubView = memo(function CommandHubView({
         <ul className="grid gap-3 lg:grid-cols-2" role="list">
           {PITFALL_WATCHPOINTS.map((wp) => {
             const reviewed = reviewedSet.has(wp.id);
-            const badgeClass =
-              wp.severity === 'Critical'
-                ? 'deck-badge-attack'
-                : wp.severity === 'High'
-                  ? 'deck-badge-amber'
-                  : 'deck-badge-defense';
             return (
               <li key={wp.id} id={wp.id} tabIndex={-1} className="deck-inset flex items-start gap-2.5 p-3.5">
                 <DeckCheckbox
                   checked={reviewed}
                   onChange={() => toggleReviewedWatchpoint(wp.id)}
-                  ariaLabel={`Mark watchpoint reviewed: ${wp.title}`}
+                  ariaLabel={`Mark rule reviewed: ${wp.title}`}
                 />
                 <div className="min-w-0 flex-1 space-y-1.5 text-xs">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -457,14 +434,13 @@ export const CommandHubView = memo(function CommandHubView({
                     </h3>
                     <div className="flex flex-wrap items-center gap-1.5">
                       <RecoveryBadge status={wp.recoveryStatus} compact note={wp.recoveryNote} />
-                      <span className={`${badgeClass} inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[11px] font-semibold`}>
-                        {reviewed ? (
+                      <span className="font-mono text-[11px] text-[var(--text-muted)]">{wp.severity}</span>
+                      {reviewed && (
+                        <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[var(--accent-safe-strong)]">
                           <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
-                        ) : (
-                          <AlertTriangle className="h-3 w-3" aria-hidden="true" />
-                        )}
-                        {wp.severity}
-                      </span>
+                          Reviewed
+                        </span>
+                      )}
                     </div>
                   </div>
                   <p className="text-[var(--text-muted)]">
@@ -479,7 +455,7 @@ export const CommandHubView = memo(function CommandHubView({
                     onClick={() => onNavigate(wp.targetView, wp.targetAnchorId)}
                     className="deck-btn-ghost deck-touch mt-1 inline-flex items-center gap-1.5 px-2.5 text-xs font-semibold"
                   >
-                    Open Related Station
+                    Open Related Section
                     <ArrowRight className="h-3 w-3" aria-hidden="true" />
                   </button>
                 </div>
@@ -506,8 +482,8 @@ export const CommandHubView = memo(function CommandHubView({
 
       <ScratchpadBox
         noteKey="hub-notes"
-        label="Command Hub Notes"
-        placeholder="Record your archival progress, favorite party comps, or wishlist priorities…"
+        label="Guide Notes"
+        placeholder="Record your progress, favorite party comps, or wishlist priorities…"
       />
     </div>
   );

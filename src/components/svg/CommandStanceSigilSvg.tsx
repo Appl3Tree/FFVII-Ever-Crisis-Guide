@@ -18,11 +18,11 @@ export const CommandStanceSigilSvg = memo(function CommandStanceSigilSvg() {
         role="group"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="h-auto w-full min-w-[780px] font-sans"
+        className="h-auto w-full min-w-[1000px] font-sans"
       >
-        <title id={titleId}>Command Stance Polarity &amp; Stream Phase Sigil Break Schematic</title>
+        <title id={titleId}>Command Stance Polarity &amp; Stream Phase Sigil Break Reference</title>
         <desc id={descId}>
-          Verified Ever Crisis combat schematic comparing Attack Stance (+25% to +50% damage, +1 to +2 bonus sigil breaks, +35% to +65% Co-op Unison) and Defense Stance (-15% to -30% incoming damage, +25% to +50% heal potency) alongside Circle (Cait Sith), Triangle (Lucia), Cross (Cid), and weapon-only Diamond sigil break rules.
+          Ever Crisis combat reference comparing Attack Stance (+25% to +50% damage, +1 to +2 bonus sigil breaks, +35% to +65% Co-op Unison) and Defense Stance (-15% to -30% incoming damage, +25% to +50% heal potency) alongside Circle (Cait Sith), Triangle (Lucia), Cross (Cid), and weapon-only Diamond sigil break rules.
         </desc>
 
         {/* Left Card: Attack Stance */}

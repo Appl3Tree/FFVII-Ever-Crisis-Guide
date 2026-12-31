@@ -21,7 +21,7 @@ export function GameEmblemMark({ className = 'h-11 w-11' }: { className?: string
         <linearGradient id={tealGradId} x1="6" y1="6" x2="42" y2="42" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="var(--emblem-teal-bright)" />
           <stop offset="55%" stopColor="var(--emblem-teal)" />
-          <stop offset="100%" stopColor="var(--emblem-violet)" />
+          <stop offset="100%" stopColor="var(--emblem-stroke)" />
         </linearGradient>
         <linearGradient id={amberGradId} x1="18" y1="8" x2="44" y2="30" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="var(--signal-amber)" />
@@ -108,9 +108,9 @@ export function GameTitleLockup() {
               <stop offset="100%" stopColor="var(--emblem-teal)" stopOpacity="0" />
             </radialGradient>
             <linearGradient id={meteorFillId} x1="48" y1="22" x2="296" y2="204" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="var(--emblem-teal-bright)" stopOpacity="0.36" />
-              <stop offset="45%" stopColor="var(--emblem-teal)" stopOpacity="0.24" />
-              <stop offset="100%" stopColor="var(--emblem-violet)" stopOpacity="0.22" />
+              <stop offset="0%" stopColor="var(--emblem-teal-bright)" stopOpacity="0.34" />
+              <stop offset="50%" stopColor="var(--emblem-teal)" stopOpacity="0.2" />
+              <stop offset="100%" stopColor="var(--emblem-stroke)" stopOpacity="0.18" />
             </linearGradient>
             <linearGradient id={shardTealId} x1="170" y1="30" x2="565" y2="140" gradientUnits="userSpaceOnUse">
               <stop offset="0%" stopColor="var(--emblem-teal-bright)" stopOpacity="0.72" />
@@ -168,10 +168,10 @@ export function GameTitleLockup() {
             {/* Lower-Center Fractured Wedge */}
             <path
               d="M188 118L254 140L212 198L156 184L188 118Z"
-              fill="var(--emblem-violet)"
-              fillOpacity="0.16"
-              stroke="var(--emblem-violet)"
-              strokeOpacity="0.54"
+              fill="var(--emblem-stroke)"
+              fillOpacity="0.18"
+              stroke="var(--emblem-stroke)"
+              strokeOpacity="0.52"
               strokeWidth="1.3"
             />
             {/* Upper-Right Splitting Facet */}
@@ -283,9 +283,9 @@ export function GameTitleLockup() {
 
       {/* Overlapping Semantic Title Wordmark Lockup */}
       <div className="ec-title-wordmark">
-        <p className="ec-title-kicker font-mono text-[11px] font-medium uppercase tracking-[0.22em]">
+        <p className="ec-title-kicker font-mono text-[11px] font-medium uppercase tracking-[0.2em]">
           <span className="ec-diamond-pip" aria-hidden="true" />
-          Shinra Temporal Holocron · 6-Era Compilation Archive
+          7-Saga Compilation Archive
         </p>
 
         <h1 className="ec-title-heading font-deck">
@@ -296,8 +296,8 @@ export function GameTitleLockup() {
           <span className="ec-title-sub">EVER CRISIS</span>
         </h1>
 
-        <p className="ec-title-deckline font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--text-secondary)]">
-          Campaign, Endgame &amp; Loadout Command Deck · 7 Sagas · 223 Tracked Milestones
+        <p className="text-xs text-[var(--text-secondary)] sm:text-sm">
+          Story walkthroughs, endgame trials, and loadout checklists · 223 tracked milestones
         </p>
       </div>
     </div>

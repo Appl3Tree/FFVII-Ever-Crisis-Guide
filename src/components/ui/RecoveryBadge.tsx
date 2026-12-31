@@ -11,9 +11,9 @@ interface RecoverySpec {
 
 const RECOVERY_SPECS: Record<RecoveryStatus, RecoverySpec> = {
   'eos-archived': {
-    label: 'Permanent — Service Ended (EoS Oct 6, 2026)',
+    label: 'Archived — Service Ended Oct 6, 2026',
     shortLabel: 'Service Ended · Oct 6, 2026',
-    badgeClass: 'deck-badge-attack',
+    badgeClass: 'deck-badge',
     icon: 'archive',
   },
   'permanent-gone': {
@@ -23,21 +23,21 @@ const RECOVERY_SPECS: Record<RecoveryStatus, RecoverySpec> = {
     icon: 'permanent',
   },
   'weekly-recoverable': {
-    label: 'Recoverable via Weekly Key Reset (Not Permanent · EoS Archived)',
+    label: 'Recoverable via Weekly Key Reset (Archived)',
     shortLabel: 'Weekly Key Reset · Archived',
     badgeClass: 'deck-badge-amber',
     icon: 'weekly',
   },
   'story-replay': {
-    label: 'Recoverable via 0-Stamina Replay (EoS Archived)',
+    label: 'Recoverable via 0-Stamina Replay (Archived)',
     shortLabel: '0-Stamina Replay · Archived',
-    badgeClass: 'deck-badge-teal',
+    badgeClass: 'deck-badge',
     icon: 'replay',
   },
   'converted-seasonal': {
-    label: 'Converted Permanent Story · 0 Steam Ach. (EoS Archived)',
+    label: 'Converted Permanent Story · 0 Steam Ach. (Archived)',
     shortLabel: 'Converted Story · Archived',
-    badgeClass: 'deck-badge-violet',
+    badgeClass: 'deck-badge',
     icon: 'archive',
   },
 };
@@ -56,7 +56,7 @@ export const RecoveryBadge = memo(function RecoveryBadge({
     <span
       title={note ?? spec.label}
       aria-label={note ? `${spec.label} — ${note}` : spec.label}
-      className={`${spec.badgeClass} inline-flex items-center gap-1 rounded px-2 py-0.5 font-mono text-[11px] font-semibold`}
+      className={`${spec.badgeClass} inline-flex items-center gap-1 px-2 py-0.5 font-mono text-[11px] font-medium`}
     >
       {spec.icon === 'archive' && <Archive className="h-3 w-3 shrink-0" aria-hidden="true" />}
       {spec.icon === 'permanent' && <Lock className="h-3 w-3 shrink-0" aria-hidden="true" />}

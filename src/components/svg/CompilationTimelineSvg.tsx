@@ -22,7 +22,7 @@ export const CompilationTimelineSvg = memo(function CompilationTimelineSvg({
         role="group"
         aria-labelledby={titleId}
         aria-describedby={descId}
-        className="h-auto w-full min-w-[820px] font-sans"
+        className="h-auto w-full min-w-[960px] font-sans"
       >
         <title id={titleId}>Compilation 7-Saga Chronology &amp; Feature Unlock Schematic</title>
         <desc id={descId}>
@@ -33,73 +33,73 @@ export const CompilationTimelineSvg = memo(function CompilationTimelineSvg({
         <line x1="36" y1="86" x2="924" y2="86" stroke="var(--accent-teal)" strokeWidth="3" />
 
         {/* Node 1: FS Ep I */}
-        <rect x="16" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-teal)" strokeWidth="1.8" />
-        <text x="26" y="40" fill="var(--accent-teal-strong)" fontSize="11.5" fontWeight="700">1992 · FS EP. I</text>
-        <text x="26" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">8 Chapters</text>
-        <text x="26" y="76" fill="var(--text-secondary)" fontSize="10.5">Rhadore Survey</text>
-        <text x="26" y="96" fill="var(--accent-amber-strong)" fontSize="10.5" fontWeight="600">1-3: Guilds ·</text>
-        <text x="26" y="111" fill="var(--accent-amber-strong)" fontSize="10.5" fontWeight="600">4-1: Roles/Cetra</text>
-        <text x="26" y="126" fill="var(--text-muted)" fontSize="10">Ch.5: Young Seph.</text>
+        <rect x="16" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--border-strong)" strokeWidth="1.5" />
+        <text x="24" y="40" fill="var(--accent-teal-strong)" fontSize="11.5" fontWeight="700">1992 · FS EP. I</text>
+        <text x="24" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">8 Chapters</text>
+        <text x="24" y="76" fill="var(--text-secondary)" fontSize="11">Rhadore Survey</text>
+        <text x="24" y="96" fill="var(--accent-amber-strong)" fontSize="11" fontWeight="600">1-3: Guilds ·</text>
+        <text x="24" y="111" fill="var(--accent-amber-strong)" fontSize="11" fontWeight="600">4-1: Roles/Cetra</text>
+        <text x="24" y="127" fill="var(--text-muted)" fontSize="11">Ch.5: Young Seph.</text>
 
         {/* Node 2: FS Ep II */}
-        <rect x="150" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-teal)" strokeWidth="1.8" />
-        <text x="160" y="40" fill="var(--accent-teal-strong)" fontSize="11.5" fontWeight="700">FS EPISODE II</text>
-        <text x="160" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">6 Chapters</text>
-        <text x="160" y="76" fill="var(--text-secondary)" fontSize="10.5">Igara &amp; Robio</text>
-        <text x="160" y="96" fill="var(--accent-amber-strong)" fontSize="10.5" fontWeight="600">Ch.1: Young</text>
-        <text x="160" y="111" fill="var(--accent-amber-strong)" fontSize="10.5" fontWeight="600">Angeal Unlocks</text>
-        <text x="160" y="126" fill="var(--text-muted)" fontSize="10">11 Steam Ach.</text>
+        <rect x="150" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--border-strong)" strokeWidth="1.5" />
+        <text x="158" y="40" fill="var(--accent-teal-strong)" fontSize="11.5" fontWeight="700">FS EPISODE II</text>
+        <text x="158" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">6 Chapters</text>
+        <text x="158" y="76" fill="var(--text-secondary)" fontSize="11">Igara &amp; Robio</text>
+        <text x="158" y="96" fill="var(--accent-amber-strong)" fontSize="11" fontWeight="600">Ch.1: Young</text>
+        <text x="158" y="111" fill="var(--accent-amber-strong)" fontSize="11" fontWeight="600">Angeal Unlocks</text>
+        <text x="158" y="127" fill="var(--text-muted)" fontSize="11">11 Steam Ach.</text>
 
         {/* Node 3: Crisis Core */}
-        <rect x="284" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-defense)" strokeWidth="1.8" />
-        <text x="294" y="40" fill="var(--accent-defense-strong)" fontSize="11.5" fontWeight="700">2000–07 · CC</text>
-        <text x="294" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">8 Chapters</text>
-        <text x="294" y="76" fill="var(--text-secondary)" fontSize="10.5">Zack's Saga</text>
-        <text x="294" y="96" fill="var(--accent-defense-strong)" fontSize="10.5" fontWeight="600">Wutai → Banora</text>
-        <text x="294" y="111" fill="var(--accent-defense-strong)" fontSize="10.5" fontWeight="600">→ Modeoheim</text>
-        <text x="294" y="126" fill="var(--text-muted)" fontSize="10">15 Steam Ach.</text>
+        <rect x="284" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--border-strong)" strokeWidth="1.5" />
+        <text x="292" y="40" fill="var(--accent-teal-strong)" fontSize="11.5" fontWeight="700">2000–07 · CC</text>
+        <text x="292" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">8 Chapters</text>
+        <text x="292" y="76" fill="var(--text-secondary)" fontSize="11">Zack's Saga</text>
+        <text x="292" y="96" fill="var(--text-secondary)" fontSize="11" fontWeight="600">Wutai → Banora</text>
+        <text x="292" y="111" fill="var(--text-secondary)" fontSize="11" fontWeight="600">→ Modeoheim</text>
+        <text x="292" y="127" fill="var(--text-muted)" fontSize="11">15 Steam Ach.</text>
 
         {/* Node 4: Before Crisis */}
-        <rect x="418" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-violet)" strokeWidth="1.8" />
-        <text x="428" y="40" fill="var(--accent-violet-strong)" fontSize="11.5" fontWeight="700">2001–07 · BC EC</text>
-        <text x="428" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">3 Chapters</text>
-        <text x="428" y="76" fill="var(--text-secondary)" fontSize="10.5">
+        <rect x="418" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--border-strong)" strokeWidth="1.5" />
+        <text x="426" y="40" fill="var(--accent-teal-strong)" fontSize="11.5" fontWeight="700">2001–07 · BC EC</text>
+        <text x="426" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">3 Chapters</text>
+        <text x="426" y="76" fill="var(--text-secondary)" fontSize="11">
           {spoilerSafe ? 'Turks vs. Avalanche' : 'Turks & Verdot'}
         </text>
-        <text x="428" y="96" fill="var(--accent-violet-strong)" fontSize="10.5" fontWeight="600">Added Jul–Aug</text>
-        <text x="428" y="111" fill="var(--accent-violet-strong)" fontSize="10.5" fontWeight="600">2026 (Permanent)</text>
-        <text x="428" y="126" fill="var(--text-muted)" fontSize="10">0 Steam Ach.</text>
+        <text x="426" y="96" fill="var(--text-secondary)" fontSize="11" fontWeight="600">Added Jul–Aug</text>
+        <text x="426" y="111" fill="var(--text-secondary)" fontSize="11" fontWeight="600">2026 (Permanent)</text>
+        <text x="426" y="127" fill="var(--text-muted)" fontSize="11">0 Steam Ach.</text>
 
         {/* Node 5: FFVII */}
-        <rect x="552" y="18" width="130" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-attack)" strokeWidth="2" />
-        <text x="562" y="40" fill="var(--accent-attack-strong)" fontSize="11.5" fontWeight="700">0007 · FFVII MAIN</text>
-        <text x="562" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">13 Chapters</text>
-        <text x="562" y="76" fill="var(--text-secondary)" fontSize="10.5">Midgar → N. Cave</text>
-        <text x="562" y="96" fill="var(--accent-amber-strong)" fontSize="10.5" fontWeight="600">Ch.1: Streams</text>
-        <text x="562" y="111" fill="var(--accent-amber-strong)" fontSize="10.5" fontWeight="600">
+        <rect x="552" y="18" width="130" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-teal)" strokeWidth="1.8" />
+        <text x="560" y="40" fill="var(--accent-teal-strong)" fontSize="11.5" fontWeight="700">0007 · FFVII MAIN</text>
+        <text x="560" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">13 Chapters</text>
+        <text x="560" y="76" fill="var(--text-secondary)" fontSize="11">Midgar → N. Cave</text>
+        <text x="560" y="96" fill="var(--accent-amber-strong)" fontSize="11" fontWeight="600">Ch.1: Streams</text>
+        <text x="560" y="111" fill="var(--accent-amber-strong)" fontSize="11" fontWeight="600">
           {spoilerSafe ? 'Ch.13: Finale LB4' : 'Ch.13: Omnislash'}
         </text>
-        <text x="562" y="126" fill="var(--text-muted)" fontSize="10">25 Steam Ach.</text>
+        <text x="560" y="127" fill="var(--text-muted)" fontSize="11">25 Steam Ach.</text>
 
         {/* Node 6: Advent Children */}
-        <rect x="694" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-amber)" strokeWidth="1.8" />
-        <text x="704" y="40" fill="var(--accent-amber-strong)" fontSize="11.5" fontWeight="700">0009 · AC EC</text>
-        <text x="704" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">1 Story Arc</text>
-        <text x="704" y="76" fill="var(--text-secondary)" fontSize="10.5">Two Years Later</text>
-        <text x="704" y="96" fill="var(--accent-amber-strong)" fontSize="10.5" fontWeight="600">
+        <rect x="694" y="18" width="122" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--border-strong)" strokeWidth="1.5" />
+        <text x="702" y="40" fill="var(--accent-amber-strong)" fontSize="11.5" fontWeight="700">0009 · AC EC</text>
+        <text x="702" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">1 Story Arc</text>
+        <text x="702" y="76" fill="var(--text-secondary)" fontSize="11">Two Years Later</text>
+        <text x="702" y="96" fill="var(--accent-amber-strong)" fontSize="11" fontWeight="600">
           {spoilerSafe ? 'Unlocks Secret' : 'Unlocks Adult'}
         </text>
-        <text x="704" y="111" fill="var(--accent-amber-strong)" fontSize="10.5" fontWeight="600">Roster Unit #16</text>
-        <text x="704" y="126" fill="var(--text-muted)" fontSize="10">Permanent Story</text>
+        <text x="702" y="111" fill="var(--accent-amber-strong)" fontSize="11" fontWeight="600">Roster Unit #16</text>
+        <text x="702" y="127" fill="var(--text-muted)" fontSize="11">Permanent Story</text>
 
         {/* Node 7: Dirge of Cerberus */}
-        <rect x="828" y="18" width="116" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--accent-attack)" strokeWidth="1.8" />
-        <text x="838" y="40" fill="var(--accent-attack-strong)" fontSize="11.5" fontWeight="700">0010 · DOC EC</text>
-        <text x="838" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">3 Chapters</text>
-        <text x="838" y="76" fill="var(--text-secondary)" fontSize="10.5">Deepground War</text>
-        <text x="838" y="96" fill="var(--accent-attack-strong)" fontSize="10.5" fontWeight="600">Parts 1–3</text>
-        <text x="838" y="111" fill="var(--accent-attack-strong)" fontSize="10.5" fontWeight="600">(Jan–Jun 2026)</text>
-        <text x="838" y="126" fill="var(--text-muted)" fontSize="10">Permanent Story</text>
+        <rect x="828" y="18" width="116" height="122" rx="3" fill="var(--bg-inset)" stroke="var(--border-strong)" strokeWidth="1.5" />
+        <text x="836" y="40" fill="var(--accent-amber-strong)" fontSize="11.5" fontWeight="700">0010 · DOC EC</text>
+        <text x="836" y="58" fill="var(--text-primary)" fontSize="12" fontWeight="700">3 Chapters</text>
+        <text x="836" y="76" fill="var(--text-secondary)" fontSize="11">Deepground War</text>
+        <text x="836" y="96" fill="var(--text-secondary)" fontSize="11" fontWeight="600">Parts 1–3</text>
+        <text x="836" y="111" fill="var(--text-secondary)" fontSize="11" fontWeight="600">(Jan–Jun 2026)</text>
+        <text x="836" y="127" fill="var(--text-muted)" fontSize="11">Permanent Story</text>
 
         {/* Bottom Gate Strip */}
         <rect x="16" y="156" width="928" height="104" rx="3" fill="var(--bg-card)" stroke="var(--border-strong)" strokeWidth="1.5" />

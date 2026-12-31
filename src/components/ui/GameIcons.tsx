@@ -168,7 +168,7 @@ export function CrisisTranceIcon({ className = 'h-4 w-4', 'aria-hidden': ariaHid
     >
       <path
         d="M12 2.2L16.8 8.6L14.8 20.8H9.2L7.2 8.6L12 2.2Z"
-        fill="var(--signal-violet)"
+        fill="var(--signal-cyan)"
         fillOpacity="0.22"
         stroke="currentColor"
         strokeWidth="1.6"
@@ -192,7 +192,7 @@ export function CrisisTranceIcon({ className = 'h-4 w-4', 'aria-hidden': ariaHid
 }
 
 /**
- * Sigil Glyph Cluster (◯ / △ / ✕ / ◇) (Bestiary · C4 & Boss Dossiers)
+ * Sigil Glyph Cluster (◯ / △ / ✕ / ◇) (Bestiary & Boss Guides)
  * Authentic Ever Crisis 4-Sigil Stream Phase break cluster in a crisp 2×2 quadrant.
  */
 export function SigilClusterIcon({ className = 'h-4 w-4', 'aria-hidden': ariaHidden = true }: GameIconProps) {
@@ -216,7 +216,7 @@ export function SigilClusterIcon({ className = 'h-4 w-4', 'aria-hidden': ariaHid
       {/* Bottom-Left: Cross Sigil ✕ */}
       <path
         d="M4.2 14.2L9.8 19.8M9.8 14.2L4.2 19.8"
-        stroke="var(--signal-violet)"
+        stroke="currentColor"
         strokeWidth="1.85"
         strokeLinecap="round"
       />
@@ -264,7 +264,7 @@ export function OverboostArmoryIcon({ className = 'h-4 w-4', 'aria-hidden': aria
         cx="16.8"
         cy="16.8"
         r="3.8"
-        fill="var(--signal-violet)"
+        fill="var(--signal-cyan)"
         fillOpacity="0.24"
         stroke="currentColor"
         strokeWidth="1.55"
@@ -502,25 +502,4 @@ export function ArchiveTrophyIcon({ className = 'h-4 w-4', 'aria-hidden': ariaHi
   );
 }
 
-/**
- * Sharp Tactical Diamond Reticle Pointer (Active Tab & Era Strip Pointer)
- * Directly inspired by Ever Crisis's Solo Content / Home active diamond reticle.
- */
-export function TacticalReticleIcon({ className = 'h-3 w-3', 'aria-hidden': ariaHidden = true }: GameIconProps) {
-  return (
-    <svg
-      viewBox="0 0 16 16"
-      fill="none"
-      className={className}
-      aria-hidden={ariaHidden}
-      focusable="false"
-    >
-      <path
-        d="M8 1.4L14.6 8L8 14.6L1.4 8L8 1.4Z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-      />
-      <path d="M8 4.4L11.6 8L8 11.6L4.4 8L8 4.4Z" fill="var(--signal-amber)" />
-    </svg>
-  );
-}
+
