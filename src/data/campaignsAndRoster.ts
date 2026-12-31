@@ -5,9 +5,6 @@ import type {
   StoryChapterEntry,
 } from '../types/guide';
 
-const LATE_BOSS_ARCHIVE_NOTE =
-  'The public archives checked don’t give full stats for this fight. The official servers shut down October 7, 2026. If the stage loads in NeverCrisis, check its preview for weaknesses and sigils.';
-
 export const PITFALL_WATCHPOINTS: readonly PitfallWatchpoint[] = [
   {
     id: 'wp-eos-archive',
@@ -460,20 +457,20 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     title: 'The Wide, Wide World',
     releaseDate: 'Jan 11, 2024',
     summary:
-      'Leaving Kalm behind, the party crosses the Mythril Mine, clashes with Rude and Elena, encounters the Mystery Ninja Yuffie, and slips into Junon before defeating Bottomswell.',
+      'Leaving Kalm behind, the party crosses the Mythril Mine, clashes with Rude and Elena, encounters the Mystery Ninja Yuffie, and moves from Under Junon straight into the Upper Junon Parade (Bottomswell has no playable boss battle in this story chapter).',
     objectives: [
       'Defeat the Mysterious Ninja (Yuffie — Weak: Fire +200%) in the wilds to unlock Yuffie as a permanent playable character.',
       'Clear the Mythril Mine clash against Rude (Weak: Wind +150%) and Elena (Weak: Fire +100%), then complete the Junon sequence.',
-      'Defeat Bottomswell off Under Junon and finish the Chapter 5 Extra Section (Yuffie and Rude & Elena).',
+      'Complete the Under Junon to Upper Junon story sequence (Bottomswell is skipped in Story Mode Chapter 5) and finish the Chapter 5 Extra Section (Yuffie and Rude & Elena).',
     ],
-    sigilPriority: 'Rude: ◯ Circle / ◇ Diamond (dungeon variant) · Ninja / Elena / Bottomswell: pack ◯ / △ / ✕ Ruin coverage',
+    sigilPriority: 'Rude: ◯ Circle / ◇ Diamond (dungeon variant) · Mysterious Ninja & Elena: pack ◯ / △ / ✕ Ruin coverage',
     tacticalChecklist: [
       'Mysterious Ninja takes 3x Fire (+200%) with lower PDEF (100 vs. 200 MDEF) — physical Fire closes the recruitment duel rapidly.',
       'Mythril Mine duo: target Elena with Fire (+100%, resists Ice 80%) and Rude with Wind (+150%, resists Fire 80%) while maintaining PATK Down + PDEF Up.',
-      'Against Bottomswell off Under Junon, use Neutral or Wind DPS, ATK Down, AoE healing, and manual Defense Stance.',
+      'Bottomswell has no playable boss battle in Ever Crisis Story Mode Chapter 5 (Under Junon transitions straight to the Upper Junon Parade), so build exclusively for Yuffie and Rude & Elena.',
     ],
     storyPartyTip:
-      `Pair Wind damage for Rude (+150% weak, Fire 80% resist) with Fire damage for Elena (+100% weak, Ice 80% resist) and Mysterious Ninja (+200% weak). For Bottomswell: ${LATE_BOSS_ARCHIVE_NOTE} Bring sustained AoE healing, MATK/PATK Down, and neutral or Wind/Lightning burst.`,
+      'Pair Wind damage for Rude (+150% weak, Fire 80% resist) with Fire damage for Elena (+100% weak, Ice 80% resist) and Mysterious Ninja (+200% weak). Because Bottomswell is omitted from the Story Mode Chapter 5 route, dedicate your sub-weapons to Fire/Wind damage and PATK Down / PDEF Up.',
     unlocks: 'Yuffie Playable Debut',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-mysterious-ninja', 'boss-rude', 'boss-elena'],
@@ -611,20 +608,20 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     title: 'An Encounter with the Past',
     releaseDate: 'Jan 16, 2025',
     summary:
-      'The party reaches Rocket Town and recruits Cid after clashing with Palmer, detours through Wutai against Rapps, and returns to the Gold Saucer where Cait Sith\'s betrayal comes to light.',
+      'The party reaches Rocket Town and recruits Cid (the Tiny Bronco escape past Palmer is covered by a narration summary card rather than a playable boss battle), detours through Wutai against Rapps, and returns to the Gold Saucer where Cait Sith\'s betrayal comes to light.',
     objectives: [
-      'Defeat Palmer in Rocket Town to recruit Cid as a Supporter with Cross Sigil Overspeed.',
+      'Complete the Rocket Town story scenes to recruit Cid as a Supporter with Cross Sigil Overspeed (Palmer has no playable boss battle in Story Mode Chapter 8).',
       'Clear the Wutai arc against Rapps and survive the Gold Saucer Battle Square gauntlet.',
       'Complete the Keystone climax and the Chapter 8 Extra Section.',
     ],
-    sigilPriority: 'Rapps: ◯ Circle (dungeon scaling) · Palmer: pack ◯ / △ / ✕ Ruin coverage',
+    sigilPriority: 'Rapps: ◯ Circle (dungeon scaling)',
     tacticalChecklist: [
-      'For Palmer in Rocket Town, bring reliable Neutral DPS, DEF Down, and standard party heals.',
+      'Palmer’s Rocket Town Tiny Bronco scene is skipped via a narration summary card with no playable boss battle in Story Mode Chapter 8, so focus your prep on Rapps and the Battle Square.',
       'Rapps is weak Wind (+100%) and resists Water (80%) with 100 PDEF / 100 MDEF — slot Aero / Aero Blow on Yuffie and Cloud (watch for Cloak of Wind physical counters in dungeon scaling).',
       'Multiple Story Party lineups rotate through this chapter; equip universal Boost HP and Boost PATK/MATK sub-weapons.',
     ],
     storyPartyTip:
-      `Rapps is weak to Wind (+100%) and resists Water (80%). For Palmer in Rocket Town: ${LATE_BOSS_ARCHIVE_NOTE} Bring steady neutral DPS with basic DEF Down, and carry universal Boost HP and Boost PATK/MATK sub-weapons across the rotating Story Party lineups.`,
+      'Rapps is weak to Wind (+100%) and resists Water (80%). Because Palmer has no playable fight in Story Mode Chapter 8, pack Wind DPS for Rapps and universal Boost HP and Boost PATK/MATK sub-weapons across the rotating Story Party lineups.',
     unlocks: 'Cid Playable Debut',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-rapps'],
@@ -703,19 +700,19 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     spoilerSafeTitle: 'FFVII Chapter 10 — Northern Crater Reckoning',
     releaseDate: 'Apr 15, 2026',
     summary:
-      'Listed on wikis as Looming Threat and on Steam as A Looming Threat: trekking past Icicle Inn into Gaea\'s Cliff and the Whirlwind Maze, the party battles Schizo and Jenova-DEATH before the true Nibelheim memory shatters Cloud\'s mind, the Weapons awaken, and Meteor is summoned.',
+      'Also listed as Looming Threat: trekking past Icicle Inn through the Ice Region, the party fights Elena Lv. 65 (Gaea\'s Cliff and Schizo are omitted from this story chapter) before confronting Jenova-DEATH, where the true Nibelheim memory shatters Cloud\'s mind, the Weapons awaken, and Meteor is summoned.',
     objectives: [
-      'Scale Gaea\'s Cliff and defeat the twin-headed dragon Schizo.',
-      'Overcome Jenova-DEATH in Main Section 2 EP2 (Whirlwind Maze, 157,100 recommended Power) using physical-leaning neutral DPS.',
-      'Survive the Junon aftermath and finish the Chapter 10 Extra Section.',
+      'Defeat Elena Lv. 65 in Main Section 1 Ep. 4 (Endless Fields of Snow — Gaea\'s Cliff and Schizo are skipped between Main Sections 1 and 2).',
+      'Overcome Jenova-DEATH Lv. 67 in Main Section 2 EP2 (Whirlwind Maze, 157,100 recommended Power) using physical-leaning neutral DPS.',
+      'Survive the Main Section 3 Junon aftermath and finish the Chapter 10 Extra Section.',
     ],
-    sigilPriority: 'Schizo & Jenova-DEATH: pack ◯ / △ / ✕ Ruin coverage',
+    sigilPriority: 'Elena & Jenova-DEATH: pack ◯ / △ / ✕ Ruin coverage',
     tacticalChecklist: [
-      'Against Schizo on Gaea\'s Cliff, run Neutral DPS with AoE MDEF Up and MATK Down to weather dual-element breaths safely.',
+      'In the Ice Region, the playable story boss is Elena Lv. 65 rather than Schizo — check the stage preview for weaknesses and bring steady healing and defensive buffs.',
       'Jenova-DEATH (157,100 Power) is Neutral with 75 PDEF vs. 200 MDEF and heavy Magic damage — deploy Physical attackers, PDEF Down, MATK Down, and AoE MDEF Up.',
     ],
     storyPartyTip:
-      `For Schizo on Gaea's Cliff: ${LATE_BOSS_ARCHIVE_NOTE} Bring neutral non-elemental DPS with AoE MDEF Up for dual-element breaths. Jenova-DEATH carries zero elemental weakness and splits defenses heavily toward MDEF (200 MDEF vs. 75 PDEF), making physical attackers with PDEF Down far faster than casters.`,
+      'Gaea\'s Cliff and Schizo are omitted from Ever Crisis Story Mode Chapter 10. Check the Ice Region stage preview for Elena Lv. 65, then switch to Physical attackers with PDEF Down and AoE MDEF Up for Jenova-DEATH (200 MDEF vs. 75 PDEF, zero elemental weakness).',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-jenova-death'],
     linkedAchievementIds: ['ach-18', 'ach-19'],
@@ -785,19 +782,19 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     spoilerSafeTitle: 'FFVII Chapter 12 — Return to Midgar',
     releaseDate: 'Aug 12, 2026',
     summary:
-      'Tracked under Steam Achievement Demise of the Jenova Project (wiki release table: Battle for the Planet, distinct from the Half-Anniversary event of the same name): Diamond Weapon marches toward Midgar before the party parachutes back in, topples Proud Clod, and confronts Heretic Hojo atop the Sister Ray amid Hojo\'s confession.',
+      'Also titled Battle for the Planet (distinct from the Half-Anniversary event): Sister Ray intercepts Diamond Weapon in a story cutscene before the party parachutes into Midgar, defeats Pride and Joy Lv. 75 (replacing Proud Clod in Ever Crisis), and confronts Heretic Hojo atop the Sister Ray amid Hojo\'s confession.',
     objectives: [
-      'Intercept Diamond Weapon outside Midgar before Sister Ray fires.',
-      'Defeat Heidegger and Scarlet\'s Proud Clod inside the Midgar raid.',
+      'Watch the Sister Ray vs. Diamond Weapon story cutscene (Diamond Weapon has no playable battle in Story Mode Chapter 12) and parachute into Midgar.',
+      'Defeat Pride and Joy Lv. 75 (Ever Crisis’s Midgar mech boss, replacing Proud Clod) during the raid.',
       'Confront Heretic Hojo at the Sister Ray and clear the Chapter 12 Extra Section.',
     ],
-    sigilPriority: 'Diamond Weapon / Proud Clod / Heretic Hojo: pack ◯ / △ / ✕ Ruin coverage',
+    sigilPriority: 'Pride and Joy & Heretic Hojo: pack ◯ / △ / ✕ Ruin coverage',
     tacticalChecklist: [
-      'For Diamond Weapon and Proud Clod, bring high-OB Neutral DPS, PDEF/MDEF Down, ATK Down, and manual Defense Stance on big bursts.',
+      'Diamond Weapon is cutscene-only in Story Mode Chapter 12. Against Pride and Joy Lv. 75, guard against Beam Cannon with ATK Down, party DEF buffs, DEF Down, and manual Defense Stance.',
       'Heretic Hojo is Neutral with balanced 200 PDEF / 200 MDEF and equal PATK/MATK — anchor with Aerith or Matt carrying status cleanses and AoE DEF Up.',
     ],
     storyPartyTip:
-      `For Diamond Weapon and Proud Clod: ${LATE_BOSS_ARCHIVE_NOTE} Run high-OB neutral DPS with PDEF/MDEF Down, AoE defensive buffs, and manual Defense Stance on big bursts. Heretic Hojo has neutral affinities with balanced 200 PDEF / 200 MDEF; bring a dedicated Healer (Aerith or Matt) with party DEF buffs and status cleanses.`,
+      'Diamond Weapon has no playable battle in Story Mode Chapter 12; prepare for Pride and Joy Lv. 75 (watch Beam Cannon with ATK Down, party DEF buffs, and Defense Stance) and Heretic Hojo (neutral affinities, balanced 200 PDEF / 200 MDEF — anchor with Aerith or Matt carrying party DEF buffs and status cleanses).',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-hojo'],
     linkedAchievementIds: ['ach-22', 'ach-23'],
@@ -826,20 +823,20 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     spoilerSafeTitle: 'FFVII Chapter 13 — Final Chapter',
     releaseDate: 'Sep 6, 2026',
     summary:
-      'Tracked under Steam Achievement The Planet\'s Answer (wiki release table: The Planet\'s End): descending into the Northern Cave, the party faces the culminating gauntlet against Jenova-SYNTHESIS, Bizarro-Sephiroth, and Safer-Sephiroth to decide the fate of the Planet.',
+      'Also titled The Planet\'s End: descending into the Northern Cave (skipping a playable Jenova-SYNTHESIS battle in Story Mode Chapter 13), the party fights Sephiroth Reborn Lv. 81 (replacing Bizarro-Sephiroth in Ever Crisis) and Safer Sephiroth Lv. 82 to decide the fate of the Planet.',
     objectives: [
-      'Descend the Northern Cave and defeat Jenova-SYNTHESIS.',
-      'Overcome Bizarro-Sephiroth and Safer-Sephiroth in Main Section 3 - EP3.',
-      'Unlock Cloud\'s 4th Limit Break (Omnislash) and finish the Chapter 13 Extra Section.',
+      'Descend into the Northern Cave (Jenova-SYNTHESIS has no playable battle in Story Mode Chapter 13; the cutscene leads straight into the penultimate boss).',
+      'Defeat Sephiroth Reborn Lv. 81 (paired with Energy Core) and Safer Sephiroth Lv. 82 in Main Section 3 - EP3.',
+      'Unlock Cloud\'s 4th Limit Break (Omnislash) and finish Chapter 13 EXTRA 1-1 (Sephiroth Reborn Lv. 100, Rec. 378,300 Power) and EXTRA Safer Sephiroth Lv. 100.',
     ],
-    sigilPriority: 'Check each story stage’s preview. In Exceed Lv. 25 only: ◇ Diamond (Dispel ×15, Heartless Angel ×30 + damage ×15, Safer Flare ×40 + damage ×15).',
+    sigilPriority: 'Sephiroth Reborn (Energy Core Flame Buildup / Enshin): ✕ Cross · Safer Sephiroth Exceed Lv. 25 variant only: ◇ Diamond (Dispel ×15, Heartless Angel ×30 + damage ×15, Safer Flare ×40 + damage ×15).',
     tacticalChecklist: [
-      'For Jenova-SYNTHESIS and Bizarro-Sephiroth, run high-OB Neutral DPS, DEF/ATK Down, and AoE defensive buffs.',
-      'Safer-Sephiroth’s Exceed fight used ◇ Diamond and followed Heartless Angel with Supernova. Bring a healer and shift to Defense Stance before big attacks; check the story preview before picking sigils.',
+      'Jenova-SYNTHESIS is omitted as a playable fight in Story Mode Chapter 13. Against Sephiroth Reborn Lv. 81 (and EXTRA 1-1 Lv. 100 at 378,300 Rec. Power), pack ✕ Cross sigils to break Energy Core’s gauge and bring Fire defense and party defensive buffs when Sephiroth Reborn gains its Fire Damage Up buff (an enemy offense buff, not a Fire weakness).',
+      'Against Safer Sephiroth Lv. 82 in Story (and Lv. 100 in EXTRA), heal immediately after 1-HP drops and shift to Defense Stance with AoE MDEF Up before Super Nova hits. (The Exceed Lv. 25 card below tracks the separate limited-time Exceed variant.)',
       'Clearing Main Section 3 - EP3 permanently unlocks Cloud\'s LB4 (Omnislash, Charge Speed 7000).',
     ],
     storyPartyTip:
-      `For the Northern Cave story bosses: ${LATE_BOSS_ARCHIVE_NOTE} Start with strong non-elemental damage, ATK and DEF Down, and party healing. The Safer-Sephiroth card below covers the separate Exceed fight, not the story fight.`,
+      'Story Mode Chapter 13 skips Jenova-SYNTHESIS and flows straight into Sephiroth Reborn Lv. 81 (pack ✕ Cross sigils for Energy Core and defensive buffs against its Fire Damage Up buff) followed by Safer Sephiroth Lv. 82 (keep AoE healing and MDEF Up ready before Super Nova). For Chapter 13 EXTRA 1-1, build past the 378,300 Recommended Power benchmark.',
     warningBanner:
       'Finale Unlock & Shutdown Milestone: Clearing Main Section 3 - EP3 permanently unlocks Cloud\'s Lv. 1 Omnislash (Charge Speed 7000). Released September 6, 2026, this chapter completed the main FFVII campaign one month before End of Service.',
     unlocks: 'Cloud\'s 4th Limit Break: Omnislash (Main Section 3 - EP3)',
@@ -849,7 +846,7 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     bossQuickCards: [
       {
         bossId: 'boss-safer-sephiroth',
-        bossName: 'Safer-Sephiroth (Exceed Lv. 25)',
+        bossName: 'Safer Sephiroth (Exceed Lv. 25)',
         spoilerSafeBossName: 'Final Northern Cave Boss (Exceed Lv. 25)',
         weakness: 'Exceed Lv. 25 favored Lightning magic. Check the stage preview for the story fight.',
         immuneOrResist: 'Wall self-buffs PDEF/MDEF Up + Veil',
@@ -1043,18 +1040,18 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     title: 'Encounters',
     releaseDate: 'Aug 7, 2024',
     summary:
-      'After falling into the Sector 5 Slums church and meeting Aerith, Zack explores the slums before being summoned back into battle against Bahamut Fury.',
+      'After falling into the Sector 5 Slums church and meeting Aerith, Zack explores the slums before being summoned to the Shinra helipad to battle Bahamut Lv. 40 (there is no separate playable Bahamut Fury fight in Ever Crisis Story Mode Chapter 4).',
     objectives: [
       'Complete the Sector 5 church meeting with Aerith and the Slums market chase.',
-      'Defeat Bahamut Fury in the main arc and Bahamut in the Chapter 4 Extra Section.',
+      'Defeat Bahamut Lv. 40 on the Shinra helipad in the main arc and Bahamut in the Chapter 4 Extra Section (Bahamut Fury has no playable battle in Crisis Core Story Chapter 4).',
     ],
-    sigilPriority: 'Bahamut (Extra): ◇ Diamond. For Bahamut Fury, check the stage preview.',
+    sigilPriority: 'Helipad: check the stage preview · Extra: ◇ Diamond',
     tacticalChecklist: [
-      'Against Bahamut Fury and Bahamut, rely on high-OB Neutral DPS with Manaward / MDEF-All Guild sub-weapons.',
-      'Layer MATK Down and shift manually into Defense Stance before Megaflare-class bursts on Zack and Aerith.',
+      'Check the helipad stage preview before choosing an element. Bring healing and non-elemental attacks if it does not list an element.',
+      'For Extra Bahamut, use MATK Down and switch to Defense Stance before Megaflare.',
     ],
     storyPartyTip:
-      `For Bahamut Fury's story fight: ${LATE_BOSS_ARCHIVE_NOTE} For both Bahamut Fury and Extra Bahamut, slot Manaward or an MDEF-All Guild sub-weapon on Zack and Aerith, layer MATK Down, and shift to Defense Stance before Megaflare-tier magic bursts.`,
+      'Give Zack a healing option for the solo helipad fight. In Extra, Manaward helps protect the party from heavy magic damage.',
     scopes: ['story-campaign', 'steam-achievement'],
     linkedBossIds: ['boss-bahamut'],
     linkedAchievementIds: ['ach-31', 'ach-32'],
@@ -1927,18 +1924,18 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     title: 'Arising Crisis',
     releaseDate: 'Jan 28, 2026 (Permanent Mar 2026)',
     summary:
-      'Covering Dirge of Cerberus Chapters 1–6, Deepground soldiers attack Kalm during the festival; Vincent teams up with Shelke and the WRO while clashing against Azul and Rosso.',
+      'Covering Dirge of Cerberus Chapters 1–6, Deepground soldiers attack Kalm during the festival; Vincent teams up with Shelke and the WRO while clashing with Azul and encountering Rosso in story cutscenes (Rosso has no playable boss battle in Ever Crisis’s Dirge of Cerberus story).',
     objectives: [
       'Repel Deepground forces in Kalm and follow Vincent\'s alliance with the WRO.',
-      'Defeat Azul the Cerulean / Arch Azul and confront Rosso over the Protomateria.',
+      'Defeat Azul the Cerulean / Arch Azul and watch the Shinra Manor confrontation with Rosso (cutscene-only in Story Mode).',
     ],
-    sigilPriority: 'Arch Azul & Rosso: pack ◯ / △ / ✕ Ruin coverage',
+    sigilPriority: 'Arch Azul: pack ◯ / △ / ✕ Ruin coverage',
     tacticalChecklist: [
-      'Arch Azul is weak Wind (+100%, 100 PDEF / 100 MDEF) — Vincent\'s Shortbarrel or Aero/Aero Blow clears Part 1 quickly.',
-      'Against Rosso, bring Vincent\'s Galian Roar / S1976C (PATK/MATK Down), party PDEF Up, and manual Defense Stance.',
+      'Arch Azul is weak Wind (+100%, 100 PDEF / 100 MDEF) — Vincent\'s Shortbarrel or Aero/Aero Blow clears the fight quickly.',
+      'Rosso’s Shinra Manor confrontation resolves in a story cutscene with no playable boss battle in Story Mode, so build Vincent for Arch Azul and Deepground troop waves.',
     ],
     storyPartyTip:
-      `Invest in Vincent's Galian Roar or S1976C (AoE MATK Down) before tackling Story Party sections so his solo/duo segments stay smooth. For Rosso: ${LATE_BOSS_ARCHIVE_NOTE} Bring PATK Down, PDEF Up, and manual Defense Stance.`,
+      'Invest in Vincent\'s Shortbarrel (Wind) alongside Galian Roar or S1976C (AoE MATK Down) before tackling Story Party sections so his solo/duo segments and Arch Azul stay smooth. Rosso is cutscene-only across Ever Crisis’s Dirge of Cerberus Story Mode.',
     warningBanner:
       'Permanent Event Conversion: Parts 1–3 debuted as limited-time Seasonal Story events (Jan–Jun 2026) before converting into permanent Story Mode without re-awarding First Clear rewards or adding Steam Achievements.',
     scopes: ['story-campaign', 'archival-note'],
@@ -1967,18 +1964,18 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     title: 'Breaking Chains',
     releaseDate: 'Mar 25, 2026 (Permanent Apr 2026)',
     summary:
-      'Covering Dirge of Cerberus Chapters 6–10, the WRO assaults Deepground headquarters beneath Midgar as Vincent battles Rosso the Crimson and Nero the Sable while deciphering Grimoire\'s secret reports.',
+      'Covering Dirge of Cerberus Chapters 6–10, the WRO assaults Deepground headquarters beneath Midgar as Vincent confronts Nero the Sable while deciphering Grimoire\'s secret reports (Rosso has no playable boss battle in Ever Crisis’s Dirge of Cerberus story).',
     objectives: [
       'Breach Deepground headquarters alongside Reeve\'s WRO assault.',
-      'Defeat Rosso the Crimson and Nero the Sable to reach the final sanctum.',
+      'Defeat Nero the Sable to reach the final sanctum (Rosso’s scenes are cutscene-only in Story Mode).',
     ],
-    sigilPriority: 'Rosso & Nero the Sable: pack ◯ / △ / ✕ Ruin coverage',
+    sigilPriority: 'Nero the Sable: pack ◯ / △ / ✕ Ruin coverage',
     tacticalChecklist: [
-      'Against Rosso the Crimson, pair high-OB Neutral DPS with PATK Down and party PDEF Up.',
-      'Nero the Sable is Neutral with heavy 2,000 PDEF / 2,000 MDEF and 4x higher PATK — stack PDEF/MDEF Down, PATK Down, and sustained AoE healing.',
+      'Rosso has no playable boss battle in Ever Crisis’s Dirge of Cerberus Story Mode, so build Part 2 specifically around Nero the Sable.',
+      'Nero the Sable is Neutral with heavy 2,000 PDEF / 2,000 MDEF and 4x higher PATK — stack PDEF/MDEF Down, PATK Down, party PDEF Up, and sustained AoE healing.',
     ],
     storyPartyTip:
-      `For Rosso the Crimson: ${LATE_BOSS_ARCHIVE_NOTE} Layer PATK Down, party PDEF Up, and neutral high-OB DPS. Nero the Sable has neutral elemental affinities and high 2,000 PDEF / 2,000 MDEF — bring DEF Down debuffs and sustained party healing.`,
+      'Because Rosso is cutscene-only in Ever Crisis’s Dirge of Cerberus Story Mode, optimize Part 2 for Nero the Sable (neutral affinities, heavy 2,000 PDEF / 2,000 MDEF, high PATK — bring DEF Down, PATK Down, party PDEF Up, and sustained healing).',
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: ['boss-nero'],
     linkedAchievementIds: [],
@@ -2007,18 +2004,18 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     spoilerSafeTitle: 'Dirge of Cerberus Part 3 — Deepground Finale',
     releaseDate: 'May 27, 2026 (Permanent Jun 2026)',
     summary:
-      'Covering Dirge of Cerberus Chapter 10 through the finale, Vincent unleashes Chaos to confront Weiss the Immaculate and stop Omega Weapon from draining the Planet.',
+      'Covering Dirge of Cerberus Chapter 10 through the finale, Vincent unleashes Chaos to defeat playable final boss Weiss the Immaculate Lv. 35 before the Omega Weapon ending plays as a full-motion cutscene (no playable Omega Weapon boss battle in Story Mode).',
     objectives: [
-      'Defeat Weiss the Immaculate inside the Mako Reactor 0 core.',
-      'Overcome Omega Weapon to complete the Dirge of Cerberus EC Edition arc.',
+      'Defeat playable final boss Weiss the Immaculate Lv. 35 inside the Mako Reactor 0 core.',
+      'Watch the Omega Weapon cutscene finale to complete the Dirge of Cerberus EC Edition story arc (no playable Omega Weapon battle in Story Mode).',
     ],
-    sigilPriority: 'Weiss the Immaculate & Omega Weapon: pack ◯ / △ / ✕ Ruin coverage',
+    sigilPriority: 'Weiss the Immaculate: pack ◯ / △ / ✕ Ruin coverage',
     tacticalChecklist: [
-      'Weiss the Immaculate is Neutral with 1,000 PDEF / 1,000 MDEF and 4x higher PATK — pair PDEF/PATK Down + party PDEF Up with Vincent\'s Chaos Rampage (LB3).',
-      'Against Omega Weapon, keep the same DEF Down + AoE defensive buff setup and shift manually to Defense Stance on big bursts.',
+      'Weiss the Immaculate Lv. 35 is the playable Dirge of Cerberus story finale (White Stance / Immaculate End; Neutral with 1,000 PDEF / 1,000 MDEF and 4x higher PATK) — pair PDEF/PATK Down and party PDEF Up with Vincent\'s Chaos Rampage (LB3).',
+      'Omega Weapon has no playable boss battle in Ever Crisis Story Mode — defeating Weiss the Immaculate Lv. 35 flows directly into the ending cutscene.',
     ],
     storyPartyTip:
-      `Weiss the Immaculate is neutral with 1,000 PDEF / 1,000 MDEF and high PATK — pair PDEF/PATK Down with Vincent's Chaos Rampage (LB3, Charge Speed 4000) and an AoE Healer. For Omega Weapon: ${LATE_BOSS_ARCHIVE_NOTE} Keep the same DEF Down, AoE defensive buffs, and manual Defense Stance.`,
+      'Weiss the Immaculate Lv. 35 is the final playable boss of the Dirge of Cerberus story arc (neutral with 1,000 PDEF / 1,000 MDEF and high PATK — watch White Stance and Immaculate End with PATK/PDEF Down, party PDEF Up, Vincent\'s Chaos Rampage LB3, and an AoE Healer). Omega Weapon resolves strictly in the ending cutscene.',
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: ['boss-weiss'],
     linkedAchievementIds: [],
@@ -2055,13 +2052,13 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Follow Aphromia and Rodd through the early Shinra vs. Avalanche operations.',
       'Confront Fuhito\'s Raven forces and complete Chapter 1.',
     ],
-    sigilPriority: 'Pack ◯ / △ / ✕ Ruin coverage (check in-game stage preview)',
+    sigilPriority: 'Pack ◯ / △ / ✕ Ruin coverage for early Turks vs. Avalanche troop stages',
     tacticalChecklist: [
-      'Use Free Party with a high-OB Neutral Attacker, dedicated AoE Healer, and ATK/DEF debuffer.',
-      'Shift manually to Defense Stance before telegraphed boss bursts and keep party HP topped up across Raven waves.',
+      'Use Free Party with a high-OB Neutral Attacker, dedicated AoE Healer, and ATK/DEF debuffer across the early Turks vs. Avalanche stages.',
+      'Shift manually to Defense Stance before telegraphed enemy bursts and keep party HP topped up across Raven waves.',
     ],
     storyPartyTip:
-      `For Before Crisis Ch. 1 bosses: ${LATE_BOSS_ARCHIVE_NOTE} Use Free Party with your strongest balanced trio (high-OB neutral Attacker + AoE Healer + DEF/ATK debuffer) and shift manually to Defense Stance on telegraphed bursts.`,
+      'Before Crisis Chapter 1 consists of early Turks vs. Avalanche story encounters (Fuhito does not have a playable boss battle in this story arc). Use Free Party with a high-OB neutral Attacker, AoE Healer, and DEF/ATK debuffer.',
     warningBanner:
       'Final Archival Campaign (No Steam Achievements): Before Crisis Chapters 1–3 released between July 8 and August 26, 2026 after the End of Service notice to conclude the full Compilation story, and did not add Steam Achievements.',
     scopes: ['story-campaign', 'archival-note'],
@@ -2082,15 +2079,15 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
       'Verdot returns to protect Aerith across Nibelheim, Wutai, Rocket Town, and Corel Reactor before Rufus is revealed as the traitor and Elfe is uncovered as Verdot\'s daughter carrying embedded Summon Materia.',
     objectives: [
       'Complete the Turks defense operations across Nibelheim, Wutai, Rocket Town, and Corel.',
-      'Clash with Fuhito and witness Tseng succeed Verdot as Director.',
+      'Follow the story confrontations with Fuhito (no playable Fuhito boss battle in Story Mode) and witness Tseng succeed Verdot as Director.',
     ],
-    sigilPriority: 'Pack ◯ / △ / ✕ Ruin coverage (check in-game stage preview)',
+    sigilPriority: 'Pack ◯ / △ / ✕ Ruin coverage for multi-location Raven skirmishes',
     tacticalChecklist: [
-      'Carry high-OB Non-Elemental DPS, PDEF/MDEF Down, PATK/MATK Down, and steady AoE healing across back-to-back multi-location waves.',
-      'Keep defensive buffs active and shift to Defense Stance before Fuhito\'s heavy attacks.',
+      'Carry high-OB Non-Elemental DPS, PDEF/MDEF Down, PATK/MATK Down, and steady AoE healing across back-to-back multi-location Raven waves.',
+      'Fuhito’s confrontations play out in story dialogue with no playable boss battle in Story Mode, so build for sustained multi-wave clears.',
     ],
     storyPartyTip:
-      `For Before Crisis Ch. 2 bosses: ${LATE_BOSS_ARCHIVE_NOTE} Pack versatile non-elemental high-OB DPS, PDEF/MDEF Down, ATK Down, and AoE healing for the multi-location skirmishes against Fuhito and Raven forces.`,
+      'Fuhito has no playable boss battle in Ever Crisis’s Before Crisis Story Mode. Pack versatile non-elemental high-OB DPS, PDEF/MDEF Down, ATK Down, and AoE healing for the multi-location skirmishes against Raven forces.',
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: [],
     linkedAchievementIds: [],
@@ -2106,18 +2103,18 @@ export const STORY_CHAPTERS: readonly StoryChapterEntry[] = [
     spoilerSafeTitle: 'Before Crisis Chapter 3 — Final Chapter',
     releaseDate: 'Aug 26, 2026',
     summary:
-      'Awakening from a three-year coma, Aphromia and the Turks defy Shinra to save Verdot and Elfe, defeating Fuhito and Zirconiade in a finale bridging directly into FFVII\'s Mako Reactor 1 bombing and Meteorfall.',
+      'Awakening from a three-year coma, Aphromia and the Turks defy Shinra to save Verdot and Elfe; Fuhito and Zirconiade are resolved via story cutscenes (2D illustration and Lifestream orb sequence, with no playable Fuhito or Zirconiade boss battles in Story Mode) bridging directly into FFVII\'s Mako Reactor 1 bombing and Meteorfall.',
     objectives: [
-      'Break Shinra\'s encirclement and defeat Fuhito.',
-      'Overcome Zirconiade to conclude Before Crisis EC Edition.',
+      'Break Shinra\'s encirclement through the final Turks stages (Fuhito collapses in story dialogue with no playable Story Mode boss battle).',
+      'Watch the Zirconiade story cutscene finale (2D illustration and orb sequence; no playable Zirconiade boss battle in Story Mode) to conclude Before Crisis EC Edition.',
     ],
-    sigilPriority: 'Pack ◇ / ◯ / △ / ✕ Ruin coverage (check in-game stage preview)',
+    sigilPriority: 'Pack ◯ / △ / ✕ Ruin coverage for the final Turks encirclement stages',
     tacticalChecklist: [
-      'Deploy your strongest Free Party trio (high-OB Neutral DPS + AoE Healer + PDEF/MDEF & ATK Down + AoE defensive buffs).',
-      'Time manual Defense Stance right before Zirconiade\'s ultimate bursts and heal immediately afterward.',
+      'Deploy a balanced Free Party trio (high-OB Neutral DPS + AoE Healer + PDEF/MDEF & ATK Down) for the final Turks encirclement stages.',
+      'Neither Fuhito nor Zirconiade has a playable boss battle in Ever Crisis Story Mode Chapter 3 — both resolve in dialogue and the 2D illustration / Lifestream orb cutscene.',
     ],
     storyPartyTip:
-      `For Before Crisis Ch. 3 bosses: ${LATE_BOSS_ARCHIVE_NOTE} Run high-OB neutral DPS, PDEF/MDEF Down, AoE MDEF/PDEF Up, reliable ATK Down, and manual Defense Stance before Zirconiade's ultimate bursts.`,
+      'Fuhito and Zirconiade are cutscene-only in Ever Crisis Before Crisis Story Mode (no playable boss battles). Run a balanced high-OB Free Party trio for the final Turks encirclement skirmishes leading into the ending.',
     scopes: ['story-campaign', 'archival-note'],
     linkedBossIds: [],
     linkedAchievementIds: [],

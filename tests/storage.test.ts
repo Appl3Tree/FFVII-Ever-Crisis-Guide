@@ -658,6 +658,9 @@ describe('FFVII Ever Crisis storage, progressIds, 3-way merge, backup validation
     expect(safeTitle('Safer-Sephiroth', 'Northern Cave Final Encounter', false)).toBe(
       'Safer-Sephiroth',
     );
+    expect(
+      redactSpoilers("Sephiroth Reborn's Flame Buildup and Safer Sephiroth's Super Nova", true),
+    ).toBe("Northern Cave Penultimate Boss's Flame Buildup and Final Northern Cave Boss's Finale Ultimate Attack");
     expect(redactSpoilers(sample, false)).toBe(sample);
   });
 

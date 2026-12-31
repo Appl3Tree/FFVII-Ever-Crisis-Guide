@@ -1012,17 +1012,17 @@ export const BESTIARY: readonly BestiaryEntry[] = [
   },
   {
     id: 'boss-safer-sephiroth',
-    name: 'Safer-Sephiroth',
+    name: 'Safer Sephiroth',
     spoilerSafeName: 'Final Northern Cave Boss',
     category: 'Story Boss',
-    whereFound: 'FFVII Ch. 13 (Main Section 3 EP3) & Limited-Time Exceed Challenge (Sep 2026)',
-    weaknesses: 'Exceed Lv. 25 favored Lightning Magic (+200% Battle Effect); story weaknesses vary',
+    whereFound: 'FFVII Ch. 13 (Main Section 3 EP3, Lv. 82 · EXTRA, Lv. 100) & Limited-Time Exceed Challenge (Sep 2026)',
+    weaknesses: 'Exceed Lv. 25 favored Lightning Magic (+200% Battle Effect); check the stage preview for Story Mode stages',
     resistances: 'None listed in Exceed Lv. 25 encounter',
     sigils: '◇ Diamond (Exceed Lv. 25: A-Dispel ×15, Heartless Angel ×30 + Damage Sigil ×15, Safer Flare ×40 + Damage Sigil ×15)',
     validDebuffs: 'PATK/MATK/PDEF/MDEF control; Wall applies self PDEF/MDEF Up + Veil',
     statusVulnerabilities: 'Inflicts Pain, Sadness, Enfeeble, LB Seal, and Fear',
     tactics:
-      'In the Exceed Lv. 25 encounter, opens with Heartless Angel (drops party HP to 1) straight into Supernova — answer immediately with AoE Heal + Veil / AoE MDEF Up. Pack ◇ Diamond Sigil weapons (failing any Stream Phase triggers Supernova) and push burst damage during Interrupt windows.',
+      'In the Main Story Lv. 82 fight (and EXTRA Lv. 100), drops the party to 1 HP before casting Super Nova — answer immediately with AoE Heal, MDEF Up, and Defense Stance. In the separate Exceed Lv. 25 challenge, Heartless Angel flows into Supernova and ◇ Diamond Sigil breaks prevent forced Supernova wipes.',
   },
   {
     id: 'boss-a-rejector',
@@ -1255,14 +1255,14 @@ export const BESTIARY: readonly BestiaryEntry[] = [
     name: 'Weiss the Immaculate',
     spoilerSafeName: 'Deepground Final Commander',
     category: 'Story Boss',
-    whereFound: 'Dirge of Cerberus EC Edition Part 3 (Chaos Collides)',
+    whereFound: 'Dirge of Cerberus EC Edition Part 3 (Chaos Collides, Lv. 35 — playable story finale)',
     weaknesses: 'None',
     resistances: 'None',
     sigils: 'No fixed archived story sigil (pack ◯ / △ / ✕ Ruin coverage)',
     validDebuffs: 'PATK Down, PDEF Down, MDEF Down',
     statusVulnerabilities: 'Standard boss resistances',
     tactics:
-      'Fast physical-skewed neutral finale boss (4x PATK vs. MATK; 1,000 PDEF / 1,000 MDEF). Layer PATK Down + party PDEF Up and unleash DEF Down before Chaos Rampage burst windows.',
+      'Fast physical-skewed neutral finale boss (Lv. 35 in Story Mode, using White Stance and Immaculate End; 4x PATK vs. MATK; 1,000 PDEF / 1,000 MDEF). Layer PATK Down + party PDEF Up and unleash DEF Down before Chaos Rampage burst windows.',
   },
 ];
 

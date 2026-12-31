@@ -23,6 +23,7 @@ const BANNED_SPOILER_TERMS = [
   'Weiss the Immaculate',
   "Cait Sith's betrayal",
   'Bizarro-Sephiroth',
+  'Sephiroth Reborn',
   "Zack's last stand",
   "Verdot's daughter",
   "Hojo's confession",

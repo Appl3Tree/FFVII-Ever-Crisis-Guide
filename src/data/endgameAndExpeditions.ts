@@ -6,9 +6,6 @@ import type {
   SummonTrialEntry,
 } from '../types/guide';
 
-const B50F_ARCHIVE_NOTE =
-  'No full stats were found in the public archives of the game before its October 7, 2026 shutdown. If this floor loads in NeverCrisis, check the stage preview for weaknesses and sigils.';
-
 export interface HighwindOverview {
   readonly passiveLoop: string;
   readonly maxShipLevel: string;
@@ -635,11 +632,11 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
     towerGroup: 'Weapon Colosseum',
     name: 'The Amber Tower',
     floorTarget: 'Floors B1–B50 (Steam Milestones at B30 & B50)',
-    restrictedRoster: 'Cloud, Barret, Tifa, Red XIII',
+    restrictedRoster: 'Cloud, Barret, Tifa, Red XIII (only these 4 characters can enter)',
     unlockRequirement: 'Clear Midgar Falls B30F',
-    recommendedPower: 'B40F: 300,000 Power',
+    recommendedPower: 'B40F: 300,000 · B50F: 354,000 Power',
     keyBossAndMechanics:
-      'B40F Wall: Gallonbaloir Acana (Weak: Fire · Sigil: ◯ Circle · HP +80%, Weak +50%, party PATK -3 start). Run Fire MAG (Tifa Shell Knuckles) + dual PATK/MATK Down (Barret Electrocannon) + Red XIII Pilot\'s Collar healing. B50F (Sep 2025 expansion) features a steep Ramuh wipe check.',
+      'B40F Wall: Gallonbaloir Acana (Weak: Fire · Sigil: ◯ Circle · HP +80%, Weak +50%, party PATK -3 start). B50F Wall: Ramuh (354,000 Power · Rec. Elem.: Water · Rec. Sigils: ✕ Cross, ◇ Diamond · Enemy HP +100%, Enemy MATK +3 at wave start, Ally Water potency +50%, Ally PATK +30%).',
     milestoneFloors: [
       {
         floor: 'B40F',
@@ -651,12 +648,13 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
           'Bypass the opening PATK -3 with Fire Magic (Tifa Shell Knuckles excels; otherwise pack PATK Up weapons to clear the debuff) and maintain both PATK & MATK Down via Barret\'s Electrocannon alongside Red XIII Pilot\'s Collar heals.',
       },
       {
-        floor: 'B50F (Archival Note)',
-        boss: 'Ramuh (reported; not confirmed)',
-        affinityAndSigil: B50F_ARCHIVE_NOTE,
-        battleEffect: 'Added in 2nd Anniversary update (Sep 7, 2025)',
+        floor: 'B50F',
+        boss: 'Ramuh',
+        recommendedPower: '354,000 Power',
+        affinityAndSigil: 'Recommended Element: Water · Recommended Sigils: ✕ Cross, ◇ Diamond (Damage Sigils: None) · Type: Summon / Humanoid / Aerial',
+        battleEffect: 'Enemy HP +100% · Enemy MATK buff at wave start +3 · Ally Water potency +50% · Ally PATK +30%',
         counterStrategy:
-          'If the preview shows Ramuh, check whether Water is a weakness. Start with Lightning Resist or MDEF Up (Barret’s Escutcheon Cannon), MATK Down, and a healer who can clear status effects.',
+          'Prepare for Ramuh’s wave-start MATK +3 buff with strong magic defense, Lightning resistance, and steady healing. Build Physical Water damage to stack Ally Water potency +50% with Ally PATK +30%, and carry ✕ Cross and ◇ Diamond sigil breaks.',
       },
     ],
     rewards: 'Character Noble Memories for Cloud, Barret, Tifa, and Red XIII (520 per unit for Lv. 100 Statstreams), plus B30 & B50 Steam Achievements.',
@@ -680,11 +678,11 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
     towerGroup: 'Weapon Colosseum',
     name: 'The Cerulean Tower',
     floorTarget: 'Floors B1–B50 (Steam Milestones at B30 & B50)',
-    restrictedRoster: 'Aerith, Yuffie, Cait Sith, Zack',
+    restrictedRoster: 'Aerith, Yuffie, Cait Sith, Zack (only these 4 characters can enter)',
     unlockRequirement: 'Clear Midgar Falls B30F',
-    recommendedPower: 'B40F: 300,000 Power',
+    recommendedPower: 'B40F: 300,000 · B50F: 354,000 Power',
     keyBossAndMechanics:
-      'B40F Wall: Hell House (Weak: Fire & Ice · No Sigil · HP +100%, Weak +50%, party MATK -3 start / Party MATK +50%). Bring Fire & Ice Magic to drain both Force Gauges (Ice opens first), MATK Up to clear MATK -3, and Yuffie Boomerang + Pinwheel for Fire/Ice Resist Down.',
+      'B40F Wall: Hell House (Weak: Fire & Ice · No Sigil · HP +100%, Weak +50%, party MATK -3 start / Party MATK +50%). B50F Wall: Bahamut (354,000 Power · Rec. Elem.: None; wave-start Battle Effect imposes Ice Weakness alongside Weakness dmg. taken +80% · Rec. Sigil: ◇ Diamond).',
     milestoneFloors: [
       {
         floor: 'B40F',
@@ -696,12 +694,13 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
           'Capitalize on the +50% MATK bonus by clearing the opening MATK -3 with MATK Up weapons (Garnet Rod / Citrus Wand / Crystal Cross). Drain the opening Ice gauge then the Fire gauge using Fire & Ice Magic backed by Yuffie\'s Boomerang + Pinwheel (Fire/Ice Resist Down) and Aerith AoE heals.',
       },
       {
-        floor: 'B50F (Archival Note)',
-        boss: '2nd Anniversary expansion floor (B50F)',
-        affinityAndSigil: B50F_ARCHIVE_NOTE,
-        battleEffect: 'Added in 2nd Anniversary update (Sep 7, 2025)',
+        floor: 'B50F',
+        boss: 'Bahamut',
+        recommendedPower: '354,000 Power',
+        affinityAndSigil: 'Recommended Element: None (--) · Recommended Sigil: ◇ Diamond (Damage Sigils: None) · Type: Summon / Winged / Aerial',
+        battleEffect: 'Enemy HP +100% · Enemy Weakness dmg. taken +80% · Enemy ailment when wave begins: Ice Weakness',
         counterStrategy:
-          'Anchor with Aerith (Fairy Tale / Breath of the Earth), Cait Sith (◯ Circle Overspeed & buffs), and Yuffie/Zack elemental or neutral carries tuned to the stage preview.',
+          'Recommended Element is listed as None (--), because Ice Weakness is imposed by the wave-start Battle Effect alongside Weakness dmg. taken +80%. Pair Ice damage with ◇ Diamond sigil breaks, magic defense, and Aerith’s party healing.',
       },
     ],
     rewards: 'Character Noble Memories for Aerith, Yuffie, Cait Sith, and Zack, plus B30 & B50 Steam Achievements.',
@@ -725,11 +724,11 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
     towerGroup: 'Weapon Colosseum',
     name: 'The Emerald Tower',
     floorTarget: 'Floors B1–B50 (Steam Milestones at B30 & B50)',
-    restrictedRoster: 'Glenn, Matt, Lucia, Young Sephiroth',
+    restrictedRoster: 'Young Sephiroth, Glenn, Matt, Lucia (only these 4 characters can enter)',
     unlockRequirement: 'Clear Midgar Falls B30F',
-    recommendedPower: 'B40F: 300,000 Power',
+    recommendedPower: 'B40F: 300,000 · B50F: 354,000 Power',
     keyBossAndMechanics:
-      'B40F Wall: Gallonbaloir Acana (Weak: Fire · Sigil: ✕ Cross · HP +80%, Weak +50%, enemy WAVE-start Fire Resist +2). Pack Fire Resist Down (Marine Shooter / Flame Dragon Blade / Radiant Edge), PATK+MATK Down (Mad Minute), and save Summon/LB for post-Mutation burst. Sephiroth (Original) is ineligible.',
+      'B40F Wall: Gallonbaloir Acana (Weak: Fire · Sigil: ✕ Cross · HP +80%, Weak +50%, enemy WAVE-start Fire Resist +2). B50F Wall: Titan (354,000 Power · Rec. Elem.: Wind · Rec. Sigils: ◯ Circle, ◇ Diamond · Enemy HP +100%, Weakness dmg. taken +50%, Ally MATK +30%). Sephiroth (Original) is ineligible.',
     milestoneFloors: [
       {
         floor: 'B40F',
@@ -741,12 +740,13 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
           'Strip the WAVE-start Fire Resist +2 immediately with Fire Resist Down (Lucia Marine Shooter, Young Sephiroth Flame Dragon Blade / Radiant Edge, or Fire Breach). Pair Fire DPS (Crewkicker / Rose Musket) with PATK+MATK Down (Mad Minute / Marine Shooter) and Matt Centipede, holding Ifrit/LBs until after Mutation lowers boss DEF.',
       },
       {
-        floor: 'B50F (Archival Note)',
-        boss: '2nd Anniversary expansion floor (B50F)',
-        affinityAndSigil: B50F_ARCHIVE_NOTE,
-        battleEffect: 'Added in 2nd Anniversary update (Sep 7, 2025)',
+        floor: 'B50F',
+        boss: 'Titan',
+        recommendedPower: '354,000 Power',
+        affinityAndSigil: 'Recommended Element: Wind · Recommended Sigils: ◯ Circle, ◇ Diamond (Damage Sigils: None) · Type: Summon / Humanoid / Terrestrial',
+        battleEffect: 'Enemy HP +100% · Enemy Weakness dmg. taken +50% · Ally MATK +30%',
         counterStrategy:
-          'Rely on Matt (Centipede), Lucia (△ Triangle Overspeed & debuffs), Glenn (Tank), and Young Sephiroth (Sephiroth (Original) cannot enter).',
+          'Lean into Wind Magic to stack Ally MATK +30% with Weakness dmg. taken +50%, pack ◯ Circle and ◇ Diamond sigil breaks, and anchor your party’s defense and healing with Matt.',
       },
     ],
     rewards: 'Character Noble Memories for Glenn, Matt, Lucia, and Young Sephiroth, plus B30 & B50 Steam Achievements.',
@@ -770,11 +770,11 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
     towerGroup: 'Weapon Colosseum',
     name: 'The Golden Tower',
     floorTarget: 'Floors B1–B50 (Steam Milestones at B30 & B50)',
-    restrictedRoster: 'Aerith, Vincent, Lucia (exact 3-character locked squad)',
+    restrictedRoster: 'Aerith, Vincent, Lucia (exact 3-character locked squad — only these 3 characters can enter)',
     unlockRequirement: 'Clear Midgar Falls B30F',
-    recommendedPower: 'B40F: 300,000 Power',
+    recommendedPower: 'B40F: 300,000 · B50F: 354,000 Power',
     keyBossAndMechanics:
-      'B40F Wall: Gallonbaloir Acana (Weak: Fire · Sigil: ✕ Cross · HP +80%, Weak +50%, enemy WAVE-start Fire Resist +2). Strip Fire Resist +2 (Marine Shooter), keep PATK+MATK Down (Vincent S1976C + Lucia Mad Minute), fire Aerith\'s LB during Stream Phase counters, and unload Summons after Mutation.',
+      'B40F Wall: Gallonbaloir Acana (Weak: Fire · Sigil: ✕ Cross · HP +80%, Weak +50%, enemy WAVE-start Fire Resist +2). B50F Wall: Shiva (354,000 Power · Rec. Elem.: Fire · Rec. Sigil: ◯ Circle · Enemy HP +100%, Enemy PDEF -70%, Enemy MDEF +300%, Ally PATK +100%).',
     milestoneFloors: [
       {
         floor: 'B40F',
@@ -786,12 +786,13 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
           'Bring Fire DPS (Rose Musket / Egg Staff / Fire Materia) + Fire Resist Down (Lucia Marine Shooter or Fire Breach) + dual PATK/MATK Down (Vincent S1976C covers both; Lucia Mad Minute backs up MATK Down). Fire Aerith\'s healing LB during Stream Phase to heal counter hits at 0 ATB while breaking ✕, and save Summons for post-Mutation.',
       },
       {
-        floor: 'B50F (Archival Note)',
-        boss: '2nd Anniversary expansion floor (B50F)',
-        affinityAndSigil: B50F_ARCHIVE_NOTE,
-        battleEffect: 'Added in 2nd Anniversary update (Sep 7, 2025)',
+        floor: 'B50F',
+        boss: 'Shiva',
+        recommendedPower: '354,000 Power',
+        affinityAndSigil: 'Recommended Element: Fire · Recommended Sigil: ◯ Circle (Damage Sigils: None) · Type: Summon / Humanoid / Aerial',
+        battleEffect: 'Enemy HP +100% · Enemy PDEF -70% · Enemy MDEF +300% · Ally PATK +100%',
         counterStrategy:
-          'Exact 3-unit lock: lean on Aerith AoE heal/cleanse, Vincent S1976C / Galian Roar, and Lucia Marine Shooter / Mad Minute (△ Triangle Overspeed).',
+          'B50F favors Physical Fire damage (Enemy PDEF -70%, MDEF +300%, Ally PATK +100%). Build Physical Fire attackers on Vincent and Lucia, bring ◯ Circle sigil breaks, and keep Aerith on party healing and defensive buffs.',
       },
     ],
     rewards: 'Character Noble Memories for Aerith, Vincent, and Lucia, plus B30 & B50 Steam Achievements.',
@@ -815,11 +816,11 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
     towerGroup: 'Weapon Colosseum',
     name: 'The Azure Tower',
     floorTarget: 'Floors B1–B50 (Steam Milestones at B30 & B50)',
-    restrictedRoster: 'Red XIII, Zack, Angeal (exact 3-character locked squad)',
+    restrictedRoster: 'Red XIII, Zack, Angeal (exact 3-character locked squad — only these 3 characters can enter)',
     unlockRequirement: 'Clear Midgar Falls B30F',
-    recommendedPower: 'B40F: 300,000 Power',
+    recommendedPower: 'B40F: 300,000 · B50F: 354,000 Power',
     keyBossAndMechanics:
-      'B40F Wall: Lost Number (Weak: Water · No Sigil · HP +60%, Weak +50%, party battle-start MDEF -3). Favor Water Physical (Angeal Stalwart Integrity PDEF/PATK Up + Zack Black Whiskers + Red XIII Silver Collar for Water Resist Down) and pack mandatory Blind Esuna (or Silence Esuna for Magic).',
+      'B40F Wall: Lost Number (Weak: Water · No Sigil · HP +60%, Weak +50%, party battle-start MDEF -3). B50F Wall: Ifrit (354,000 Power · Rec. Elem.: Ice · Rec. Sigils: ✕ Cross, ◇ Diamond · Enemy HP +100%, Ally MATK +80%, Ally MATK -3 at battle start).',
     milestoneFloors: [
       {
         floor: 'B40F',
@@ -831,12 +832,13 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
           'Water Physical excels: pair Angeal\'s Stalwart Integrity (party PDEF + PATK Up) with Water Resist Down via Zack\'s Black Whiskers or Red XIII\'s Silver Collar (or Water Breach) plus Pilot\'s Collar healing. Pack Blind Esuna (Lost Number targets high-PATK squads with Blind; bring Silence Esuna if running Magic).',
       },
       {
-        floor: 'B50F (Archival Note)',
-        boss: '2nd Anniversary expansion floor (B50F)',
-        affinityAndSigil: B50F_ARCHIVE_NOTE,
-        battleEffect: 'Added in 2nd Anniversary update (Sep 7, 2025)',
+        floor: 'B50F',
+        boss: 'Ifrit',
+        recommendedPower: '354,000 Power',
+        affinityAndSigil: 'Recommended Element: Ice · Recommended Sigils: ✕ Cross, ◇ Diamond (Damage Sigils: None) · Type: Summon / Humanoid / Terrestrial',
+        battleEffect: 'Enemy HP +100% · Ally MATK +80% · Ally MATK buff when battle begins -3',
         counterStrategy:
-          'Exact 3-unit lock: Angeal Stalwart Integrity + Type-91 Two-Hander (◇ Diamond), Zack Black Whiskers / Twinkling Star, and Red XIII Pilot\'s Collar / Silver Collar.',
+          'Offset the battle-start Ally MATK -3 debuff with MATK Up so your Ice Magic damage takes full advantage of Ally MATK +80%. Carry ✕ Cross and ◇ Diamond sigil breaks, plus healing and defensive support across Red XIII, Zack, and Angeal.',
       },
     ],
     rewards: 'Character Noble Memories for Red XIII, Zack, and Angeal, plus B30 & B50 Steam Achievements.',
@@ -860,11 +862,11 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
     towerGroup: 'Weapon Colosseum',
     name: 'The Peridot Tower',
     floorTarget: 'Floors B1–B50 (Steam Milestones at B30 & B50)',
-    restrictedRoster: 'Yuffie, Matt, Cid (exact 3-character locked squad)',
+    restrictedRoster: 'Yuffie, Matt, Cid (exact 3-character locked squad — only these 3 characters can enter)',
     unlockRequirement: 'Clear Midgar Falls B30F',
-    recommendedPower: 'B40F: 300,000 Power',
+    recommendedPower: 'B40F: 300,000 · B50F: 354,000 Power',
     keyBossAndMechanics:
-      'B40F Wall: A. Rejector Eye (Weak: Wind · Sigil: △ Triangle · HP +80%, Weak +50%, enemy WAVE-start Wind Resist +2). Casts party Doom at battle start and buffs DEF via Protective Barrier — run Yuffie Wind DPS (Holiday Bell / Diner Tray) + Wind Resist Down & DEF Down (Breach/Mana Breach + Wind Breach on Cid/Matt).',
+      'B40F Wall: A. Rejector Eye (Weak: Wind · Sigil: △ Triangle · HP +80%, Weak +50%, enemy WAVE-start Wind Resist +2). B50F Wall: Odin (354,000 Power · Rec. Elem.: Earth · Rec. Sigils: ✕ Cross, ◇ Diamond · Enemy HP +100%, Enemy MDEF -70%, Enemy PDEF +300%, Ally MATK +100%).',
     milestoneFloors: [
       {
         floor: 'B40F',
@@ -876,12 +878,13 @@ export const BATTLE_TOWERS: readonly BattleTowerEntry[] = [
           'Boss opens with party-wide Doom, spams heavy Magic (MATK Up + Curse Gaze MDEF Down), and casts Protective Barrier (PDEF/MDEF Up). Deploy Yuffie Wind DPS (Holiday Bell covers Wind Resist Down + MDEF Down; if using Diner Tray, slot Wind Breach + Breach/Mana Breach on Cid & Matt) plus Cid Pole Axe (PATK/MATK Down) and Matt Centipede / MDEF Up.',
       },
       {
-        floor: 'B50F (Archival Note)',
-        boss: '2nd Anniversary expansion floor (B50F)',
-        affinityAndSigil: B50F_ARCHIVE_NOTE,
-        battleEffect: 'Added in 2nd Anniversary update (Sep 7, 2025)',
+        floor: 'B50F',
+        boss: 'Odin',
+        recommendedPower: '354,000 Power',
+        affinityAndSigil: 'Recommended Element: Earth · Recommended Sigils: ✕ Cross, ◇ Diamond (Damage Sigils: None) · Type: Summon / Humanoid / Terrestrial',
+        battleEffect: 'Enemy HP +100% · Enemy MDEF -70% · Enemy PDEF +300% · Ally MATK +100%',
         counterStrategy:
-          'Exact 3-unit lock: Matt Centipede + ◇ Diamond rapiers, Cid Pole Axe / Flayer (✕ Cross Overspeed), and Yuffie multi-element DPS.',
+          'B50F favors Earth Magic damage (Enemy MDEF -70%, PDEF +300%, Ally MATK +100%). Build Earth Magic damage across Yuffie, Matt, and Cid, bring ✕ Cross and ◇ Diamond sigil breaks, and rely on Matt for party healing and defense.',
       },
     ],
     rewards: 'Character Noble Memories for Yuffie, Matt, and Cid, plus B30 & B50 Steam Achievements.',
